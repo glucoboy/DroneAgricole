@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 28 novembre 2026 |
+| Dernière mise à jour | 2 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -515,6 +515,25 @@ comme autorité de construction. SIM.1 dérive un aperçu SDF et un airframe
 sur un instantané privé. La confiance de production reste vide et
 `CREATE_SUPPORT(iso)` réel est refusé.
 [Rejeux et périmètre](../VALIDATION_QUALIFICATION.md#cartographe-v3-int4)
+
+<a id="cartographe-v3-d1-logiciel"></a>
+#### Adaptateur CAO privée V3-D.1 — Implémenté
+
+`cartographe_experimental` est une cible C++17 opt-in pour le périmètre
+`EXPERIMENTAL_PRIVATE_CAD`. Elle ouvre la fermeture D.0 scellée et associe
+les occurrences sauvegardées au domaine fixe `CREATE_SUPPORT(anchor:iso-carrier)`
+sur P64. Elle reprend la représentation des rotations de C.4, la résolution
+des placements et la construction native utilisées par V3Transaction.
+Un processus FreeCAD construit dans une copie, puis un autre rouvre et
+contrôle le natif. La CLI reproduit les deux étapes depuis une seconde
+copie et compare l’identité de la géométrie et du contenu sauvegardé.
+
+L’option de compilation et le binaire sont propres à D.1. La publication
+locale se fait sous verrou dans une destination privée neuve après
+validation des empreintes. L’audit fonctionne sans fournisseur FreeCAD.
+`physical_admission` et `cartographer_reference_mutation` valent `DENY`.
+[Interface et rejeu E1](../verification/v3/d1/README.md) ·
+[Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
 
 ## 3. Contexte et déploiement
 
@@ -1494,6 +1513,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — V3-D.1 relie la base D.0 au constructeur FreeCAD sur copie privée avec audit et contrôles de publication. [Adaptateur](#cartographe-v3-d1-logiciel)
 
 - **28 novembre 2026** — V3-INT.4 vérifie les voies C.4, A.7, A.6 et SIM.1 dans le même checkout et leur cloisonnement (`2.6).
 

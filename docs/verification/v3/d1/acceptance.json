@@ -1,0 +1,110 @@
+{
+  "schema": "v3.d1.acceptance/1",
+  "date": "2026-12-02",
+  "verdict": "V3_D1_EXPERIMENTAL_ADAPTER_GO",
+  "status": "PASS",
+  "maturity": "Qualifié",
+  "qualified_scope": "Parcours CAO privé V3-D.1 sur Windows amd64 avec FreeCAD 1.1.3, OCCT 7.8.1 et Cables Workbench 0.3.7.",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "warning": "DESIGN_HYPOTHESIS_NOT_FOR_MANUFACTURE",
+  "physical_admission": "DENY",
+  "V3_D1_PHYSICAL_ADMISSION": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "flight_ready": false,
+  "configuration": "prototype_cartographe_sans_dock",
+  "base_d0_commit": "b1dbb0368a74a79aa272c9be9270d76cc33b7b69",
+  "baseline_verdict": "V3_D0_BASELINE_GO",
+  "source": {
+    "run_id": "20261128-int4-401821d",
+    "root_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+    "closure_sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+    "sealed_files_read_and_preserved": 150
+  },
+  "decision": {
+    "operation": "CREATE_SUPPORT",
+    "target": "anchor:iso-carrier",
+    "carrier": "P64",
+    "rationale": "La face P64 est au niveau de la base de l’isolateur dans la CAO sauvegardée. L’appui fixe donne une modification native bornée et mesurable avec F40, F41 et les zones protégées à leurs poses héritées.",
+    "physical_status": "À valider"
+  },
+  "criteria": {
+    "sealed_d0_snapshot_consumed": "PASS",
+    "saved_cartographer_occurrences_mapped": "PASS",
+    "native_positive_geometry_on_full_copy": "PASS",
+    "independent_reopen_and_repeated_save": "PASS",
+    "private_publication_and_source_integrity": "PASS",
+    "separation_from_a6_authority": "PASS",
+    "bounded_native_collision_control": "PASS",
+    "int4_and_d0_regressions": "PASS",
+    "e1_cli_audit_and_construction": "PASS"
+  },
+  "counts": {
+    "private_candidate_published": 1,
+    "candidate_builds_from_pristine_clones": 2,
+    "active_native_files": 137,
+    "linked_paths_resolved_and_preserved": 375,
+    "inherited_placements_preserved": 2772,
+    "inherited_breps_preserved_on_candidate": 3530,
+    "inherited_aggregate_breps_changed_on_candidate": 1,
+    "d0_brep_differences_on_replay": 0,
+    "active_reference_files_changed": 0,
+    "authorized_physical_operations": 0,
+    "physical_tests": 0,
+    "regression_ctest_cases_passed": 27
+  },
+  "authorities_read_only": [
+    "../d/acceptance.json",
+    "../d/admission.json",
+    "../d/problem_spec.json",
+    "../d/measurement_actions.md",
+    "../a3/operation_admission.json",
+    "../a7/missing_evidence_by_operation.json",
+    "../a6/physical_readiness.json"
+  ],
+  "actual_create_support_iso": "DENY",
+  "first_remaining_blocker": {
+    "id": "UART-MOUNT-001",
+    "status": "À valider",
+    "discriminator": "Relevé applicable au lot des datums, de la fixation et du chemin d’effort sur P64, puis des dégagements de service avec CAN1 et protections en place."
+  },
+  "not_run": [
+    "Qualification sur Linux ou autre architecture.",
+    "Validation graphique interactive du candidat complet. Le contrôle final charge le document publié dans FreeCAD App avec les données de présentation héritées.",
+    "Fabrication, montage physique, raccordement, tests de vol."
+  ],
+  "proofs": [
+    {
+      "path": "boundary_refusals.json",
+      "sha256": "05b76c9542583c53fd1dfa5a42b4c6dc20dfb7ceef597800a9f5839fe3650ecd"
+    },
+    {
+      "path": "cartographer_mapping.json",
+      "sha256": "ddb209ae217b61fad29883844566dd3d30c233e0b2c5ba0c563232b204f141c4"
+    },
+    {
+      "path": "D1-HANDOFF.json",
+      "sha256": "65ce393f845b6356545457d2cb67f0e481a021a85b4ac206add9d92225e4f661"
+    },
+    {
+      "path": "experimental_domain.json",
+      "sha256": "08fc7f6811fe3b44e46357f73886efae8579bb502f0a47a955c6eb2bcd0ef883"
+    },
+    {
+      "path": "interface_tests.json",
+      "sha256": "ca098e54c9fa1b47413f0a971dc01e55fd9e6adc898946e99fe70516b48476c2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6b75b0a1b210e41f891ec986580ffe4b55ef71971c48f32a0c4a94926641f688"
+    },
+    {
+      "path": "regressions.json",
+      "sha256": "666d10edd2991528cdcca3fc4ea26648e2b63d787840ccd4f5931b0bc91b45ba"
+    },
+    {
+      "path": "unknowns_and_assumptions.json",
+      "sha256": "d3808c2d6e7aecdb0e6c689803a2cf85c76b64335a2fa7f0c14489e3a1d622b3"
+    }
+  ],
+  "handoff": "D1-HANDOFF.json"
+}

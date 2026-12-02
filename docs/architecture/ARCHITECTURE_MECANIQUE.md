@@ -112,6 +112,15 @@ homologue conserve les chemins relatifs des XLinks. L’index d’occurrences
 rattache les objets natifs aux fichiers et à leurs empreintes dans le repère
 de l’assemblage. [Remise V3-D.0](../verification/v3/d0/D0-HANDOFF.json) · [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d0)
 
+Sur cette base, V3-D.1 retient une seule hypothèse d’appui fixe sur P64
+**À valider**. Dans les natifs D.0, la face supérieure de P64 atteint le
+niveau de la platine de l’isolateur. P66 se trouve à l’étage avionique.
+La butée témoin de 4 × 4 × 4 mm ajoute un solide natif sur la copie privée.
+Les poses de l’isolateur, de F40/F41 et des protections sont conservées.
+Les datums physiques, la fixation, le chemin d’effort, les rayons et les
+volumes de service restent **À valider**. [Cartographie et domaine D.1](../verification/v3/d1/experimental_domain.json) ·
+[Validation de la copie](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
+
 Le montage conserve le X650 OEM sans dock : batterie sanglée sous le plateau
 central, BMS au-dessus du pack, perception sous la batterie et avionique
 au-dessus du plateau OEM supérieur. L’énergie reste à l’étage supérieur et
@@ -2879,6 +2888,8 @@ présentée comme référence.
   et fichiers machine-lisibles de `verification/`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Hypothèse unique de butée P64 étudiée sur copie D.0 dans le périmètre privé V3-D.1. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
 
 - **2 décembre 2026** — Référence numérique privée V3-D.0 du cartographe actif sans dock, avec fermeture FreeCAD et index d’occurrences. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d0)
 

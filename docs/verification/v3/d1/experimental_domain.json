@@ -1,0 +1,201 @@
+{
+  "schema": "v3.d1.experimental_domain/1",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "source_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+  "configuration": "prototype_cartographe_sans_dock",
+  "operation": "CREATE_SUPPORT",
+  "target": "anchor:iso-carrier",
+  "support": {
+    "carrier": "P64",
+    "carrier_occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+    "carrier_solid_occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation/ResultatPassagesReprise",
+    "isolator_solid_occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole/ORCH_GeometrieDocumentee",
+    "size_mm": [
+      4,
+      4,
+      4
+    ],
+    "origin_mm": [
+      -22,
+      48.75,
+      39
+    ],
+    "placement": {
+      "translation_mm": [
+        -22,
+        48.75,
+        2.8
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "translation_bounds_mm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rotation_bounds_deg": {
+      "min_deg": [
+        0,
+        0,
+        0
+      ],
+      "max_deg": [
+        0,
+        0,
+        0
+      ],
+      "order": "ROOT_XYZ"
+    },
+    "expected_carrier_contact_area_mm2": 16,
+    "expected_isolator_contact_area_mm2": 4.8,
+    "value_provenance": {
+      "size_mm": {
+        "kind": "ASSUMPTION",
+        "basis": "Volume réduit à une butée témoin entièrement assise sur P64 et adjacente à la platine isolateur dans le modèle."
+      },
+      "origin_mm": [
+        {
+          "axis": "X",
+          "kind": "ASSUMPTION",
+          "basis": "Station choisie dans une zone CAD testée avec appui continu, à distance des voisins bloquants."
+        },
+        {
+          "axis": "Y",
+          "kind": "SAVED_CAD",
+          "basis": "Plan latéral de la platine isolateur observé en 48,75 mm."
+        },
+        {
+          "axis": "Z",
+          "kind": "SAVED_CAD",
+          "basis": "Face supérieure P64 observée à 39 mm dans le repère racine."
+        }
+      ],
+      "placement": {
+        "kind": "ASSUMPTION",
+        "basis": "Butée sans rotation par rapport au porteur. Le repère porteur issu de la CAO décale Z de 36,2 mm, ce qui donne l’origine locale 2,8 mm."
+      },
+      "translation_bounds_mm": {
+        "kind": "ASSUMPTION",
+        "basis": "Écarts à la pose nominale fixés à zéro. Un seul point vérifié, aucun domaine de translation de l’isolateur extrapolé."
+      },
+      "rotation_bounds_deg": {
+        "kind": "ASSUMPTION",
+        "basis": "Écarts à la pose nominale fixés à zéro. La rotation casserait le contact nominal coplanaire et reste hors périmètre."
+      },
+      "expected_carrier_contact_area_mm2": {
+        "kind": "SAVED_CAD",
+        "basis": "Intersection plane observée entre la base hypothétique et le BRep P64 sauvegardé."
+      },
+      "expected_isolator_contact_area_mm2": {
+        "kind": "SAVED_CAD",
+        "basis": "Intersection plane observée entre la face latérale hypothétique et la platine isolateur sauvegardée."
+      }
+    }
+  },
+  "carrier_selection": {
+    "status": "À valider",
+    "provenance": "SAVED_CAD",
+    "basis": "P64 partage le niveau Z=39 mm avec le dessous de l’isolateur. P66 débute à Z=85 mm, soit 18,6 mm au-dessus du haut de l’isolateur, et sa fonction avionique reste protégée."
+  },
+  "native_feasibility_probe": {
+    "provenance": "SAVED_CAD",
+    "status": "PRELIMINARY",
+    "method": "Boîte hypothétique comparée aux BReps visibles D.0 par distance exacte, avec présélection par borne inférieure sur les boîtes englobantes et contrôle de volume sur les deux contacts. La réouverture et le contrôle indépendant du candidat relèvent du reçu natif.",
+    "visible_solids": 565,
+    "contacts": {
+      "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation/ResultatPassagesReprise": {
+        "gap_mm": 0.0,
+        "intersection_mm3": 0.0
+      },
+      "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole/ORCH_GeometrieDocumentee": {
+        "gap_mm": 0.0,
+        "intersection_mm3": 0.0
+      }
+    },
+    "closest_other_occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA01_Prototype_Structure/OEM__07190001_ASM/Part__Feature309",
+    "min_other_distance_mm": 5.999999999999929,
+    "critical_neighbors": {
+      "/P73_Guide/": {
+        "distance_mm": 32.965171014268975,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide/ResultatPassagesReprise"
+      },
+      "/F41/": {
+        "distance_mm": 15.775264665398423,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41/Cable"
+      },
+      "/P72_Guide/": {
+        "distance_mm": 25.210328724934925,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide/P72AvecRetenuesReserves"
+      },
+      "/PDB/": {
+        "distance_mm": 31.34970167658717,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB/FabricantSTEP"
+      },
+      "/F31/": {
+        "distance_mm": 125.3776794329836,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31/Cable"
+      },
+      "/Pack6S20Ah/": {
+        "distance_mm": 66.86974278401256,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah/Resultat"
+      },
+      "/F40/": {
+        "distance_mm": 88.8143208504013,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40/Cable"
+      },
+      "/PM08/": {
+        "distance_mm": 87.44999999999999,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PM08/ORCH_GeometrieDocumentee"
+      },
+      "/F35/": {
+        "distance_mm": 120.80017431171757,
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35/Cable"
+      }
+    }
+  },
+  "protected_occurrences": [
+    "guide:p72",
+    "guide:p73",
+    "power:pdb",
+    "power:pm08",
+    "interface:can1",
+    "harness:f31",
+    "harness:f35",
+    "battery:envelope"
+  ],
+  "permitted_degrees_of_freedom": 0,
+  "not_supported": [
+    "REPOSITION_DEVICE",
+    "REROUTE_HARNESS"
+  ],
+  "unknown_bounds": {
+    "iso_translation_mm": null,
+    "iso_rotation_deg": null,
+    "f40_reroute": null,
+    "f41_reroute": null,
+    "battery_service_stroke_mm": null,
+    "can1_service_clearance_mm": null
+  },
+  "budget": {
+    "carrier_count": 1,
+    "operation_types": 1,
+    "candidate_count_per_attempt": 1,
+    "hardware_tests": 0
+  },
+  "warning": "DESIGN_HYPOTHESIS_NOT_FOR_MANUFACTURE",
+  "physical_admission": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "flight_ready": false
+}

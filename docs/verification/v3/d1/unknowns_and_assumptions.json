@@ -1,0 +1,85 @@
+{
+  "schema": "v3.d1.unknowns_and_assumptions/1",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "source_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+  "authority_sources": [
+    "../d/acceptance.json",
+    "../d/admission.json",
+    "../d/problem_spec.json",
+    "../d/measurement_actions.md",
+    "../a3/operation_admission.json",
+    "../a6/physical_readiness.json",
+    "../a7/missing_evidence_by_operation.json"
+  ],
+  "provenance_kinds": [
+    "SAVED_CAD",
+    "MANUFACTURER_DOCUMENT",
+    "PHYSICAL_MEASUREMENT",
+    "ASSUMPTION"
+  ],
+  "physical_measurements_consumed": 0,
+  "manufacturer_dimensions_used_in_support": 0,
+  "physical_operation_decision": {
+    "operation": "CREATE_SUPPORT",
+    "occurrence": "iso",
+    "decision": "DENY"
+  },
+  "assumptions": [
+    {
+      "id": "P64_CAD_WITNESS",
+      "provenance": "ASSUMPTION",
+      "status": "À valider",
+      "meaning": "Contact nominal d’une butée pleine sans fixation modélisée. Les surfaces utilisées sont observées dans les natifs D.0.",
+      "refuted_if": "Le contrôle du candidat sauvegardé perd un contact nominal, introduit une pénétration ou modifie une dépendance D.0."
+    },
+    {
+      "id": "TTL_USB_PROXY_ASSOCIATIONS",
+      "provenance": "ASSUMPTION",
+      "status": "À valider",
+      "meaning": "Les faces TTL/USB-B servent au repérage visuel des deux axes sauvegardés.",
+      "refuted_if": "Le relevé des deux embases du lot et de leur course sort du repère d’accouplement supposé."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "UART-ISO-001",
+      "status": "UNKNOWN",
+      "missing": "Référence exacte du module, révision, lot et concordance des embases et surfaces d’appui."
+    },
+    {
+      "id": "UART-MOUNT-001",
+      "status": "UNKNOWN",
+      "missing": "Datums physiques, fixations, inserts, filetage et engagement utile. Matière, efforts, jeu de montage, outil et tenue en service du porteur et du support."
+    },
+    {
+      "id": "UART-JBD-001",
+      "status": "UNKNOWN",
+      "missing": "Révision JBD, ports J2/J3, orientation, brochage, contrôle NC et séparation B−/P− du F40."
+    },
+    {
+      "id": "UART-AXIS-001",
+      "status": "UNKNOWN",
+      "missing": "Cavités et datums indépendants aux deux bouts de F40/F41, dimensions et géométrie des fiches, sorties, retenues et seuils de rayon statique/dynamique. Les rayons mesurés dans les axes CAO ne sont que nominaux."
+    },
+    {
+      "id": "UART-ACCESS-001",
+      "status": "UNKNOWN",
+      "missing": "Course de verrouillage/dépose, enveloppes balayées TTL, USB-B et CAN1, garde aux voisins PDB, P72/P73, F31/F35 et possibilité de service simultané."
+    },
+    {
+      "id": "UART-HOST-001",
+      "status": "UNKNOWN",
+      "missing": "Port hôte, orientation USB-A, choix de prise, surmoulage, fin de course et réserve réellement disponible de F41."
+    },
+    {
+      "id": "UART-GUIDES-001",
+      "status": "UNKNOWN",
+      "missing": "Gabarit batterie inerte, course complète, les différents états du QS8 et des sangles, engagement des guides et distance de sécurité en mouvement."
+    }
+  ],
+  "first_physical_blocker": "Relevés du lot et datums applicables du porteur et de l’isolateur, avec engagement des fixations et chemin d’effort, avant revue des gestes de service et décision habilitée.",
+  "warning": "DESIGN_HYPOTHESIS_NOT_FOR_MANUFACTURE",
+  "physical_admission": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "flight_ready": false
+}

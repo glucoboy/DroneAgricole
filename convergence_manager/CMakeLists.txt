@@ -59,6 +59,59 @@ set_target_properties(cartographe_reception PROPERTIES CXX_EXTENSIONS OFF)
 target_compile_definitions(cartographe_reception PRIVATE V3_A7_MATRIX_SHA256="${a7_matrix_sha256}")
 target_link_libraries(cartographe_reception PRIVATE convergence)
 
+option(L5_D1_EXPERIMENTAL "Construire la CLI CAO privée expérimentale D.1" OFF)
+if(L5_D1_EXPERIMENTAL)
+    set(L5_D1_WORKSPACE "" CACHE PATH "Racine de travail locale qui possède le snapshot et .runtime")
+    set(L5_D1_FREECAD_PYTHON "" CACHE FILEPATH "Interpréteur FreeCAD provisionné pour D.1 uniquement")
+    if(NOT IS_DIRECTORY "${L5_D1_WORKSPACE}/.git" OR NOT IS_DIRECTORY "${L5_D1_WORKSPACE}/.runtime")
+        message(FATAL_ERROR "L5_D1_WORKSPACE doit désigner le checkout principal du projet")
+    endif()
+    file(REAL_PATH "${L5_D1_WORKSPACE}" d1_workspace)
+    set(d1_evidence "${CMAKE_CURRENT_SOURCE_DIR}/../docs/verification/v3/d1")
+    set(d1_native "${CMAKE_CURRENT_SOURCE_DIR}/native")
+    set(d1_project "${CMAKE_CURRENT_SOURCE_DIR}/..")
+    set(d1_helpers "${d1_project}/.agents/skills/electromechanical-integration/scripts")
+    set(d1_files
+        "${d1_evidence}/cartographer_mapping.json"
+        "${d1_evidence}/experimental_domain.json"
+        "${d1_project}/docs/verification/v3/d0/D0-HANDOFF.json"
+        "${d1_native}/v3_d1_cartographer.py"
+        "${d1_native}/v3_mutate.py"
+        "${d1_native}/v3_spatial_contract.py"
+        "${d1_project}/electromechanical_engine/__init__.py"
+        "${d1_project}/electromechanical_engine/contracts.py"
+        "${d1_project}/electromechanical_engine/freecad.py"
+        "${d1_project}/electromechanical_engine/freecad_worker.py"
+        "${d1_project}/electromechanical_engine/native_motion.py"
+        "${d1_project}/electromechanical_engine/native_retention.py"
+        "${d1_project}/electromechanical_engine/v3_native.py"
+        "${d1_project}/electromechanical_engine/xlink_native.py"
+        "${d1_project}/hardware/mecanique/cartographe/verification/cable_workbench_prototype.py"
+        "${d1_helpers}/freecad_geometry.py"
+        "${d1_helpers}/workspace_guard.py")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${d1_files})
+    set(d1_pins "")
+    foreach(d1_path IN LISTS d1_files)
+        file(REAL_PATH "${d1_path}" d1_absolute)
+        file(SHA256 "${d1_absolute}" d1_sha)
+        string(APPEND d1_pins "    {\"${d1_absolute}\", \"${d1_sha}\"},\n")
+    endforeach()
+    configure_file(src/V3D1Config.hpp.in V3D1Config.hpp @ONLY)
+    add_executable(cartographe_experimental src/V3D1Cartographer.cpp src/V3D1Reports.cpp src/V3D1PrivateOutput.cpp)
+    target_include_directories(cartographe_experimental PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(cartographe_experimental PRIVATE convergence)
+    if(WIN32)
+        target_link_libraries(cartographe_experimental PRIVATE advapi32)
+    endif()
+    set_target_properties(cartographe_experimental PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+    if(BUILD_TESTING)
+        add_executable(test_l5_v3_d1_reports tests/TestV3D1Reports.cpp src/V3D1Reports.cpp)
+        target_link_libraries(test_l5_v3_d1_reports PRIVATE convergence)
+        set_target_properties(test_l5_v3_d1_reports PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+        add_test(NAME l5_v3_d1_reports COMMAND test_l5_v3_d1_reports)
+    endif()
+endif()
+
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_test(NAME l5_v3_a7_reception COMMAND "${Python3_EXECUTABLE}" -B

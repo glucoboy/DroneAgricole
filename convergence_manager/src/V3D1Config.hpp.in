@@ -1,0 +1,13 @@
+#pragma once
+
+namespace d1::config {
+
+inline constexpr char workspace[] = "@d1_workspace@";
+inline constexpr char checkout[] = "@a6_checkout@";
+inline constexpr char freecadPython[] = "@L5_D1_FREECAD_PYTHON@";
+
+struct PinnedFile { const char *path; const char *sha256; };
+inline constexpr PinnedFile files[] = {
+@d1_pins@};
+
+} // namespace d1::config

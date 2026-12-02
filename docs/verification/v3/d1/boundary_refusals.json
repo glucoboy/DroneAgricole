@@ -1,0 +1,74 @@
+{
+  "schema": "v3.d1.boundary_refusals/1",
+  "status": "PASS",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "physical_admission": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "flight_ready": false,
+  "cli": {
+    "test": "convergence_manager/tests/test_v3_d1_cartographer.py",
+    "status": "PASS",
+    "refusal_exit_code": 2,
+    "outputs_created_by_refusals": 0,
+    "cases": {
+      "active_reference_as_output": "D1_OUTPUT_OUTSIDE_PRIVATE_ROOT",
+      "incorrect_source_sha256": "D1_INVALID_SOURCE_SHA256",
+      "fake_physical_admission_flag": "D1_INVALID_ARGUMENT",
+      "unsupported_operation": "D1_UNSUPPORTED_OPERATION",
+      "unsupported_target": "D1_UNSUPPORTED_TARGET",
+      "missing_provisioned_provider": "D1_PROVIDER_MISSING",
+      "private_copy_changed": "D1_SOURCE_CHANGED",
+      "xlink_rerouted_in_saved_document": "D1_SOURCE_CHANGED",
+      "native_dependency_absent": "D1_MISSING_CLOSURE_FILE",
+      "hardlinked_root": "D1_MISSING_OR_SHARED_FILE",
+      "windows_junction_source_alias": "D1_REDIRECTED_PATH",
+      "concurrent_attempt": "D1_PRIVATE_ROOT_LOCKED",
+      "overwrite_existing_candidate": "D1_OUTPUT_ALREADY_EXISTS",
+      "experimental_domain_claimed_as_a6": "EVIDENCE_CLASS_OR_DOMAIN_DENIED"
+    },
+    "a6_transaction_state": "NOT_RESERVED",
+    "a6_construction": "NOT_RUN",
+    "private_snapshot_files_preserved": 150,
+    "reference_and_authorities_unchanged": true,
+    "windows_link_replay": "Le premier passage a été arrêté à la création du lien matériel par les droits du processus. Avec le droit de créer les témoins, le lien matériel et la jonction sont tous deux refusés par la CLI."
+  },
+  "native_interference": {
+    "test": "convergence_manager/tests/test_v3_d1_native.py",
+    "status": "PASS",
+    "cases_passed": 4,
+    "geometry": "Solides FreeCAD et fonction native de contrôle D.1",
+    "nominal_two_planar_contacts": "PASS",
+    "positive_intersection_1_2_mm3": "COLLISION_FORBIDDEN",
+    "absent_isolator": "NATIVE_COMPONENT_ABSENT",
+    "undeclared_tangency": "CONTACT_FORBIDDEN"
+  },
+  "report_gate": {
+    "test": "l5_v3_d1_reports",
+    "status": "PASS",
+    "injections": 10,
+    "cases": {
+      "native_candidate_without_positive_volume": "D1_NO_OBSERVABLE_GEOMETRY",
+      "positive_collision_in_native_report": "D1_FORBIDDEN_COLLISION_OR_INCOMPLETE_SCAN",
+      "xlink_lost_in_native_report": "D1_INHERITED_XLINKS_CHANGED",
+      "physical_authority_claimed_in_native_report": "D1_EXPERIMENTAL_BOUNDARY_MISSING",
+      "documents_not_closed": "D1_NATIVE_REPORT_INVALID",
+      "shared_build_and_reopen_process": "D1_REOPEN_PROCESS_NOT_INDEPENDENT",
+      "archive_changed_between_save_and_reopen": "D1_SAVE_REOPEN_NONDETERMINISM",
+      "persisted_candidate_brep_changed_at_reopen": "D1_SAVE_REOPEN_NONDETERMINISM",
+      "archive_changed_between_independent_trials": "D1_REPEATED_SAVE_NONDETERMINISM",
+      "reopened_candidate_occurrence_changed_between_trials": "D1_REPEATED_SAVE_NONDETERMINISM"
+    }
+  },
+  "failed_real_attempt_preserved": {
+    "status": "DENY",
+    "published": false,
+    "private_location": ".runtime/d1-candidates/.quarantine-fJfTvz",
+    "cli_reason": "D1_DEPLOYMENT_CHANGED",
+    "internal_reopen_reason": "NATIVE_SAVE_NONDETERMINISTIC",
+    "native_explanation": "Les exports contextuels du solide différaient sur le premier bit du mot d’état OCCT du solide. La géométrie locale, la pose, le BRep sauvegardé et l’identité de l’archive sont désormais contrôlés séparément. La compilation et le rejeu final utilisent le même code scellé."
+  },
+  "not_run": [
+    "Création Windows d’un lien symbolique avec privilège dédié. Le test redirigé a employé une jonction NTFS.",
+    "Essais matériels, qualification pour fabrication et vol. Périmètre D.1 limité à la CAO."
+  ]
+}

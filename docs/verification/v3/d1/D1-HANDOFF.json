@@ -1,0 +1,75 @@
+{
+  "schema": "v3.d1.handoff/1",
+  "branch": "codex/v3-d1-cartographer-experimental-adapter",
+  "base_d0_commit": "b1dbb0368a74a79aa272c9be9270d76cc33b7b69",
+  "acceptance": "acceptance.json",
+  "verdict": "V3_D1_EXPERIMENTAL_ADAPTER_GO",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "warning": "DESIGN_HYPOTHESIS_NOT_FOR_MANUFACTURE",
+  "physical_admission": "DENY",
+  "V3_D1_PHYSICAL_ADMISSION": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "flight_ready": false,
+  "configuration": "prototype_cartographe_sans_dock",
+  "snapshot": {
+    "relative_to_primary_workspace": ".runtime/d0/20261128-int4-401821d",
+    "handoff": "D0-HANDOFF.json",
+    "handoff_sha256": "cfd625062f06f6c2f9d171f93d89c1c173f369fbba4ca2638b226497735102e0",
+    "copy": "copy",
+    "entry": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+    "source_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+    "closure_sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+    "sealed_files": 150,
+    "active_natives": 137,
+    "xlinks": 375,
+    "public_handoff": "../d0/D0-HANDOFF.json"
+  },
+  "mapping": "cartographer_mapping.json",
+  "domain": "experimental_domain.json",
+  "unknowns": "unknowns_and_assumptions.json",
+  "command": {
+    "build_recipe": "README.md",
+    "cmake_source": "convergence_manager",
+    "cmake_target": "cartographe_experimental",
+    "build_option": "L5_D1_EXPERIMENTAL=ON",
+    "workspace_option": "L5_D1_WORKSPACE",
+    "provider_option": "L5_D1_FREECAD_PYTHON",
+    "binary_relative_to_primary_workspace": ".runtime/d1w/.runtime/d1cli/cartographe_experimental.exe",
+    "working_directory": "Checkout principal du projet",
+    "dry_run_args": [
+      "--dry-run",
+      "--snapshot", ".runtime/d0/20261128-int4-401821d",
+      "--source-sha256", "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+    ],
+    "attempt_build_args": [
+      "--attempt-build",
+      "--snapshot", ".runtime/d0/20261128-int4-401821d",
+      "--source-sha256", "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+      "--operation", "CREATE_SUPPORT",
+      "--target", "anchor:iso-carrier",
+      "--output", ".runtime/d1-candidates/e1-p64-01"
+    ],
+    "success_exit_code": 0,
+    "refusal_exit_code": 2,
+    "dry_run_creates_files": false,
+    "provider_required_for_dry_run": false
+  },
+  "candidate": {
+    "carrier": "P64",
+    "engine_id": "D1IsoCarrierSupport",
+    "native_name": "ReferenceBox",
+    "native_type": "Part::Box",
+    "receipt": "receipt.json",
+    "entry_field": "candidate_entry",
+    "relative_entry": "copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+    "preserve_relative_xlinks": true,
+    "destination": "Dossier neuf directement sous .runtime/d1-candidates/",
+    "private_artifact": true
+  },
+  "first_remaining_blocker": {
+    "status": "UNKNOWN",
+    "id": "UART-MOUNT-001",
+    "description": "Identité et datums applicables du lot, fixation et chemin d’effort P64, puis volumes de geste et accès CAN1 sous protections en place.",
+    "authority": "../a6/physical_readiness.json"
+  }
+}
