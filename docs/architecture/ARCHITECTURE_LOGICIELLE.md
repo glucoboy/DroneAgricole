@@ -535,6 +535,23 @@ validation des empreintes. L’audit fonctionne sans fournisseur FreeCAD.
 [Interface et rejeu E1](../verification/v3/d1/README.md) ·
 [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
 
+#### Recherche couplée de parcours privés V3 AIRY — Implémenté
+
+`cartographe_reroute` explore des déplacements bornés des nœuds de routes
+extraits de D.0. Il conserve les extrémités et la direction des tronçons
+terminaux. `V3Search` combine jusqu’à quatre parcours et contrôle toutes
+les paires. Le criblage utilise les segments continus, le rayon CAO et les
+boîtes englobantes des obstacles. La diversité des plans exige un écart
+mesuré entre polylignes. Le plafond de recherche et les amplitudes sont
+déclarés dans le [contrat](../verification/v3/carto_final/search_contract.json).
+
+L’adaptateur FreeCAD retrouve chaque définition par son XLink, vérifie son
+unicité et régénère `WireFlex` et `ArchCable` dans une copie D.0 neuve. La
+mesure après réouverture décide du dégagement nominal. Sur P75, le cadre
+occupait une zone déjà signalée par le criblage de D.0 et le score relatif
+de boîtes a manqué la nouvelle interférence exacte.
+[Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
+
 ## 3. Contexte et déploiement
 
 ```text
@@ -1513,6 +1530,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Recherche couplée V3 AIRY en C++17 et mutation des définitions XLink sur copies privées. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 
 - **2 décembre 2026** — V3-D.1 relie la base D.0 au constructeur FreeCAD sur copie privée avec audit et contrôles de publication. [Adaptateur](#cartographe-v3-d1-logiciel)
 

@@ -1,0 +1,229 @@
+{
+  "schema": "v3.carto_final.regressions/1",
+  "tested_code_commit": "320f7a387fb15bb2334a70dd3f4090593c21e8dd",
+  "strict_cpp17": {
+    "status": "PASS",
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l5-final-build.log",
+      "sha256": "0c6c1df953efabb7d8e020d8d176cc8abdae7753d267e8bd762afb446357e762",
+      "bytes": 569
+    }
+  },
+  "L5": {
+    "status": "PASS",
+    "tests": "14/14",
+    "report": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l5-ctest.xml",
+      "sha256": "4b11d8617ea5265d97c45987ea4ee6f6322eb2163211a00e2ac9aa2672e19910",
+      "bytes": 8110
+    }
+  },
+  "L3": {
+    "status": "PASS",
+    "tests": "5/5 après rejeu du timeout initial",
+    "initial": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l3-sealed-ctest.xml",
+      "sha256": "65730fc717252a0bf7a7302c8bb1ede4ff21acf5b228e819f228e498e03e7355",
+      "bytes": 6664
+    },
+    "retry": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l3-retry.xml",
+      "sha256": "be5d41edf1cd6efadb35c9b5dcbf6ffea6cdac910354ebf5f68f0c69f40ac9c1",
+      "bytes": 1505
+    },
+    "scope": "Binaires L3 INT.4. Sources L3 identiques à INT.4."
+  },
+  "L4": {
+    "status": "PASS",
+    "tests": "7/7",
+    "report": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l4-ctest.xml",
+      "sha256": "b64c436e8986f212e8ed9f855261ac5278d4373c057a5ad1c3e9d11884897509",
+      "bytes": 4889
+    },
+    "scope": "Binaires L4 INT.4. Cas XLink rejoué avec ELECTROMECHANICAL_FREECAD_PYTHON."
+  },
+  "L1": {
+    "status": "PASS",
+    "tests": "24/24",
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l1-sealed.log",
+      "sha256": "c7f87af0d5ac22d0891e5dda7a43560fb5684141f28b213e577607c1044206af",
+      "bytes": 4285
+    }
+  },
+  "L2": {
+    "status": "PASS",
+    "tests": "7/7",
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/l2-sealed.log",
+      "sha256": "8c3256b6716ae96e16f638d485089c9030072768ee7696ff22c36873ab0468b9",
+      "bytes": 1347
+    }
+  },
+  "T0": {
+    "status": "PARTIAL",
+    "cartographe_t0_contracts": "PASS",
+    "cartographe_sitl_t0_contracts": "TIMEOUT",
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/t0-ctest.log",
+      "sha256": "a7f164232948c6b3477f3a24d9ebf745e589d862d25b060ff9e04c8fd561ff3b",
+      "bytes": 506
+    }
+  },
+  "C2_multiharness": {
+    "status": "PASS",
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/multiharness-c2.log",
+      "sha256": "b5268c0e38ead67705bc43a83d37649003a8e466ad7f6f78a6d1e40c0322016b",
+      "bytes": 49
+    }
+  },
+  "C3_full_campaign": {
+    "status": "NOT_RUN",
+    "reason": "Rejeu spatial natif ciblé sur C.4 T1."
+  },
+  "C4_T1": {
+    "status": "PASS",
+    "result": {
+      "path": ".runtime/airy-final-build/.runtime/airy-c4-regression/t1/summary.json",
+      "sha256": "87fb4e0b34aa6d26fab0818e3a4d54e8d8c63229b8d705aed49c0efae168a9b4",
+      "bytes": 8269
+    },
+    "log": {
+      "path": ".runtime/v3-carto-final/20261202-airy-final/c4-t1-final.log",
+      "sha256": "c25b351728fbc50f7f989a8de3ef20f012a7848b9aa5e1371510d797ab37ca10",
+      "bytes": 21
+    }
+  },
+  "C4_T2_T3_T4": {
+    "status": "NOT_RUN",
+    "reason": "Le rejeu ciblé a couvert la régression de recherche spatiale à deux câbles en T1."
+  },
+  "A5_A7": {
+    "status": "PASS",
+    "covered_in_ctest_l5": [
+      "l5_v3_a5_authority",
+      "l5_v3_a7_reception"
+    ],
+    "trust_pin": "EMPTY"
+  },
+  "A6_signed_transactions": {
+    "status": "NOT_RUN",
+    "reason": "Réception signée de banc hors du rejeu ciblé."
+  },
+  "negative_runtime": [
+    {
+      "name": "endpoint",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/endpoint.log",
+      "log_sha256": "ec18d4a1b9adcf64aa788c9bef077ce6e8887324f59751c1fe7bc746f6f1ec2b",
+      "status": "PASS"
+    },
+    {
+      "name": "identical",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/identical.log",
+      "log_sha256": "b00a8a109235a14f8c57891fd098bde32092d7833b3f0e16c4b6532b13cbae51",
+      "status": "PASS"
+    },
+    {
+      "name": "regeneration",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/regeneration.log",
+      "log_sha256": "d7fe97452d0ca407a120ae5756122c119931ff47bc5451f90b8864fdce8141ac",
+      "status": "PASS"
+    },
+    {
+      "name": "active-destination",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/active-destination.log",
+      "log_sha256": "bed8c4fe48127f879af56f9097b15993a62da241490f89117ef232b505c9c676",
+      "status": "PASS"
+    },
+    {
+      "name": "already-published",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/already-published.log",
+      "log_sha256": "f67c3a5754c51b6a60a06aa6be0225921db5506eef23c3cfa4bf02e08a2fef7c",
+      "status": "PASS"
+    },
+    {
+      "name": "parent-redirection",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/parent-redirection.log",
+      "log_sha256": "0308a920324d08d2fa7fcf533c7bdac24e7b10305656bdc4d92647346257d0a1",
+      "status": "PASS"
+    },
+    {
+      "name": "sha-altered",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/sha-altered.log",
+      "log_sha256": "39c71ef9e1913782968b283bbdac4ca63d885902990a869cb2e244a5f48f3ff2",
+      "status": "PASS"
+    },
+    {
+      "name": "broken-xlink",
+      "exit_code": 1,
+      "log": ".runtime/v3-carto-final/20261202-airy-final/negatives/broken-xlink.log",
+      "log_sha256": "2299d97e0229d1bb320e5f037b4009472543116652b79fae78050ae6a0f51ce1",
+      "status": "PASS"
+    },
+    {
+      "name": "budget",
+      "status": "PASS",
+      "exit_code": 0,
+      "trace": {
+        "combination_budget_exhausted": true,
+        "combinations": 1,
+        "inter_route_checks": 6,
+        "local_search": {
+          "AIRY": {
+            "invalid_fillet_or_lead": 0,
+            "obstacle_segment_checks": 46850,
+            "route_trials": 21,
+            "shortlist": 6
+          },
+          "AIRY_ETH": {
+            "invalid_fillet_or_lead": 5,
+            "obstacle_segment_checks": 78064,
+            "route_trials": 33,
+            "shortlist": 6
+          },
+          "AIRY_PWR": {
+            "invalid_fillet_or_lead": 0,
+            "obstacle_segment_checks": 91476,
+            "route_trials": 33,
+            "shortlist": 6
+          },
+          "AIRY_SYNC": {
+            "invalid_fillet_or_lead": 0,
+            "obstacle_segment_checks": 15057,
+            "route_trials": 9,
+            "shortlist": 6
+          }
+        },
+        "proposal_limit_reached": false,
+        "rejected_diversity": 0,
+        "rejected_fewer_than_two_changes": 1
+      }
+    },
+    {
+      "name": "deduplication",
+      "status": "PASS",
+      "exit_code": 0,
+      "unique": 12,
+      "refused": 213
+    }
+  ],
+  "native_new_obstacle": {
+    "status": "PASS",
+    "reason": "Le contrôle des BRep rouverts élimine les quatre variantes à cause de P75."
+  },
+  "negative_not_run": [
+    "Deux instances de la même définition au sein d’une fermeture modifiée et authentifiée",
+    "Vraie jonction NTFS, lien dur et interruption concurrrente pendant la sauvegarde"
+  ],
+  "physical_tests": "NOT_RUN",
+  "Gazebo_PX4_flight": "NOT_RUN"
+}

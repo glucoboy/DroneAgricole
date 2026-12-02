@@ -878,6 +878,15 @@ et non une reconstruction globale prétendument acceptée.
 Les longueurs sont des axes modélisés, sans libération de longueurs de coupe.
 Le graphe polyligne du planificateur mesure 12 782,583 mm et ne remplace pas
 ces mesures natives. Ses 423 sites ne sont pas des fixations fabriquées.
+
+Sur D.0, les mesures AIRY localisent les six volumes communs dans
+l’éclatement nominal du cordon OEM candidat, autour de
+`(-80, 64, 120) mm`. Les positions de jonction sont des proxys CAO
+et l’architecture interne du cordon reste **À valider**. Les variantes
+couplées sauvegardées créent une interférence entre AIRY_PWR et le cadre
+P75. Le témoin unitaire Ethernet démontre la modification native avec
+ses extrémités et son profil conservés.
+[Essai sur copies privées](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 L'inventaire des occurrences, poses, obstacles et contrôles est dans
 [baseline_volumes.json](../../hardware/mecanique/cartographe/verification/reconstruction_faisceaux/baseline_volumes.json) ;
 les résultats consolidés et les réserves sont dans
@@ -2894,6 +2903,8 @@ présentée comme référence.
   et fichiers machine-lisibles de `verification/`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Jonction AIRY et interférences P75 remesurées sur les variantes de routage privées. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 
 - **2 décembre 2026** — Réouverture E1 du cartographe complet avec la butée P64 expérimentale. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1e1)
 

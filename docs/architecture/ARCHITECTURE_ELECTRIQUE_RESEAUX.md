@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-ELEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 18 novembre 2026 |
+| Dernière mise à jour | 2 décembre 2026 |
 | Statut | architecture candidate ; schémas, faisceaux et qualifications **À valider** |
 
 ## 1. Objet
@@ -1704,8 +1704,13 @@ liaison**, y compris les retraits historiques. Depuis le 10 octobre, W38 relie
 le côté drone du connecteur manuel au PM08-CAN IN ; W39 (JETI → PM08) et
 W-JETI-COMMANDE sont exclus, quantité zéro, sans réutiliser leurs identifiants.
 Les fonctions
-Airy W10/W15/W23 partagent un cordon physique ; W18/W34 partagent le cordon
-M8 de la Basler. W14/W19 sont internes à la porteuse, W27/W28 sans fil,
+Airy W10/W15/W23 sont attribuées au même cordon OEM candidat. Les volumes
+communs des quatre définitions CAO sont mesurés dans la zone nominale de
+leur jonction. Le brochage, la constitution interne du cordon, les repères
+de raccordement et les volumes de service restent **À valider**.
+[Mesures AIRY](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
+W18/W34 partagent le cordon M8 de la Basler. W14/W19 sont internes à la
+porteuse, W27/W28 sans fil,
 W17/W26 réservées et W42 retirée avec le dock. W43 devient la recharge
 manuelle protégée. Le choix d'implantation du 11 octobre monte l'antenne
 Helical directement sur son récepteur : `ELEC-F22` est à quantité zéro,
@@ -2900,6 +2905,8 @@ intégrité USB3 du cordon sur mesure restent à valider.
 [Gaine Twist-In19 170-01014](https://www.hellermanntyton.com/products/open-woven-sleeves/twist-in-19-2-m/170-01014).
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Précise le statut de la jonction nominale AIRY et des interfaces physiques du cordon OEM candidat.
 
 - **18 novembre 2026** — Réconciliation V3-A du diagnostic BMS et des incertitudes F40/F41 à partir des autorités existantes.
 

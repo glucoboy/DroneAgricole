@@ -3529,6 +3529,28 @@ les datums, la fixation et le chemin d’effort P64 (`UART-MOUNT-001`)
 restent **À valider**. L’autorité physique demeure `DENY`.
 [Restauration et ouverture](verification/v3/d1e1/README_OPEN_FREECAD.md)
 
+<a id="cartographe-v3-airy"></a>
+#### Reroutage expérimental V3 des quatre AIRY — 2 décembre 2026
+
+`T-CARTO-V3-AIRY` soutient ORCH-CAO-MASSE-1 en vérifiant quels
+recouvrements des faisceaux relèvent de la géométrie de la jonction et
+quels changements entraînent une régression d’intégration. Les mesures
+portent sur D.0 et des copies privées du cartographe sans dock sous
+Windows amd64, FreeCAD 1.1.3, OCCT 7.8.1 et Cables 0.3.7.
+
+| Exigence | Composant et essai | Résultat constructeur |
+|---|---|---|
+| `MEC-ARC-001` | Fermeture D.0 et ouverture native indépendante du processus de sauvegarde | 150 fichiers scellés, 137 documents ouverts, 375 XLinks et 2 772 chemins. Les empreintes des fichiers protégés concordent. |
+| `CAB-CARTO-001` | Mutation unitaire puis recherche `REROUTE_ONLY` couplée | Le témoin Ethernet conserve le profil, les axes et les extrémités CAO. La recherche évalue 1 296 combinaisons et retient 12 propositions distinctes. Les quatre variantes couplées rouvertes modifient les quatre solides et leurs courbes. |
+| `MEC-INT-001` | Intersections OCCT sur les BRep rouverts | D.0 totalise 65,0687448300927 mm³ dans l’éclatement nominal. Les quatre variantes n’abaissent pas ce total et introduisent un recouvrement AIRY_PWR/P75 compris entre 0,013786 et 249,873891 mm³. |
+
+La mutation CAO privée est **Implémenté**. Le constructeur présente le
+témoin unitaire et les variantes à la revue indépendante. Le seuil de gain,
+le dégagement au cadre P75 et les captures graphiques conditionnent le
+verdict de la campagne. Les repères et le service physiques restent
+**À valider**. Admission physique `DENY`.
+[Preuves constructeur](verification/v3/carto_final/BUILDER_REPORT.md)
+
 ### 12.2 Carte avionique CA01 — ébauche schématique, 20 septembre 2026
 
 Résultat historique V0.1 ; la révision courante est décrite au §12.3.
@@ -4913,6 +4935,9 @@ preuves d’autorité relatives aux opérations envisagées.
 parcours et du support en banc avec un domaine restreint après gel.
 [V3-D](#cartographe-v3-d) maintient la lecture seule du cartographe et fixe
 la collecte préalable à une décision sur le support et les cheminements.
+[V3 AIRY](#cartographe-v3-airy) éprouve la reconstruction native sur copies.
+Le cadre P75 borne l’ajustement des parcours et la définition physique
+de l’éclatement OEM reste à instruire pour clore les terminaisons.
 [V3-A.4](#cartographe-v3-a4) fournit le formulaire et l'import préliminaire
 de ces relevés. Le budget de construction du cartographe reste nul tant que
 le dossier du couple `CREATE_SUPPORT(iso)` n'est pas admis.
@@ -5606,6 +5631,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **2 décembre 2026** — Reroutage AIRY sur le cartographe complet privé, mesures de jonction et interférences du cadre P75. [Résultat](#cartographe-v3-airy)
 
 - **2 décembre 2026** — E1 sauvegarde et remesure une butée P64 sur une copie privée du cartographe complet. [Résultat](#cartographe-v3-d1e1)
 
