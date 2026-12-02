@@ -690,21 +690,37 @@ struct SpatialRoute {
     qsizetype nonTerminalHints;
 };
 
-std::optional<RouteSample> filletSpatial(const Scene &scene, const std::vector<Vector> &knots)
+template<typename Route, typename Evaluate>
+void forEachCombination(const std::vector<std::vector<Route>> &routes, Evaluate evaluate)
 {
-    if (knots.size() < static_cast<std::size_t>(scene.minPoints) ||
-        knots.size() > static_cast<std::size_t>(scene.maxPoints))
-        return {};
-    RouteSample result;
-    for (const auto &knot : knots)
-        result.points.push_back(scene.frame.world(knot));
-    for (std::size_t index = 1; index < knots.size(); ++index) {
-        if (knots[index][0] <= knots[index - 1][0] + epsilon ||
-            !v3SegmentInBoxes(result.points[index - 1], result.points[index], scene.polycorridors))
-            return {};
+    if (routes.empty() || std::any_of(routes.begin(), routes.end(), [](const auto &row) { return row.empty(); }))
+        return;
+    std::vector<std::size_t> indices(routes.size());
+    while (true) {
+        evaluate(indices);
+        auto carry = indices.size();
+        while (carry > 0) {
+            --carry;
+            if (++indices[carry] < routes[carry].size())
+                break;
+            indices[carry] = 0;
+        }
+        if (carry == 0 && indices[0] == 0)
+            break;
     }
-    std::vector<double> trims(knots.size());
-    for (std::size_t index = 1; index + 1 < knots.size(); ++index) {
+}
+
+std::optional<RouteSample> filletRoute(std::vector<Vector> points, double radius,
+                                       const std::vector<Bounds> &corridors)
+{
+    RouteSample result;
+    result.points = std::move(points);
+    for (std::size_t index = 1; index < result.points.size(); ++index)
+        if (norm(subtract(result.points[index], result.points[index - 1])) <= epsilon ||
+            (!corridors.empty() && !v3SegmentInBoxes(result.points[index - 1], result.points[index], corridors)))
+            return {};
+    std::vector<double> trims(result.points.size());
+    for (std::size_t index = 1; index + 1 < result.points.size(); ++index) {
         const auto corner = result.points[index];
         const auto in = unit(subtract(corner, result.points[index - 1]));
         const auto out = unit(subtract(result.points[index + 1], corner));
@@ -717,24 +733,39 @@ std::optional<RouteSample> filletSpatial(const Scene &scene, const std::vector<V
                 return {};
             continue;
         }
-        trims[index] = scene.bendRadius * std::tan(half);
-        const auto radial = scale(unit(turnNormal), -scene.bendRadius);
+        trims[index] = radius * std::tan(half);
+        const auto radial = scale(unit(turnNormal), -radius);
         const auto start = subtract(corner, scale(in, trims[index]));
-        if (!v3ArcInBoxes(subtract(start, radial), radial, scale(in, scene.bendRadius),
-                         sweep, scene.polycorridors))
+        if (!corridors.empty() && !v3ArcInBoxes(subtract(start, radial), radial, scale(in, radius),
+                                                sweep, corridors))
             return {};
-        result.rounding = std::max(result.rounding, scene.bendRadius * (1 - std::cos(half)));
-        result.length += 2 * (scene.bendRadius * half - trims[index]);
+        result.rounding = std::max(result.rounding, radius * (1 - std::cos(half)));
+        result.length += 2 * (radius * half - trims[index]);
     }
-    for (std::size_t index = 1; index < knots.size(); ++index) {
-        const auto length = norm(subtract(knots[index], knots[index - 1]));
+    for (std::size_t index = 1; index < result.points.size(); ++index) {
+        const auto length = norm(subtract(result.points[index], result.points[index - 1]));
         if (length <= trims[index - 1] + trims[index] + epsilon)
             return {};
         result.length += length;
     }
-    if (result.length + epsilon < scene.minLength || result.length - epsilon > scene.maxLength)
-        return {};
     return result;
+}
+
+std::optional<RouteSample> filletSpatial(const Scene &scene, const std::vector<Vector> &knots)
+{
+    if (knots.size() < static_cast<std::size_t>(scene.minPoints) ||
+        knots.size() > static_cast<std::size_t>(scene.maxPoints))
+        return {};
+    for (std::size_t index = 1; index < knots.size(); ++index)
+        if (knots[index][0] <= knots[index - 1][0] + epsilon)
+            return {};
+    std::vector<Vector> points;
+    for (const auto &knot : knots)
+        points.push_back(scene.frame.world(knot));
+    auto route = filletRoute(std::move(points), scene.bendRadius, scene.polycorridors);
+    if (!route || route->length + epsilon < scene.minLength || route->length - epsilon > scene.maxLength)
+        return {};
+    return route;
 }
 
 std::vector<SpatialRoute> spatialRoutes(Scene scene, Vector pose, const Quaternion &rotation, const QString &strategy)
@@ -932,27 +963,32 @@ QJsonObject spatialProposals(const std::vector<HarnessScene> &scenes, const std:
             qsizetype nonTerminalHints;
         };
         std::vector<Combination> choices;
-        for (std::size_t first = 0; first < routes[0].size(); ++first) {
-            for (std::size_t second = 0; second < routes[1].size(); ++second) {
-                const auto &a = routes[0][first];
-                const auto &b = routes[1][second];
-                QStringList issues;
-                for (const auto &issue : a.issues)
-                    issues.append(scenes[0].id + '/' + issue);
-                for (const auto &issue : b.issues)
-                    issues.append(scenes[1].id + '/' + issue);
-                const auto separation = routeGap(a.points, b.points, scenes[0].scene.cableRadius +
-                    scenes[1].scene.cableRadius + a.route.rounding + b.route.rounding);
-                const bool tight = separation + epsilon < requiredGap;
-                if (tight)
-                    issues.append("inter-harness/" + scenes[0].id + '/' + scenes[1].id);
-                const QJsonObject values{
-                    {scenes[0].id, QJsonObject{{"route_points_mm", a.points}, {"bend_radius_mm", scenes[0].scene.bendRadius}}},
-                    {scenes[1].id, QJsonObject{{"route_points_mm", b.points}, {"bend_radius_mm", scenes[1].scene.bendRadius}}}};
-                choices.push_back({values, issues, a.route.length + b.route.length, separation,
-                                   static_cast<int>(first + second), a.nonTerminalHints + b.nonTerminalHints + tight});
+        forEachCombination(routes, [&](const auto &selection) {
+            Combination choice{{}, {}, 0, std::numeric_limits<double>::infinity(), 0, 0};
+            for (std::size_t i = 0; i < selection.size(); ++i) {
+                const auto &route = routes[i][selection[i]];
+                const auto &harness = scenes[i];
+                for (const auto &issue : route.issues)
+                    choice.issues.append(harness.id + '/' + issue);
+                choice.routes.insert(harness.id, QJsonObject{{"route_points_mm", route.points},
+                                                            {"bend_radius_mm", harness.scene.bendRadius}});
+                choice.length += route.route.length;
+                choice.priority += static_cast<int>(selection[i]);
+                choice.nonTerminalHints += route.nonTerminalHints;
             }
-        }
+            for (std::size_t i = 0; i < selection.size(); ++i)
+                for (std::size_t j = i + 1; j < selection.size(); ++j) {
+                    const auto &a = routes[i][selection[i]], &b = routes[j][selection[j]];
+                    const auto gap = routeGap(a.points, b.points, scenes[i].scene.cableRadius +
+                        scenes[j].scene.cableRadius + a.route.rounding + b.route.rounding);
+                    choice.gap = std::min(choice.gap, gap);
+                    if (gap + epsilon < requiredGap) {
+                        choice.issues.append("inter-harness/" + scenes[i].id + '/' + scenes[j].id);
+                        ++choice.nonTerminalHints;
+                    }
+                }
+            choices.push_back(std::move(choice));
+        });
         std::stable_sort(choices.begin(), choices.end(), [](const auto &left, const auto &right) {
             return std::tuple{left.nonTerminalHints, left.issues.size(), left.priority} <
                    std::tuple{right.nonTerminalHints, right.issues.size(), right.priority};
@@ -1022,7 +1058,7 @@ QJsonObject multiharness(const QJsonObject &domain, const QJsonObject &baseline,
     require(routeAlternative >= 0 && routeAlternative <= 1, "Raffinement multi-faisceaux hors budget");
     const auto harnesses = domain.value("harnesses").toObject();
     const auto options = domain.value("support_options").toObject();
-    require(harnesses.size() >= 2 && harnesses.size() <= (spatial ? 2 : 6) && options.size() >= (spatial ? 1 : 2) && options.size() <= 8,
+    require(harnesses.size() >= 2 && harnesses.size() <= (spatial ? 4 : 6) && options.size() >= (spatial ? 1 : 2) && options.size() <= 8,
             "Domaine multi-faisceaux incomplet");
     const auto restricted = problem.value("narrowing").toObject().value("support_zones").toArray();
     QStringList supportIds;
@@ -1187,7 +1223,216 @@ QJsonObject multiharness(const QJsonObject &domain, const QJsonObject &baseline,
             {"unknowns", QJsonArray{"SERVICE_SWEEPS", "CONTACT_ENGAGEMENT", "BRep_INTERFERENCE"}}};
 }
 
+struct RerouteOption {
+    QJsonArray points;
+    QJsonArray outsideJunction;
+    QSet<QString> obstacleHints;
+    double sweptRadius;
+    double length;
+    int addedHints;
+};
+
+struct RerouteCombination {
+    QJsonObject plan;
+    QJsonObject pairs;
+    QJsonArray actions;
+    double length = 0;
+    double clearancePenalty = 0;
+    int obstacleHints = 0;
+};
+
+double directedPolylineWitness(const QJsonArray &points, const QJsonArray &polyline)
+{
+    double farthest = 0;
+    for (const auto &point : points) {
+        double closest = std::numeric_limits<double>::infinity();
+        for (qsizetype i = 1; i < polyline.size(); ++i)
+            closest = std::min(closest, pointSegmentDistance(numbers<3>(point), numbers<3>(polyline.at(i - 1)),
+                                                             numbers<3>(polyline.at(i))));
+        farthest = std::max(farthest, closest);
+    }
+    return farthest;
+}
+
+bool diverseReroute(const QJsonObject &a, const QJsonObject &b, double distance)
+{
+    for (auto it = a.begin(); it != a.end(); ++it) {
+        const auto first = it.value().toArray(), second = b.value(it.key()).toArray();
+        if (std::max(directedPolylineWitness(first, second), directedPolylineWitness(second, first)) > distance)
+            return true;
+    }
+    return false;
+}
+
+std::vector<RerouteOption> rerouteOptions(const QJsonObject &cable, const QJsonObject &obstacles,
+                                          const QJsonArray &offsets, Vector junction, double clip,
+                                          int limit, QJsonObject &counters)
+{
+    const double radius = cable.value("fillet_mm").toDouble();
+    const double tube = cable.value("diameter_mm").toDouble() / 2;
+    std::vector<Vector> anchors;
+    for (const auto &point : cable.value("world_points_mm").toArray())
+        anchors.push_back(numbers<3>(point));
+    require(radius > 0 && tube > 0 && anchors.size() >= 4 && anchors.size() <= 32, "Route D.0 invalide");
+    const bool junctionFirst = norm(subtract(anchors.front(), junction)) <= epsilon;
+    require(junctionFirst != (norm(subtract(anchors.back(), junction)) <= epsilon), "Jonction terminale ambiguë");
+    const auto atJunction = junctionFirst ? 0u : anchors.size() - 1;
+    const auto lead = junctionFirst ? 1u : anchors.size() - 2;
+    std::vector<RerouteOption> options;
+    QSet<QString> nominalHints;
+    int evaluations = 0, rejectedFillets = 0, obstacleChecks = 0;
+    const auto consider = [&](const std::vector<Vector> &points) {
+        ++evaluations;
+        auto route = filletRoute(points, radius, {});
+        if (!route || norm(subtract(points[lead], junction)) <= clip + epsilon) {
+            ++rejectedFillets;
+            return;
+        }
+        RerouteOption option{{}, {}, {}, tube + route->rounding, route->length, 0};
+        for (std::size_t i = 0; i < points.size(); ++i) {
+            option.points.append(json(points[i]));
+            option.outsideJunction.append(json(i == atJunction
+                ? add(junction, scale(unit(subtract(points[lead], junction)), clip)) : points[i]));
+        }
+        for (auto it = obstacles.begin(); it != obstacles.end(); ++it) {
+            const auto box = readBounds(it.value());
+            for (std::size_t i = 1; i < points.size(); ++i) {
+                ++obstacleChecks;
+                if (segmentGap(points[i - 1], points[i], box) <= option.sweptRadius + epsilon) {
+                    option.obstacleHints.insert(it.key());
+                    break;
+                }
+            }
+        }
+        if (options.empty())
+            nominalHints = option.obstacleHints;
+        option.addedHints = (option.obstacleHints - nominalHints).size();
+        options.push_back(std::move(option));
+    };
+    consider(anchors);
+    require(!options.empty(), "La géométrie D.0 ne passe pas le filtre analytique");
+    for (std::size_t i = 1; i + 1 < anchors.size(); ++i) {
+        const bool terminal = i == 1 || i + 2 == anchors.size();
+        const auto terminalDirection = [&] {
+            if (i == 1)
+                return unit(subtract(anchors[i], anchors.front()));
+            if (i + 2 == anchors.size())
+                return unit(subtract(anchors[i], anchors.back()));
+            return Vector{};
+        }();
+        for (const auto value : offsets) {
+            const double offset = value.toDouble();
+            require(std::isfinite(offset) && std::abs(offset) >= 1 && std::abs(offset) <= 8,
+                    "Décalage d'exploration invalide");
+            for (int axis = 0; axis < (terminal ? 1 : 3); ++axis) {
+                auto points = anchors;
+                if (terminal)
+                    points[i] = add(points[i], scale(terminalDirection, offset));
+                else
+                    points[i][axis] += offset;
+                consider(points);
+            }
+        }
+    }
+    std::stable_sort(options.begin() + 1, options.end(), [](const auto &a, const auto &b) {
+        return std::tuple{a.addedHints, a.length} < std::tuple{b.addedHints, b.length};
+    });
+    if (options.size() > static_cast<std::size_t>(limit))
+        options.resize(limit);
+    counters = {{"route_trials", evaluations}, {"invalid_fillet_or_lead", rejectedFillets},
+                {"obstacle_segment_checks", obstacleChecks}, {"shortlist", static_cast<int>(options.size())}};
+    return options;
+}
+
 } // namespace
+
+QJsonObject generateV3RerouteOnly(const QJsonObject &domain, const QJsonObject &budget)
+{
+    require(domain.value("source_root_sha256").toString().size() == 64, "Empreinte de référence absente");
+    const auto cables = domain.value("cables").toObject();
+    const auto obstacles = domain.value("obstacle_bounds_mm").toObject();
+    const auto offsets = budget.value("offsets_mm").toArray();
+    const auto junction = numbers<3>(domain.value("junction_world_mm"));
+    const double clip = budget.value("breakout_screen_mm").toDouble();
+    const double diversity = budget.value("min_diversity_mm").toDouble();
+    const int limit = budget.value("max_routes_per_cable").toInt();
+    const int maxCombinations = budget.value("max_combinations").toInt();
+    const int maxProposals = budget.value("max_proposals").toInt();
+    require(cables.size() >= 2 && cables.size() <= 4 && obstacles.size() <= 2000 &&
+            !offsets.isEmpty() && offsets.size() <= 8 && clip > 0 && clip <= 30 && diversity > 0 &&
+            limit >= 2 && limit <= 8 && maxCombinations > 0 && maxCombinations <= 4096 &&
+            maxProposals > 0 && maxProposals <= 64, "Budget ou domaine de reroutage invalide");
+    const auto ids = cables.keys();
+    std::vector<std::vector<RerouteOption>> routes;
+    QJsonObject localSearch;
+    for (const auto &id : ids) {
+        QJsonObject counters;
+        routes.push_back(rerouteOptions(cables.value(id).toObject(), obstacles, offsets, junction, clip, limit, counters));
+        localSearch.insert(id, counters);
+    }
+    std::vector<RerouteCombination> ranked;
+    int trials = 0, pairChecks = 0, fewerThanTwoChanges = 0;
+    bool budgetExhausted = false;
+    forEachCombination(routes, [&](const auto &selection) {
+        if (trials == maxCombinations) {
+            budgetExhausted = true;
+            return;
+        }
+        ++trials;
+        RerouteCombination choice;
+        for (qsizetype i = 0; i < ids.size(); ++i) {
+            const auto &option = routes[i][selection[i]];
+            choice.plan.insert(ids[i], option.points);
+            if (selection[i] != 0)
+                choice.actions.append(QJsonObject{{"operation", "REROUTE_HARNESS"}, {"cable", ids[i]},
+                                                  {"world_points_mm", option.points}});
+            choice.obstacleHints += option.addedHints;
+            choice.length += option.length;
+            for (qsizetype j = 0; j < i; ++j) {
+                const auto &other = routes[j][selection[j]];
+                const double gap = routeGap(option.outsideJunction, other.outsideJunction,
+                                            option.sweptRadius + other.sweptRadius);
+                choice.pairs.insert(ids[j] + '/' + ids[i], gap);
+                choice.clearancePenalty += std::max(0.0, -gap);
+                ++pairChecks;
+            }
+        }
+        if (choice.actions.size() >= 2)
+            ranked.push_back(std::move(choice));
+        else
+            ++fewerThanTwoChanges;
+    });
+    std::stable_sort(ranked.begin(), ranked.end(), [](const auto &a, const auto &b) {
+        return std::tuple{a.obstacleHints, a.clearancePenalty, a.length, -a.actions.size()} <
+               std::tuple{b.obstacleHints, b.clearancePenalty, b.length, -b.actions.size()};
+    });
+    std::vector<QJsonObject> distinct;
+    QJsonArray proposals;
+    int duplicates = 0;
+    for (const auto &candidate : ranked) {
+        if (proposals.size() == maxProposals)
+            break;
+        if (std::any_of(distinct.begin(), distinct.end(), [&](const auto &accepted) {
+            return !diverseReroute(accepted, candidate.plan, diversity);
+        })) {
+            ++duplicates;
+            continue;
+        }
+        distinct.push_back(candidate.plan);
+        const auto identity = QCryptographicHash::hash(QJsonDocument(candidate.plan).toJson(QJsonDocument::Compact),
+                                                       QCryptographicHash::Sha256).toHex();
+        proposals.append(QJsonObject{{"signature", QString::fromLatin1(identity)}, {"routes", candidate.plan},
+            {"actions", candidate.actions}, {"segment_separation_hints_mm", candidate.pairs},
+            {"added_obstacle_hints", candidate.obstacleHints}, {"length_estimate_mm", candidate.length},
+            {"status", "NEEDS_NATIVE_CHECK"}});
+    }
+    return {{"scope", "EXPERIMENTAL_PRIVATE_CAD"}, {"operation", "REROUTE_ONLY"},
+            {"source_root_sha256", domain.value("source_root_sha256")}, {"proposals", proposals},
+            {"trace", QJsonObject{{"local_search", localSearch}, {"combinations", trials}, {"inter_route_checks", pairChecks},
+                {"rejected_fewer_than_two_changes", fewerThanTwoChanges}, {"rejected_diversity", duplicates},
+                {"combination_budget_exhausted", budgetExhausted}, {"proposal_limit_reached", proposals.size() == maxProposals}}},
+            {"physical_admission", "DENY"}, {"service", "UNKNOWN"}};
+}
 
 QStringList v3SpatialStrategies()
 {

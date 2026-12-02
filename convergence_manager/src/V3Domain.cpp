@@ -360,7 +360,7 @@ static QJsonObject validateMultiHarnessPlan(const QJsonObject &domain, const QJs
     const auto harnesses = domain.value("harnesses").toObject();
     const auto routes = values.value("harnesses").toObject();
     const auto options = domain.value("support_options").toObject();
-    require(harnesses.size() >= 2 && harnesses.size() <= (spatial ? 2 : 6) && routes.keys() == harnesses.keys() &&
+    require(harnesses.size() >= 2 && harnesses.size() <= (spatial ? 4 : 6) && routes.keys() == harnesses.keys() &&
             options.size() >= (spatial ? 1 : 2) && options.size() <= (sixDof ? 1 : 8),
             "Composition atomique multi-faisceaux incomplète");
     const auto choice = identifier(values.value("support_option"));

@@ -1,0 +1,91 @@
+"""Vues FreeCAD de la géométrie AIRY effectivement enregistrée."""
+
+import json
+import os
+from pathlib import Path
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore
+
+
+RUN = Path(os.environ["DRONE_AIRY_GUI_RUN"])
+BASELINE = Path(os.environ["DRONE_AIRY_GUI_BASELINE"])
+CANDIDATE = Path(os.environ["DRONE_AIRY_GUI_CANDIDATE"])
+ENTRY = "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd"
+IDS = ("AIRY", "AIRY_PWR", "AIRY_ETH", "AIRY_SYNC")
+COLORS = ((0.95, 0.46, 0.12), (0.77, 0.25, 0.15), (0.10, 0.65, 0.80), (0.47, 0.65, 0.20))
+WIDTH, HEIGHT = 1600, 1200
+
+
+def save(view, name, camera=None):
+    if camera is None:
+        view.viewAxonometric()
+        view.fitAll()
+    else:
+        view.setCamera(camera)
+    Gui.updateGui()
+    path = RUN / (name + ".png")
+    view.saveImage(str(path), WIDTH, HEIGHT, "Current")
+    if not path.is_file() or path.stat().st_size == 0:
+        raise RuntimeError(f"Capture FreeCAD manquante : {name}")
+    return {"file": path.name, "camera": view.getCamera(), "width": WIDTH, "height": HEIGHT}
+
+
+def open_views(root, label, cameras=None):
+    path = root / ENTRY
+    assembly = App.openDocument(str(path))
+    App.setActiveDocument(assembly.Name)
+    view = Gui.activeDocument().activeView()
+    full = save(view, label + "-ensemble", cameras["ensemble"] if cameras else None)
+    top = assembly.getObject("Ensemble")
+    wires, solids = {}, {}
+    for name in IDS:
+        path_inside = f"SA07_Prototype_Faisceaux.{name}."
+        wires[name] = Part.getShape(top, path_inside + "Wire.", retType=0).copy()
+        solids[name] = Part.getShape(top, path_inside + "Cable.", retType=0).copy()
+        if wires[name].isNull() or not solids[name].Solids:
+            raise RuntimeError(f"Forme AIRY absente : {name}")
+    for document in list(App.listDocuments().values()):
+        if document.Name in App.listDocuments():
+            App.closeDocument(document.Name)
+    scene = App.newDocument("VuesAIRY")
+    for name, color in zip(IDS, COLORS):
+        drawing = scene.addObject("Part::Feature", name)
+        drawing.Shape = solids[name]
+        drawing.ViewObject.ShapeColor = color
+    scene.recompute()
+    close_up = save(Gui.activeDocument().activeView(), label + "-airy", cameras["airy"] if cameras else None)
+    App.closeDocument(scene.Name)
+    return {"ensemble": full, "airy": close_up, "root": str(path)}, wires
+
+
+def capture():
+    try:
+        Gui.activateWorkbench("PartWorkbench")
+        before, baseline_wires = open_views(BASELINE, "d0")
+        after, candidate_wires = open_views(CANDIDATE, "candidat",
+            {name: before[name]["camera"] for name in ("ensemble", "airy")})
+        scene = App.newDocument("SuperpositionAIRY")
+        for name in IDS:
+            for label, shapes, color in (
+                ("D0", baseline_wires, (0.34, 0.43, 0.65)),
+                ("Candidat", candidate_wires, (0.94, 0.42, 0.10)),
+            ):
+                drawing = scene.addObject("Part::Feature", label + "_" + name)
+                drawing.Shape = shapes[name]
+                drawing.ViewObject.LineColor = color
+                drawing.ViewObject.LineWidth = 3.0
+        scene.recompute()
+        overlay = save(Gui.activeDocument().activeView(), "superposition", before["airy"]["camera"])
+        data = {"status": "CAPTURED", "freecad": App.Version(), "baseline": before,
+                "candidate": after, "overlay": overlay}
+    except Exception:
+        data = {"status": "NOT_RUN", "error": traceback.format_exc()}
+    (RUN / "gui_capture.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(1800, capture)
