@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-MEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 28 novembre 2026 |
+| Dernière mise à jour | 2 décembre 2026 |
 | Statut | architecture et CAO du cartographe implémentées partiellement ; qualification physique **À valider** |
 
 ## 1. Objet
@@ -105,6 +105,12 @@ ont été rouverts, recalculés et contrôlés sous FreeCAD 1.1 avec les emprein
 de cette construction. Les résultats, la revue indépendante et les inspections
 visuelles sont délimités dans [DOC-VAL §14.4](../VALIDATION_QUALIFICATION.md#assemblage-prototype).
 La faisabilité matérielle reste **À valider** ; aucun essai physique n’a été exécuté.
+
+La référence numérique V3-D.0 reprend l’assemblage actif avec sa fermeture
+FreeCAD, ses placements sauvegardés et ses défauts hérités. Le dossier privé
+homologue conserve les chemins relatifs des XLinks. L’index d’occurrences
+rattache les objets natifs aux fichiers et à leurs empreintes dans le repère
+de l’assemblage. [Remise V3-D.0](../verification/v3/d0/D0-HANDOFF.json) · [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d0)
 
 Le montage conserve le X650 OEM sans dock : batterie sanglée sous le plateau
 central, BMS au-dessus du pack, perception sous la batterie et avionique
@@ -2873,6 +2879,8 @@ présentée comme référence.
   et fichiers machine-lisibles de `verification/`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Référence numérique privée V3-D.0 du cartographe actif sans dock, avec fermeture FreeCAD et index d’occurrences. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d0)
 
 - **28 novembre 2026** — Bancs V3-C.4 à pose variable, patch d’appui plan, seconde hiérarchie et gabarit d’accès inerte.
 

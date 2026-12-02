@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Remise de la baseline privée FreeCAD V3-D.0",
+  "type": "object",
+  "required": ["schema", "run_id", "verdict", "source", "private_copy", "inventory", "xlinks", "unknowns", "tolerances", "budget", "cartographer_reference_mutation", "physical_admission", "candidate_design_count"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "v3.d0.handoff/1"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+    "verdict": {"enum": ["V3_D0_BASELINE_GO", "V3_D0_CONDITIONAL", "V3_D0_NO_GO"]},
+    "source": {
+      "type": "object",
+      "required": ["head", "int4_receipt_sha256", "root", "root_sha256", "closure"],
+      "additionalProperties": false,
+      "properties": {
+        "head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "int4_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "root": {"$ref": "#/$defs/root"},
+        "root_sha256": {"$ref": "#/$defs/sha256"},
+        "closure": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "private_copy": {
+      "type": "object",
+      "required": ["directory", "root", "root_sha256", "files", "bytes", "saved_by_d0"],
+      "additionalProperties": false,
+      "properties": {
+        "directory": {"type": "string", "pattern": "^\\.runtime/d0/[A-Za-z0-9-]+/copy$"},
+        "root": {"$ref": "#/$defs/root"},
+        "root_sha256": {"$ref": "#/$defs/sha256"},
+        "files": {"type": "integer", "minimum": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "saved_by_d0": {"type": "boolean"}
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": ["full", "definitions", "stable_content_sha256", "object_id", "occurrence_path", "document_count", "object_count", "root_occurrence_count"],
+      "additionalProperties": false,
+      "properties": {
+        "full": {"$ref": "#/$defs/artifact"},
+        "definitions": {"$ref": "#/$defs/artifact"},
+        "stable_content_sha256": {"$ref": "#/$defs/sha256"},
+        "object_id": {"type": "string", "minLength": 1},
+        "occurrence_path": {"type": "string", "minLength": 1},
+        "document_count": {"type": "integer", "minimum": 1},
+        "object_count": {"type": "integer", "minimum": 1},
+        "root_occurrence_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "xlinks": {
+      "type": "object",
+      "required": ["relative_only", "count", "resolved_in_private", "relocation", "unresolved"],
+      "additionalProperties": false,
+      "properties": {
+        "relative_only": {"type": "boolean"},
+        "count": {"type": "integer", "minimum": 0},
+        "resolved_in_private": {"type": "integer", "minimum": 0},
+        "relocation": {"type": "string", "minLength": 1},
+        "unresolved": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "unknowns": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "tolerances": {
+      "type": "object",
+      "required": ["position_mm", "matrix_rotation_dimensionless", "bbox_mm", "volume_mm3_absolute", "area_mm2_absolute", "measure_relative", "historical_link_matrix_entry", "native_brep"],
+      "additionalProperties": false,
+      "properties": {
+        "position_mm": {"type": "number", "exclusiveMinimum": 0},
+        "matrix_rotation_dimensionless": {"type": "number", "exclusiveMinimum": 0},
+        "bbox_mm": {"type": "number", "exclusiveMinimum": 0},
+        "volume_mm3_absolute": {"type": "number", "exclusiveMinimum": 0},
+        "area_mm2_absolute": {"type": "number", "exclusiveMinimum": 0},
+        "measure_relative": {"type": "number", "exclusiveMinimum": 0},
+        "historical_link_matrix_entry": {"type": "number", "exclusiveMinimum": 0},
+        "native_brep": {"type": "string", "minLength": 1}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": ["configurations", "negative_cases", "known_forbidden_pairs", "targeted_nominal_pairs", "physical_tests", "stop"],
+      "additionalProperties": false,
+      "properties": {
+        "configurations": {"const": 1},
+        "negative_cases": {"const": 4},
+        "known_forbidden_pairs": {"type": "integer", "minimum": 0},
+        "targeted_nominal_pairs": {"type": "integer", "minimum": 0},
+        "physical_tests": {"const": 0},
+        "stop": {"type": "string", "minLength": 1}
+      }
+    },
+    "cartographer_reference_mutation": {"const": "DENY"},
+    "physical_admission": {"const": "DENY"},
+    "candidate_design_count": {"const": 0}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "root": {"const": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd"},
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

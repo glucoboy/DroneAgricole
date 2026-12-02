@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 28 novembre 2026 |
+| Dernière mise à jour | 2 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -3457,6 +3457,28 @@ restent **À valider** dans leurs périmètres respectifs. Les prochaines mesure
 de lot et d’appui suivent la priorité ORCH-CAO-MASSE-1 et le
 [registre physique A.6](verification/v3/a6/physical_readiness.json).
 
+<a id="cartographe-v3-d0"></a>
+#### Copie privée de la CAO active V3-D.0 — 29 novembre 2026
+
+Le contrôle `T-CARTO-V3-D0` part de la tête V3-INT.4
+`401821d681af6678c0561faaed605d9eb2015c1d`. Il fixe une base de comparaison
+pour ORCH-CAO-MASSE-1 sur le prototype sans dock, sous Windows amd64 avec
+FreeCAD 1.1.3, OCCT 7.8.1 et Cables Workbench 0.3.7. `V3_D0_BASELINE_GO`,
+**Qualifié** pour la fidélité des natifs sauvegardés. Les 3 531 empreintes
+BRep concordent. Les cinq objets source X650 invalides selon OCCT sont
+hors occurrences montées et conservent le même état dans la copie.
+[Acceptation](verification/v3/d0/acceptance.json) · [Remise](verification/v3/d0/D0-HANDOFF.json)
+
+| Exigence | Composant et essai | Résultat |
+|---|---|---|
+| `MEC-ARC-001` | Fermeture et réouverture indépendante du `Prototype_Cartographe.FCStd` sauvegardé | 137 natifs et 375 XLinks, et 2 772 chemins natifs comparés dans le repère racine. L’arborescence relative et les octets sauvegardés ont été conservés. [Fermeture](verification/v3/d0/source_closure.json) · [Comparaison](verification/v3/d0/reopen_compare.json) |
+| `MEC-INT-001`, `CAB-CARTO-001` | BRep sauvegardés, collisions héritées et 45 paires ciblées | Sept collisions historiques reproduites, et sept contacts nominaux documentés dans le périmètre ciblé. La course batterie, la manœuvre CAN1 et le service du F41 restent **À valider**. [Mesures](verification/v3/d0/inherited_defects.json) |
+| `MEC-ARC-001` | Garde d’intégrité et altérations sur une copie jetable | Refus des quatre altérations et discrimination de deux BRep de même boîte, aire et volume. Contrôle final des fichiers source et de la copie. [Refus](verification/v3/d0/negative_tests.json) · [Intégrité](verification/v3/d0/reference_integrity.json) |
+
+La réception des lots, la qualification du montage et les essais physiques
+restent **À valider**. Le périmètre autorisé comporte zéro candidat de
+conception, avec mutation du cartographe et admission physique `DENY`.
+
 ### 12.2 Carte avionique CA01 — ébauche schématique, 20 septembre 2026
 
 Résultat historique V0.1 ; la révision courante est décrite au §12.3.
@@ -4674,6 +4696,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | CAB-CARTO-001, MEC-INT-001, V3-A1-01, V3-B1-01 | Revue Ed25519, réservation journalisée L5, constructeur B.1 et réouverture/T0 | T-CARTO-V3-A6-TRANSACTION | [Résultat](#cartographe-v3-a6), [acceptation](verification/v3/a6/acceptance.json) | Transaction **Qualifié** sur banc numérique Windows amd64. Matériel et production **À valider**. |
 | CAB-CARTO-001, MEC-INT-001, V3-A1-01, V3-B1-01 | Fusion C.3/A.6, contrats L3/L5 et validation indépendante XLink/L4/T0, journal et protections INT.2.1 | T-CARTO-V3-INT3 T1–T4, deux transactions signées, refus croisés et rejeux scellés | [Clôture](#cartographe-v3-int3-cloture), [acceptation](verification/v3/int3/acceptance.json) | **Qualifié** sur bancs synthétiques Windows amd64, `V3_INT3_GO`. Réception physique **À valider**. |
 | CAB-CARTO-001, MEC-INT-001, METH-001 | L3/L5, domaine 6DoF, deux faisceaux, patch d’appui plan et mesure indépendante L4/B.2/T0 | T-CARTO-V3-C4 T1–T4, gabarit inerte et refus d’admission | [Acceptation](verification/v3/c4/acceptance.json) et [mesures](verification/v3/c4/native_measurements.json) | **Qualifié** sur bancs synthétiques Windows amd64, 9/9/9/0 admissions. Réception physique **À valider**. |
+| MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Copie privée du natif actif et de sa fermeture, placements et BRep sauvegardés | T-CARTO-V3-D0, réouverture, remesure et quatre refus | [Résultat](#cartographe-v3-d0), [acceptation](verification/v3/d0/acceptance.json) | `V3_D0_BASELINE_GO`, fidélité numérique **Qualifié** sur Windows amd64. Réception physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5531,6 +5554,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **2 décembre 2026** — Publication de V3-D.0, comparaison de la copie privée de la CAO active et relevé des défauts hérités. [Résultat](#cartographe-v3-d0)
 
 - **28 novembre 2026** — V3-INT.4 réunit C.4, A.7 et SIM.1, rejoue les frontières et vérifie la fermeture scellée. [Résultat](#cartographe-v3-int4)
 

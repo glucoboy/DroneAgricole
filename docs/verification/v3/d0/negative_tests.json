@@ -1,0 +1,266 @@
+{
+  "schema": "v3.d0.negative_tests/1",
+  "status": "PASS",
+  "method": "Quatre altérations sur un clone jetable de la fermeture, et deux FCStd d’essai relus par OCCT dans un processus distinct du constructeur.",
+  "control_before": {
+    "status": "PASS",
+    "issues": [],
+    "native_count": 137,
+    "xlink_count": 375
+  },
+  "scenarios": [
+    {
+      "id": "dependency_bytes_changed",
+      "changed_file": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+      "expected_codes": [
+        "SHA256_MISMATCH"
+      ],
+      "status": "PASS",
+      "observed": {
+        "status": "REFUSED",
+        "issues": [
+          {
+            "path": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+            "problem": "SHA256_MISMATCH",
+            "observed_sha256": "395a587a33b3e705da33b96040e670fcd3ae0efde98acab4e303f5f2a77ffb02",
+            "expected_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8"
+          }
+        ],
+        "native_count": 137,
+        "xlink_count": 375
+      },
+      "restored_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8"
+    },
+    {
+      "id": "dependency_missing",
+      "changed_file": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+      "expected_codes": [
+        "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+      ],
+      "status": "PASS",
+      "observed": {
+        "status": "REFUSED",
+        "issues": [
+          {
+            "owner_file": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+            "problem": "MISSING: hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+            "problem": "MISSING: hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd"
+          }
+        ],
+        "native_count": 136,
+        "xlink_count": 375
+      },
+      "restored_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8"
+    },
+    {
+      "id": "xlink_redirected_to_existing_target",
+      "changed_file": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+      "expected_codes": [
+        "XLINK_EDGES_CHANGED",
+        "SHA256_MISMATCH"
+      ],
+      "status": "PASS",
+      "observed": {
+        "status": "REFUSED",
+        "issues": [
+          {
+            "path": "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/commerce/EQ_Gemfan1555_CCW.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/commerce/EQ_Gemfan1555_CW.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/commerce/EQ_Tekko32_45A_Prototype.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/pieces/commerce/EQ_X650_Colonne90_Prototype.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "path": "hardware/mecanique/cartographe/sous_assemblages/SA01_Prototype_Structure.FCStd",
+            "problem": "NATIVE_CLOSURE_MEMBERSHIP_CHANGED"
+          },
+          {
+            "problem": "XLINK_EDGES_CHANGED",
+            "expected": 375,
+            "observed": 290
+          },
+          {
+            "path": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+            "problem": "SHA256_MISMATCH",
+            "observed_sha256": "8e3b2e9972fda75560a3512e009ea970844e0f10668b75472946d45064b906bb",
+            "expected_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+          }
+        ],
+        "native_count": 131,
+        "xlink_count": 290
+      },
+      "restored_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+      "redirect": {
+        "original": {
+          "owner_file": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+          "owner_object": "SA01_Prototype_Structure",
+          "property": "LinkedObject",
+          "tag": "XLink",
+          "raw_file": "../sous_assemblages/SA01_Prototype_Structure.FCStd",
+          "target_object": "Ensemble",
+          "stamp": "2026-10-26T14:11:23+01:00",
+          "attributes": {
+            "file": "../sous_assemblages/SA01_Prototype_Structure.FCStd",
+            "stamp": "2026-10-26T14:11:23+01:00",
+            "name": "Ensemble"
+          },
+          "target_file": "hardware/mecanique/cartographe/sous_assemblages/SA01_Prototype_Structure.FCStd"
+        },
+        "replacement_raw_file": "../sous_assemblages/SA02_Prototype_Batterie.FCStd",
+        "replacement_target_exists": true
+      }
+    },
+    {
+      "id": "valid_fcstd_replaced",
+      "changed_file": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+      "expected_codes": [
+        "SHA256_MISMATCH"
+      ],
+      "status": "PASS",
+      "observed": {
+        "status": "REFUSED",
+        "issues": [
+          {
+            "path": "hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+            "problem": "SHA256_MISMATCH",
+            "observed_sha256": "eab33964597674737709c5ac436579b28aa8ddbcca9966e5850ebbf7dba84f62",
+            "expected_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8"
+          }
+        ],
+        "native_count": 137,
+        "xlink_count": 375
+      },
+      "restored_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8",
+      "replacement": {
+        "source": "hardware/mecanique/cartographe/pieces/fabriquees/P66_Platine_Avionique_Prototype.FCStd",
+        "sha256": "eab33964597674737709c5ac436579b28aa8ddbcca9966e5850ebbf7dba84f62"
+      }
+    }
+  ],
+  "control_after": {
+    "status": "PASS",
+    "issues": [],
+    "native_count": 137,
+    "xlink_count": 375
+  },
+  "same_bbox_geometry": {
+    "status": "PASS",
+    "observations": {
+      "reference": {
+        "type": "Compound",
+        "valid": true,
+        "bbox_mm": [
+          0.0,
+          0.0,
+          0.0,
+          21.0,
+          16.0,
+          12.0
+        ],
+        "brep_sha256": "4af2248c3bc1345035ae975f445de2e343ba03f5478431ffcafacfa61c9a15ff",
+        "volume_mm3": 4027.8112097952135,
+        "area_mm2": 1572.5663706143591,
+        "topology": {
+          "solids": 1,
+          "shells": 2,
+          "faces": 7,
+          "wires": 7,
+          "edges": 15,
+          "vertexes": 10
+        }
+      },
+      "replacement": {
+        "type": "Compound",
+        "valid": true,
+        "bbox_mm": [
+          0.0,
+          0.0,
+          0.0,
+          21.0,
+          16.0,
+          12.0
+        ],
+        "brep_sha256": "b5eb13927c4f67e9d87a5fa15f3f2a4ecb90ccf52488557c8d99ff29ea816cc0",
+        "volume_mm3": 4027.811209795213,
+        "area_mm2": 1572.5663706143591,
+        "topology": {
+          "solids": 1,
+          "shells": 2,
+          "faces": 7,
+          "wires": 7,
+          "edges": 15,
+          "vertexes": 10
+        }
+      }
+    },
+    "delta": {
+      "deviation_count": 1,
+      "deviations": [
+        {
+          "id": "ControlShape",
+          "field": "brep_sha256",
+          "reference": "4af2248c3bc1345035ae975f445de2e343ba03f5478431ffcafacfa61c9a15ff",
+          "copy": "b5eb13927c4f67e9d87a5fa15f3f2a4ecb90ccf52488557c8d99ff29ea816cc0"
+        }
+      ],
+      "compared_values": {
+        "entry": 1,
+        "root_object": 1,
+        "invalid_objects": 1,
+        "broken_links": 1,
+        "external_link_objects": 1,
+        "unresolved_root_paths": 1,
+        "environment": 1,
+        "method": 1,
+        "declared_occurrences": 1,
+        "declared_references": 1,
+        "document_ids": 1,
+        "object_ids": 1,
+        "resolved_root_paths": 1,
+        "type": 1,
+        "brep_sha256": 1,
+        "topology": 1,
+        "valid": 1,
+        "bbox_mm": 6,
+        "volume_mm3": 1,
+        "area_mm2": 1
+      },
+      "max_absolute_deltas": {
+        "bbox_mm": 0,
+        "volume_mm3": 4.547473508864641e-13,
+        "area_mm2": 0
+      }
+    },
+    "tolerances": {
+      "position_mm": 1e-07,
+      "matrix_rotation_dimensionless": 1e-09,
+      "bbox_mm": 1e-07,
+      "volume_mm3_absolute": 1e-06,
+      "area_mm2_absolute": 1e-06,
+      "measure_relative": 1e-12,
+      "historical_link_matrix_entry": 1e-07,
+      "native_brep": "SHA-256 exact à version OCCT identique"
+    },
+    "root_model_geometry_used_or_edited": false
+  }
+}

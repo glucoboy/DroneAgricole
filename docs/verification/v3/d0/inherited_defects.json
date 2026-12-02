@@ -1,0 +1,2238 @@
+{
+  "schema": "v3.d0.inherited_defects/1",
+  "run_id": "20261128-int4-401821d",
+  "status": "MEASURED_NOMINAL_WITH_UNRESOLVED_SERVICE",
+  "configuration": "prototype_cartographe_sans_dock",
+  "tested_source_commit": "401821d681af6678c0561faaed605d9eb2015c1d",
+  "source_root_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+  "requirements": [
+    "MEC-INT-001",
+    "MEC-ARC-001",
+    "CAB-CARTO-001",
+    "G3A-02",
+    "G3A-05",
+    "G3A-06"
+  ],
+  "constraints_documented_by": [
+    {
+      "path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "sha256": "d4225d070c3359e230f2aa6e3ef3ca4887bc3d6e2a4c4a725c15db22a5d4f561"
+    },
+    {
+      "path": "docs/verification/v3/d/independent_validation.json",
+      "sha256": "9b9f36a6c7a949ef356d2fc59842a8c9b17b4e8733e345224bd9301ec423101e"
+    },
+    {
+      "path": "docs/verification/v3/a/native_receipt.json",
+      "sha256": "f7b4d421f301cb62b4c59dadc900d4dad535af6788efdc8a1a335e9a2e30e7b8"
+    },
+    {
+      "path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "sha256": "006471147c32e0abdc248ead49744c4d80dae2efc2a807be97799fab1714f7f5"
+    },
+    {
+      "path": "docs/verification/go3a/GO3A_REQUIREMENTS.yaml",
+      "sha256": "73a6fc8554da287e83212380c8d01d0aa05629ed494a3927e37a6401c67cf1ad"
+    },
+    {
+      "path": "docs/verification/v3/d/measurement_actions.md",
+      "sha256": "5b0a81ba47e8f68286cd94acf8321b7148f53d8958677efe1ea86049297ed1df"
+    },
+    {
+      "path": "docs/verification/v3/a3/evidence_register.json",
+      "sha256": "08cc729e394f01df4fca8c9734be7d702e0a4c19c888707a3785268438e6315c"
+    },
+    {
+      "path": "docs/verification/v3/int4/acceptance.json",
+      "sha256": "76f49f2cba3b82309a8500d3ede63d085593807356ebc9b9020ff8761381c8ff"
+    }
+  ],
+  "method": {
+    "frame": "repère global de l’assemblage FreeCAD",
+    "units": [
+      "mm",
+      "mm3",
+      "deg"
+    ],
+    "saved_geometry": "Ouverture des BRep enregistrés, chargement intégral des XLinks, sans recalcul explicite.",
+    "pair_geometry": "Volume commun exact OCCT puis distance minimale distToShape sur les formes résolues.",
+    "historical_criteria": "Tolérance d’intersection nulle héritée de V2.1 pour les sept paires.",
+    "other_pair_numerical_volume_tolerance_mm3": 1e-07,
+    "distance_tolerance_mm": 1e-06,
+    "distance_scope": "Distance nominale sur une pose sauvegardée. Le seuil de distance physique reste inconnu.",
+    "contact_scope": "Contacts d’empilement ou de berceau documentés, aucun recouvrement physiquement autorisé par cette mesure.",
+    "budget": {
+      "max_seconds": 360,
+      "candidate_design_count": 0,
+      "physical_observations": 0
+    }
+  },
+  "worker": {
+    "pid": 11704,
+    "captured_utc": "2026-11-28T14:18:24.253011+00:00",
+    "duration_s": 75.39099999994505,
+    "freecad": "1.1.3",
+    "OCCT": "7.8.1",
+    "cables": {
+      "nom": "Cables Workbench",
+      "version": "0.3.7",
+      "dossier": "%APPDATA%/FreeCAD/v1-1/Mod/Cables",
+      "sha256_modules": {
+        "archCable.py": "964709f67b10530c7e01d373964a06c7ef4d4d85dbb5c561642ca5072c4630d2",
+        "wireFlex.py": "16d1248c5016f4813d67bd3db77421c82f5a3d698f2923e0b3051bcffa7d1954",
+        "wireutils.py": "0b9cf81b2ba4316515d2c0908c6f83465b79c7a8ca7287e862185a21295c78cc",
+        "version.py": "265dcf5eb90aefe128c7874a20cc61380eee56d481d020bba8e7f834042a6bfb",
+        "archCableConduit.py": "a97d4051f6326954e218e030ecf29470db2b65260e0b3bee42ea58f1d94bddce",
+        "compoundPath.py": "1ec41e48816c6984ef17368067bc38d1e789ee84211e37e27b0816a13d60263c"
+      },
+      "freecad": [
+        "1",
+        "1",
+        "3",
+        "20260725 (Git shallow)",
+        "Unknown",
+        "2026/07/25 04:52:02",
+        "grafted,grafted",
+        "145529fe741292ff0b3977a01195bf0247425794"
+      ],
+      "api": {
+        "make_wireflex_from_vectors": "(vectorlist)",
+        "makeCable": "(selectlist=None, baseobj=None, profileobj=None, gauge=0, length=0, placement=None, name=None)",
+        "make_compoundpath": "(plist=None)",
+        "makeCableConduit": "(selectlist=None, gauge=0, length=0, placement=None, name=None)"
+      }
+    },
+    "loaded_documents": 137,
+    "promoted_partial_documents_count": 11,
+    "recompute_called": false,
+    "source_documents_opened": false,
+    "save_performed": false,
+    "copy_unchanged": true,
+    "script": ".runtime/d0/20261128-int4-401821d/measure_inherited_defects.py",
+    "script_sha256": "74f14a88de76b33ef936dbb4ab71c968d82bf091df64c62493194f1ad542a0ed"
+  },
+  "dimensions_nominal": {
+    "Pack6S20Ah": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "definition": "pieces/commerce/EQ_Tattu20Ah6S_Dock.FCStd#Reference",
+      "definition_sha256": "2132dd34b035f3a1081939c0b36258a7e65e22744d0fd1d66a0d76ccdd747531",
+      "bbox_mm": [
+        [
+          -96.5,
+          -38.0,
+          -85.0
+        ],
+        [
+          96.5,
+          38.0,
+          -27.0
+        ]
+      ],
+      "bbox_size_mm": [
+        193.0,
+        76.0,
+        58.0
+      ],
+      "volume_mm3": 850743.9999999999,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "BMS": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BMS",
+      "definition": "pieces/commerce/EQ_JBD_SP22S003_BMS.FCStd#Reference",
+      "definition_sha256": "4c04c39a5617a52e0a3e0bf0af601717167e6c05da285ec279d39e17d2ce49d0",
+      "bbox_mm": [
+        [
+          -65.25,
+          -32.75,
+          -22.0
+        ],
+        [
+          65.25,
+          32.75,
+          -10.0
+        ]
+      ],
+      "bbox_size_mm": [
+        130.5,
+        65.5,
+        12.0
+      ],
+      "volume_mm3": 102573.0,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "PlateauBMS": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/PlateauBMS",
+      "definition": "pieces/fabriquees/P62_Plateau_BMS_Prototype.FCStd#Ensemble",
+      "definition_sha256": "a16a84a515b4c001807ccc5307ad4fc4fb298a6425ec51f886ed71208dc9b95e",
+      "bbox_mm": [
+        [
+          -85.0,
+          -48.0,
+          -24.0
+        ],
+        [
+          85.0,
+          48.0,
+          -22.0
+        ]
+      ],
+      "bbox_size_mm": [
+        170.0,
+        96.0,
+        2.0
+      ],
+      "volume_mm3": 32479.660182454485,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Semelle": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle",
+      "definition": "pieces/fabriquees/P60_Semelle_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "b213313a7ecb714242770bf3a6ce73adb42a5ecb881a7a76112289a88b7b668b",
+      "bbox_mm": [
+        [
+          -110.0,
+          -48.0,
+          -90.0
+        ],
+        [
+          110.0,
+          48.0,
+          -87.0
+        ]
+      ],
+      "bbox_size_mm": [
+        220.0,
+        96.0,
+        3.0
+      ],
+      "volume_mm3": 60331.287447700975,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "UART_isole": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "definition": "pieces/commerce/EQ_Waveshare15817_UART_Isole.FCStd#Reference",
+      "definition_sha256": "569999ee5b46ed4ec274403f6f8ed015141f76289bdc22f60f3a53177cd13ee6",
+      "bbox_mm": [
+        [
+          -68.8,
+          -37.75,
+          39.0
+        ],
+        [
+          11.999999999999996,
+          48.75,
+          66.4
+        ]
+      ],
+      "bbox_size_mm": [
+        80.8,
+        86.5,
+        27.400000000000006
+      ],
+      "volume_mm3": 154814.656,
+      "solids": 5,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "PDB": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "definition": "pieces/commerce/EQ_Holybro_PDB18138_Systeme_Candidat.FCStd#Reference",
+      "definition_sha256": "c5ff64ca75e4c0e9c1e7bc96ddd4b545088dbf9ca394b42a408d631267c19dfa",
+      "bbox_mm": [
+        [
+          12.006290322570006,
+          -35.99372999748,
+          39.0
+        ],
+        [
+          71.99370967742999,
+          43.99372999748,
+          62.00000029802101
+        ]
+      ],
+      "bbox_size_mm": [
+        59.98741935485998,
+        79.98745999496,
+        23.000000298021007
+      ],
+      "volume_mm3": 21135.179033282802,
+      "solids": 27,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Isolation": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+      "definition": "pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8",
+      "bbox_mm": [
+        [
+          -94.0,
+          -88.0,
+          36.2
+        ],
+        [
+          94.0,
+          88.0,
+          39.0
+        ]
+      ],
+      "bbox_size_mm": [
+        188.0,
+        176.0,
+        2.799999999999997
+      ],
+      "volume_mm3": 88452.68106958608,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "PM08": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PM08",
+      "definition": "pieces/commerce/EQ_PM08_CAN_Enveloppe_Systeme_Candidat.FCStd#Reference",
+      "definition_sha256": "42de7a9fae173a73945817ec3a966d222c3caa8f13a56afdc65d7a397be6cc68",
+      "bbox_mm": [
+        [
+          -48.45,
+          -80.30000000000013,
+          38.99999999999999
+        ],
+        [
+          14.449999999999996,
+          -38.699999999993224,
+          63.79512218969582
+        ]
+      ],
+      "bbox_size_mm": [
+        62.9,
+        41.6000000000069,
+        24.795122189695824
+      ],
+      "volume_mm3": 14393.144837166787,
+      "solids": 2,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Interface": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface",
+      "definition": "pieces/fabriquees/P66_Platine_Avionique_Prototype.FCStd#Ensemble",
+      "definition_sha256": "eab33964597674737709c5ac436579b28aa8ddbcca9966e5850ebbf7dba84f62",
+      "bbox_mm": [
+        [
+          -70.0,
+          -47.0,
+          85.0
+        ],
+        [
+          70.0,
+          47.0,
+          88.0
+        ]
+      ],
+      "bbox_size_mm": [
+        140.0,
+        94.0,
+        3.0
+      ],
+      "volume_mm3": 39144.85097500741,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "P72_Guide": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "definition": "pieces/fabriquees/P72_Guide_Faisceau_Gauche_Prototype.FCStd#Ensemble",
+      "definition_sha256": "5648116173ce14961a60ad93b3d413c3bcb1d940039528c1134814bef259fdaa",
+      "bbox_mm": [
+        [
+          -124.0,
+          -106.0,
+          -103.0
+        ],
+        [
+          -40.0,
+          77.0,
+          98.0
+        ]
+      ],
+      "bbox_size_mm": [
+        84.0,
+        183.0,
+        201.0
+      ],
+      "volume_mm3": 43853.79292817322,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "P73_Guide": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "definition": "pieces/fabriquees/P73_Guide_Faisceau_Droit_Prototype.FCStd#Ensemble",
+      "definition_sha256": "d4fe607d2dd90038882daca7a33ded51e7352cb6c20f8a6003da2c78c23e1472",
+      "bbox_mm": [
+        [
+          -98.2074452023547,
+          -106.00000000000003,
+          -87.0
+        ],
+        [
+          124.50000000000004,
+          104.8555680726009,
+          98.0
+        ]
+      ],
+      "bbox_size_mm": [
+        222.70744520235473,
+        210.85556807260093,
+        185.0
+      ],
+      "volume_mm3": 75368.0617454978,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "P75_Cadre": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P75_Cadre",
+      "definition": "pieces/fabriquees/P75_Guide_Avionique_Prototype.FCStd#Ensemble",
+      "definition_sha256": "67d63c7877f067cb3d97f74c35a8c350171b6a4059a4124b1da6e36978a0399d",
+      "bbox_mm": [
+        [
+          -131.5,
+          -117.93812620449697,
+          27.676526306045552
+        ],
+        [
+          131.5,
+          117.93812620449697,
+          173.8137084989848
+        ]
+      ],
+      "bbox_size_mm": [
+        263.0,
+        235.87625240899393,
+        146.13718219293924
+      ],
+      "volume_mm3": 76351.21140833144,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "F31": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "definition": "pieces/commerce/W_F31_Prototype.FCStd#Ensemble",
+      "definition_sha256": "6b39f6d89699bbe3165d464d1e4206b682295b5f69b97e887603ed5a4eda94ba",
+      "bbox_mm": [
+        [
+          -106.11794150219295,
+          -78.11794150219295,
+          66.0
+        ],
+        [
+          87.11794150219295,
+          -12.382058497807046,
+          160.11794150219296
+        ]
+      ],
+      "bbox_size_mm": [
+        193.2358830043859,
+        65.7358830043859,
+        94.11794150219296
+      ],
+      "volume_mm3": 3312.078923867821,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "F35": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "definition": "pieces/commerce/W_F35_Prototype.FCStd#Ensemble",
+      "definition_sha256": "cc3516deec3c102c69d2e7db68264d704052bb18f13c72a4363c8942fd76c5ae",
+      "bbox_mm": [
+        [
+          44.11416835818713,
+          -46.71083164181286,
+          102.03631143403385
+        ],
+        [
+          71.71083164181285,
+          -8.789168358187155,
+          144.7108316418129
+        ]
+      ],
+      "bbox_size_mm": [
+        27.596663283625716,
+        37.921663283625705,
+        42.67452020777904
+      ],
+      "volume_mm3": 556.847766659393,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "F40": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "definition": "pieces/commerce/W_F40_Prototype.FCStd#Ensemble",
+      "definition_sha256": "05dc891ff6f9996080eca8ed1450bef9153c1003126cab618fc62cc312f3376a",
+      "bbox_mm": [
+        [
+          -97.99956145325454,
+          -36.009702282163715,
+          -14.392935689729349
+        ],
+        [
+          -66.10953589683402,
+          -7.990297717836281,
+          62.009702282163715
+        ]
+      ],
+      "bbox_size_mm": [
+        31.890025556420525,
+        28.019404564327434,
+        76.40263797189306
+      ],
+      "volume_mm3": 896.7059925298622,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "F41": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "definition": "pieces/commerce/W_F41_Prototype.FCStd#Ensemble",
+      "definition_sha256": "780997c34848a6425a19a0faed816ef124fa4f5fdb70ee16942e2e67ed699251",
+      "bbox_mm": [
+        [
+          -128.35382450657886,
+          -92.35382450657886,
+          3.6461754934211363
+        ],
+        [
+          11.353824506578857,
+          60.35382450657886,
+          134.18959697079583
+        ]
+      ],
+      "bbox_size_mm": [
+        139.70764901315772,
+        152.70764901315772,
+        130.5434214773747
+      ],
+      "volume_mm3": 23187.743685481848,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Pad0": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad0",
+      "definition": "pieces/commerce/EQ_Pad_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "4af9234aba82157edca36879402b311d4a658a55d21d73ee39d33c8986de04f2",
+      "bbox_mm": [
+        [
+          -87.0,
+          -32.5,
+          -87.0
+        ],
+        [
+          -17.0,
+          32.5,
+          -85.0
+        ]
+      ],
+      "bbox_size_mm": [
+        70.0,
+        65.0,
+        2.0
+      ],
+      "volume_mm3": 7800.000000000002,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Pad1": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad1",
+      "definition": "pieces/commerce/EQ_Pad_Droit_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "644cf7d8935fdd8c760675c58079a6ed594f2ebf3edfa2cde794bd86dc32c524",
+      "bbox_mm": [
+        [
+          17.0,
+          -32.5,
+          -87.0
+        ],
+        [
+          87.0,
+          32.5,
+          -85.0
+        ]
+      ],
+      "bbox_size_mm": [
+        70.0,
+        65.0,
+        2.0
+      ],
+      "volume_mm3": 7070.400000000001,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Butee0": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Butee0",
+      "definition": "pieces/fabriquees/P61_Butee_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "fa725c8b143e39c8a81c6d500c04d3bbc91198589387750019a7dfa081095863",
+      "bbox_mm": [
+        [
+          -110.00000000000001,
+          -40.0,
+          -87.0
+        ],
+        [
+          -98.5,
+          40.0,
+          -77.0
+        ]
+      ],
+      "bbox_size_mm": [
+        11.500000000000014,
+        80.0,
+        10.0
+      ],
+      "volume_mm3": 3487.8300912272407,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Butee1": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Butee1",
+      "definition": "pieces/fabriquees/P61_Butee_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "fa725c8b143e39c8a81c6d500c04d3bbc91198589387750019a7dfa081095863",
+      "bbox_mm": [
+        [
+          98.5,
+          -40.0,
+          -87.0
+        ],
+        [
+          110.0,
+          40.0,
+          -77.0
+        ]
+      ],
+      "bbox_size_mm": [
+        11.5,
+        80.0,
+        10.0
+      ],
+      "volume_mm3": 3487.8300912272407,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Sangle0": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Sangle0",
+      "definition": "pieces/commerce/EQ_Sangle_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "985a96dba71a2b4f2819cf0a9d4b8ec590968e159280801f3868070c994ed16c",
+      "bbox_mm": [
+        [
+          -70.0,
+          -41.0,
+          -87.0
+        ],
+        [
+          -50.0,
+          41.0,
+          -26.0
+        ]
+      ],
+      "bbox_size_mm": [
+        20.0,
+        82.0,
+        61.0
+      ],
+      "volume_mm3": 5720.000000000004,
+      "solids": 4,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "Sangle1": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Sangle1",
+      "definition": "pieces/commerce/EQ_Sangle_Batterie_Prototype.FCStd#Ensemble",
+      "definition_sha256": "985a96dba71a2b4f2819cf0a9d4b8ec590968e159280801f3868070c994ed16c",
+      "bbox_mm": [
+        [
+          40.0,
+          -41.0,
+          -87.0
+        ],
+        [
+          60.0,
+          41.0,
+          -26.0
+        ]
+      ],
+      "bbox_size_mm": [
+        20.0,
+        82.0,
+        61.0
+      ],
+      "volume_mm3": 5720.000000000004,
+      "solids": 4,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "QS8_manuel": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/QS8_manuel",
+      "definition": "pieces/commerce/EQ_QS8S_B9310_Prototype.FCStd#Ensemble",
+      "definition_sha256": "2220469d2a92b2de658013bfc159f4391ab30f5bc3c23db4c114c94bcf16d955",
+      "bbox_mm": [
+        [
+          98.14999999999999,
+          -42.45,
+          -59.0
+        ],
+        [
+          127.85000000000001,
+          18.450000000000003,
+          -43.6
+        ]
+      ],
+      "bbox_size_mm": [
+        29.700000000000017,
+        60.900000000000006,
+        15.399999999999999
+      ],
+      "volume_mm3": 27854.441999999995,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "BerceauQS8": {
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BerceauQS8",
+      "definition": "pieces/fabriquees/P76_Berceau_QS8_Prototype.FCStd#Ensemble",
+      "definition_sha256": "1a352527fe60f466b56bd253ccb2ea2dd7bd79a76c6574c718d7f68fe9823c88",
+      "bbox_mm": [
+        [
+          99.0,
+          -44.95,
+          -85.0
+        ],
+        [
+          132.0,
+          35.0,
+          -55.0
+        ]
+      ],
+      "bbox_size_mm": [
+        33.0,
+        79.95,
+        30.0
+      ],
+      "volume_mm3": 9046.24513684086,
+      "solids": 1,
+      "valid": true,
+      "placement_check": {
+        "status": "PASS",
+        "maximum_absolute_difference": 0.0
+      }
+    }
+  },
+  "axes_and_port_proxies": {
+    "F31": {
+      "length_mm": 468.5633179058214,
+      "minimum_radius_mm": 5.999999999999971,
+      "radius_evidence": "analytic_lines_circles",
+      "shape_sha256": "cb26adb6035e573ffedaf8cefb202a395ca93f1d5ab9f4541c5006562801f8b8",
+      "endpoints_mm": [
+        [
+          -18.0,
+          -76.0,
+          66.0
+        ],
+        [
+          52.849999999999994,
+          -14.5,
+          135.5
+        ]
+      ],
+      "outward_directions": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "unknowns": [
+        "minimum_radius_requirement_missing",
+        "start_connector_position_missing",
+        "end_connector_position_missing",
+        "start_connector_axis_missing",
+        "end_connector_axis_missing"
+      ],
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31/Cable",
+      "definition": "pieces/commerce/W_F31_Prototype.FCStd#Cable",
+      "definition_sha256": "6b39f6d89699bbe3165d464d1e4206b682295b5f69b97e887603ed5a4eda94ba",
+      "radius_requirement_mm": null,
+      "physical_radius_status": "UNKNOWN",
+      "physical_service_status": "NOT_RUN"
+    },
+    "F35": {
+      "length_mm": 123.09038140767306,
+      "minimum_radius_mm": 5.0,
+      "radius_evidence": "analytic_lines_circles",
+      "shape_sha256": "79a30fca19a480493a0143d5b8798184cdbd917c2c6b86c87a048b98bfaeec50",
+      "endpoints_mm": [
+        [
+          65.0,
+          -16.0,
+          103.0
+        ],
+        [
+          45.825,
+          -10.5,
+          135.5
+        ]
+      ],
+      "outward_directions": [
+        [
+          0.42562826537937437,
+          -0.681005224606999,
+          0.595879571531124
+        ],
+        [
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "unknowns": [
+        "minimum_radius_requirement_missing",
+        "start_connector_position_missing",
+        "end_connector_position_missing",
+        "start_connector_axis_missing",
+        "end_connector_axis_missing"
+      ],
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35/Cable",
+      "definition": "pieces/commerce/W_F35_Prototype.FCStd#Cable",
+      "definition_sha256": "cc3516deec3c102c69d2e7db68264d704052bb18f13c72a4363c8942fd76c5ae",
+      "radius_requirement_mm": null,
+      "physical_radius_status": "UNKNOWN",
+      "physical_service_status": "NOT_RUN"
+    },
+    "F40": {
+      "length_mm": 145.62774613393037,
+      "minimum_radius_mm": 5.999999999999986,
+      "radius_evidence": "analytic_lines_circles",
+      "shape_sha256": "edaedbf39f8fdfbc69cb152c0e9d46a469848bb81335b55181d024362c38a743",
+      "endpoints_mm": [
+        [
+          -66.25,
+          -10.0,
+          -13.0
+        ],
+        [
+          -79.0,
+          -20.0,
+          54.0
+        ]
+      ],
+      "outward_directions": [
+        [
+          -0.9949540640923917,
+          0.0,
+          0.10033150226141765
+        ],
+        [
+          -0.9429903335828894,
+          -0.0,
+          0.3328201177351379
+        ]
+      ],
+      "unknowns": [
+        "minimum_radius_requirement_missing",
+        "start_connector_position_missing",
+        "end_connector_position_missing",
+        "start_connector_axis_missing",
+        "end_connector_axis_missing"
+      ],
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40/Cable",
+      "definition": "pieces/commerce/W_F40_Prototype.FCStd#Cable",
+      "definition_sha256": "05dc891ff6f9996080eca8ed1450bef9153c1003126cab618fc62cc312f3376a",
+      "radius_requirement_mm": null,
+      "physical_radius_status": "UNKNOWN",
+      "physical_service_status": "NOT_RUN",
+      "proxy": {
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole/ORCH_BornierTTL",
+        "frame": {
+          "local_mm": [
+            9.2,
+            13.0,
+            6.5
+          ],
+          "global_mm": [
+            11.999999999999996,
+            18.5,
+            50.5
+          ],
+          "outward_global": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "face": "XMax",
+        "dimensions_mm": [
+          9.2,
+          26.0,
+          13.0
+        ],
+        "classification": "PROXY_ASSUMED",
+        "nearest_endpoint": 1,
+        "nearest_endpoint_distance_mm": 98.87112824277874,
+        "proxy_to_axis_angle_deg": 160.5599651718238,
+        "physical_mating_frame": null
+      }
+    },
+    "F41": {
+      "length_mm": 1180.9420885415457,
+      "minimum_radius_mm": 19.999999999999655,
+      "radius_evidence": "analytic_lines_circles",
+      "shape_sha256": "c576e199835acdf90e4076be0bac6138646d5e2de7c098192194070a234f1022",
+      "endpoints_mm": [
+        [
+          -79.0,
+          24.0,
+          54.0
+        ],
+        [
+          7.0,
+          -42.0,
+          131.5
+        ]
+      ],
+      "outward_directions": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          -0.0
+        ]
+      ],
+      "unknowns": [
+        "minimum_radius_requirement_missing",
+        "start_connector_position_missing",
+        "end_connector_position_missing",
+        "start_connector_axis_missing",
+        "end_connector_axis_missing"
+      ],
+      "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41/Cable",
+      "definition": "pieces/commerce/W_F41_Prototype.FCStd#Cable",
+      "definition_sha256": "780997c34848a6425a19a0faed816ef124fa4f5fdb70ee16942e2e67ed699251",
+      "radius_requirement_mm": null,
+      "physical_radius_status": "UNKNOWN",
+      "physical_service_status": "NOT_RUN",
+      "proxy": {
+        "occurrence": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole/ORCH_USB_B",
+        "frame": {
+          "local_mm": [
+            0.0,
+            4.0,
+            5.0
+          ],
+          "global_mm": [
+            -68.8,
+            -28.575000000000003,
+            51.0
+          ],
+          "outward_global": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        "face": "XMin",
+        "dimensions_mm": [
+          10.0,
+          8.0,
+          10.0
+        ],
+        "classification": "PROXY_ASSUMED",
+        "nearest_endpoint": 0,
+        "nearest_endpoint_distance_mm": 53.63926383723028,
+        "proxy_to_axis_angle_deg": 0.0,
+        "physical_mating_frame": null
+      }
+    }
+  },
+  "known_forbidden_pairs": [
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 22.56622964394539,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "6e87855e86a4bcb3f219933d22f52acfa80e444eb2feb06d2dbeb5d41aa07bf2",
+      "historical_intersection_mm3": 22.56622964394539,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 16.00606354388959,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "a44e534498c191fff3bd59c6f00f84c0444a3c005d9eb9a73249e37f2835d332",
+      "historical_intersection_mm3": 16.00606354388959,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 1.0850694439200599,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "9c1a926f5473839427c0736a3d375227176e2e430226d85471dd70db69a9ec37",
+      "historical_intersection_mm3": 1.0850694439200599,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 17.2682862384885,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "595cdccbe1dcf9bc9caccc5674862cc0c57fb8e2bb12a9875802afe670595484",
+      "historical_intersection_mm3": 17.2682862384885,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_ETH/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 6.570377899808104,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "bc80fb9b8573b034dc4c39ec824395e4b80fc0c23ef63bfe65b2a218d2c9f637",
+      "historical_intersection_mm3": 6.570377899808104,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_PWR/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY_SYNC/Cable"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 1.572718060041036,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "aaf3e668dcbe8e056eeb25948bda0d7c0a0c027da65cb8cf9ccb528657c3da90",
+      "historical_intersection_mm3": 1.572718060041036,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F37_POS/Cable",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide/ResultatPassagesReprise",
+      "authority_path": "docs/verification/v3/d/legacy_pair_comparison.json",
+      "expected_contact": false,
+      "volume_tolerance_mm3": 0,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F37_POS/Cable",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide/ResultatPassagesReprise"
+      ],
+      "failures": [
+        "forbidden_interference"
+      ],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 2.837338912059994e-08,
+      "clearance_mm": 0.0,
+      "nominal_status": "FORBIDDEN_INTERFERENCE",
+      "id": "327401a6f449581387a79b855d15c075eeb4e1cefc9a5427589609a5bbafecd7",
+      "historical_intersection_mm3": 2.837338912059994e-08,
+      "volume_difference_mm3": 0.0,
+      "historical_fail_reproduced": true
+    }
+  ],
+  "other_nominal_pairs": [
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "UNCLASSIFIED_TANGENCY"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 54.462996318882276,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            -80,
+            56,
+            39
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            -66,
+            43,
+            88
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            -88,
+            43,
+            -87
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        },
+        {
+          "station_xyz_mm": [
+            -96,
+            43,
+            -87
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 1.0,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 4.127526545677483,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 126.26243483890234,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.29999999999999716,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.1999999999999993,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 8.185064955087146,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            80,
+            -56,
+            39
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            66,
+            -43,
+            88
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT",
+      "contact_witnesses": [
+        {
+          "station_xyz_mm": [
+            88,
+            -43,
+            -87
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        },
+        {
+          "station_xyz_mm": [
+            96,
+            -43,
+            -87
+          ],
+          "ring_samples": 8,
+          "ring_radius_mm": 3.35,
+          "max_witness_distance_mm": 0.0,
+          "localized_tangency_observed": true
+        }
+      ]
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 1.000000000000007,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.3728780946351901,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 17.799999999999983,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 7.30544116985274,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 23.7041782282328,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "UNCLASSIFIED_TANGENCY"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Interface"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 18.599999999999994,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 2.0000419061293515,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 8.753570700005799,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P73_Guide"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 7.397001081519455,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 66.0,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 43.925,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 69.34879923694805,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/QS8_manuel",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BerceauQS8",
+      "authority_path": "hardware/mecanique/cartographe/verification/verify_fixations_guides_prototype.py",
+      "expected_contact": true,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/QS8_manuel",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BerceauQS8"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": true,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "NOMINAL_AUTHORIZED_CONTACT"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 9.734051835170817,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 9.250000000000004,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 1.300000000000006,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 55.92876312416714,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PM08",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PM08"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 2.20487781030986,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 41.584811539253124,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 91.52101351232416,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/PDB"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 29.02028117711249,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 18.212594585345002,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 42.39637814638468,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F31"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 1.6182004006530213,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Semelle"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 2.0,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad0",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad0"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "UNCLASSIFIED_TANGENCY"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad1",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pad1"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 0.0,
+      "nominal_status": "UNCLASSIFIED_TANGENCY"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/PlateauBMS",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/PlateauBMS"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 3.0,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 12.607064310270651,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    },
+    {
+      "a": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+      "b": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41",
+      "authority_path": null,
+      "expected_contact": false,
+      "volume_tolerance_mm3": 1e-07,
+      "physical_clearance": "UNKNOWN",
+      "stage": "integration",
+      "pair": [
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/Pack6S20Ah",
+        "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F41"
+      ],
+      "failures": [],
+      "unknowns": [],
+      "authorized_relation": false,
+      "intersection_volume_mm3": 0.0,
+      "clearance_mm": 32.5,
+      "nominal_status": "POSITIVE_NOMINAL_DISTANCE"
+    }
+  ],
+  "summary": {
+    "historical_pairs_measured": 7,
+    "historical_fails_reproduced": 7,
+    "targeted_pairs_measured": 45,
+    "documented_nominal_contacts": 7
+  },
+  "historical_only": {
+    "B2_V21_pair_count": 1609,
+    "GO3B_unmeasured_pairs": 60,
+    "GO3B_H03_A_H03_B_consolidee": "NOT_RUN",
+    "D_proxy_screening": {
+      "status": "NOT_RUN",
+      "prior_geometry_class": "PROXY_ASSUMED",
+      "prior_TTL_PDB_conflicts": 9,
+      "prior_USB_50_P72_conflicts": 5,
+      "prior_routes_with_interference": 12
+    }
+  },
+  "unresolved": [
+    {
+      "scope": "lot et révisions JBD/Waveshare/Holybro, variantes et brochages applicables",
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "F40 J2/J3, séparation B− brut/P−, orientation de la sortie et déconnexion en présence des protections",
+      "status": "UNKNOWN",
+      "distance_target_mm": null,
+      "tolerance_stack_mm": null
+    },
+    {
+      "scope": "F41 USB-B/hôte, verrou, surmoulage, outil, réserve utile et maintien de l’accès TTL simultané",
+      "status": "NOT_RUN",
+      "distance_target_mm": null,
+      "tolerance_stack_mm": null
+    },
+    {
+      "scope": "P64/P66, P72/P73, datums et chemin d’effort, engagement, preuve de montage et de tenue sur lot",
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "Manœuvre CAN1 et dépose PM08/PDB avec F31/F35 et isolateur en place, plus continuité H/L/GND et absence d’injection +5 V",
+      "status": "NOT_RUN",
+      "distance_target_mm": null,
+      "tolerance_stack_mm": null
+    },
+    {
+      "scope": "Geste batterie hors tension, course complète, états intermédiaires du QS8 et positions des sangles, dégagement sur l’enveloppe balayée",
+      "status": "NOT_RUN",
+      "stroke_mm": null,
+      "distance_target_mm": null,
+      "tolerance_stack_mm": null
+    }
+  ],
+  "physical_admission": "DENY",
+  "cartographer_reference_mutation": "DENY",
+  "candidate_design_count": 0
+}
