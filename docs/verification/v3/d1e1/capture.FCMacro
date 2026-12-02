@@ -1,0 +1,19 @@
+import os
+import runpy
+import sys
+import traceback
+from pathlib import Path
+
+try:
+    folder = Path(os.environ["D1E1_CAPTURE_RUN"])
+    checkout = folder.parents[1] / "e1w"
+    script = checkout / "docs/verification/v3/d1e1/capture_freecad.py"
+    entry = "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd"
+    snapshot = folder.parents[1] / "d0/20261128-int4-401821d/copy" / entry
+    candidate = folder / "candidate/copy" / entry
+    sys.argv = [str(script), str(snapshot), str(candidate), str(folder / os.environ["D1E1_CAPTURE_OUTPUT"])]
+    runpy.run_path(str(script), run_name="__main__")
+except BaseException:
+    with (folder / "capture-macro-error.log").open("w", encoding="utf-8") as stream:
+        traceback.print_exc(file=stream)
+    os._exit(2)

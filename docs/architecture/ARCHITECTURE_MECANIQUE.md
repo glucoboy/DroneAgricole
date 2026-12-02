@@ -121,6 +121,12 @@ Les datums physiques, la fixation, le chemin d’effort, les rayons et les
 volumes de service restent **À valider**. [Cartographie et domaine D.1](../verification/v3/d1/experimental_domain.json) ·
 [Validation de la copie](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
 
+Le rejeu E1 a sauvegardé et remesuré cette butée sur une nouvelle copie de
+l’assemblage complet. Le solide ajouté sous `Ensemble` conserve les poses
+des équipements et l’enveloppe du drone. Les deux appuis sont des contacts
+CAO nominaux. La fixation et la transmission des efforts restent **À valider**.
+[Candidat expérimental E1](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1e1)
+
 Le montage conserve le X650 OEM sans dock : batterie sanglée sous le plateau
 central, BMS au-dessus du pack, perception sous la batterie et avionique
 au-dessus du plateau OEM supérieur. L’énergie reste à l’étage supérieur et
@@ -2888,6 +2894,8 @@ présentée comme référence.
   et fichiers machine-lisibles de `verification/`.
 
 ## Journal de modifications
+
+- **2 décembre 2026** — Réouverture E1 du cartographe complet avec la butée P64 expérimentale. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1e1)
 
 - **2 décembre 2026** — Hypothèse unique de butée P64 étudiée sur copie D.0 dans le périmètre privé V3-D.1. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1)
 

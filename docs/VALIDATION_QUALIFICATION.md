@@ -3508,6 +3508,27 @@ sous Windows amd64. La réception physique sur lot, les datums, la fixation
 et le chemin d’effort P64 restent **À valider**. La décision A.6 pour
 `CREATE_SUPPORT(iso)` reste `DENY`. [Commande et conditions E1](verification/v3/d1/D1-HANDOFF.json)
 
+<a id="cartographe-v3-d1e1"></a>
+#### Premier candidat privé V3-D.1-E1 — 2 décembre 2026
+
+`T-CARTO-V3-D1E1` ferme la boucle de sauvegarde sur l’assemblage complet
+sans dock. La CLI D.1 a évalué une pose fixe sur P64 et construit deux
+copies natives neuves pour vérifier la reproductibilité. Un seul candidat
+a été transféré par empreinte. Windows amd64, FreeCAD 1.1.3, OCCT 7.8.1
+et Cables 0.3.7. [Acceptation](verification/v3/d1e1/acceptance.json) ·
+[Chronologie](verification/v3/d1e1/attempt_log.json)
+
+| Exigence | Composant et essai | Résultat et portée |
+|---|---|---|
+| `MEC-ARC-001` | `cartographe_experimental` → deux réouvertures transactionnelles puis une contre-mesure dans le dossier final | `Ensemble` contient ses sept sous-assemblages et la nouvelle occurrence `ReferenceBox`. Les 136 dépendances, 375 XLinks et 2 772 poses héritées concordent. Les refus d’écriture vers la référence et de provenance altérée ont retourné le code 2. [Réouverture](verification/v3/d1e1/native_reopen.json) · [Intégrité](verification/v3/d1e1/reference_integrity.json) |
+| `MEC-INT-001`, `CAB-CARTO-001` | `D1IsoCarrierSupport` → solide sauvegardé, contacts, interférences et géométrie des axes | Butée de 4 × 4 × 4 mm, volume 64 mm³, contacts de 16 mm² avec P64 et 4,8 mm² avec l’isolateur. Zéro nouvelle interférence sur les 565 solides existants visibles considérés, sept interférences héritées reproduites. Les rayons CAO F40 et F41 restent respectivement proches de 6 et 20 mm. Les seuils de rayon, les courses et les enveloppes de service restent **À valider**. [Mesures](verification/v3/d1e1/geometry_checks.json) |
+
+`V3_D1E1_NATIVE_CANDIDATE_BUILT`, `GEOMETRIC_CHECKS_PARTIAL`. La réalisation
+numérique est **Implémenté** dans la copie privée. La réception du lot,
+les datums, la fixation et le chemin d’effort P64 (`UART-MOUNT-001`)
+restent **À valider**. L’autorité physique demeure `DENY`.
+[Restauration et ouverture](verification/v3/d1e1/README_OPEN_FREECAD.md)
+
 ### 12.2 Carte avionique CA01 — ébauche schématique, 20 septembre 2026
 
 Résultat historique V0.1 ; la révision courante est décrite au §12.3.
@@ -4727,6 +4748,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | CAB-CARTO-001, MEC-INT-001, METH-001 | L3/L5, domaine 6DoF, deux faisceaux, patch d’appui plan et mesure indépendante L4/B.2/T0 | T-CARTO-V3-C4 T1–T4, gabarit inerte et refus d’admission | [Acceptation](verification/v3/c4/acceptance.json) et [mesures](verification/v3/c4/native_measurements.json) | **Qualifié** sur bancs synthétiques Windows amd64, 9/9/9/0 admissions. Réception physique **À valider**. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Copie privée du natif actif et de sa fermeture, placements et BRep sauvegardés | T-CARTO-V3-D0, réouverture, remesure et quatre refus | [Résultat](#cartographe-v3-d0), [acceptation](verification/v3/d0/acceptance.json) | `V3_D0_BASELINE_GO`, fidélité numérique **Qualifié** sur Windows amd64. Réception physique **À valider**. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Adaptateur expérimental D.1, hypothèse P64 et contrôles natifs de publication | T-CARTO-V3-D1, audit, deux sauvegardes et réouvertures, adversaires et rejeux | [Résultat](#cartographe-v3-d1), [acceptation](verification/v3/d1/acceptance.json) | `V3_D1_EXPERIMENTAL_ADAPTER_GO`, parcours CAO privé **Qualifié** sur Windows amd64. Réception physique **À valider**. |
+| MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Assemblage natif privé avec la butée P64, vérifié après transfert | T-CARTO-V3-D1E1, comparaison D.0, contrôles OCCT et deux refus CLI | [Résultat](#cartographe-v3-d1e1), [acceptation](verification/v3/d1e1/acceptance.json) | `V3_D1E1_NATIVE_CANDIDATE_BUILT`, contrôles géométriques partiels sur Windows amd64. Admission physique `DENY`. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5584,6 +5606,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **2 décembre 2026** — E1 sauvegarde et remesure une butée P64 sur une copie privée du cartographe complet. [Résultat](#cartographe-v3-d1e1)
 
 - **2 décembre 2026** — V3-D.1 éprouve un appui P64 sur copie scellée et publie le contrat E1 de construction privée. [Résultat](#cartographe-v3-d1)
 

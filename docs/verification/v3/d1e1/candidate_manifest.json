@@ -1,0 +1,858 @@
+{
+  "schema": "v3.d1e1.candidate_manifest/1",
+  "candidate_status": "EXPERIMENTAL_NOT_ADMITTED",
+  "run_id": "e1-20261202T115322380Z-p64",
+  "entry_relative_to_candidate": "copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+  "entry_in_workspace": ".runtime/d1e1/e1-20261202T115322380Z-p64/candidate/copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+  "root_document": "Prototype_Cartographe",
+  "root_object": "Ensemble",
+  "operation": "CREATE_SUPPORT",
+  "target": "anchor:iso-carrier",
+  "carrier": "P64",
+  "added": {
+    "object_id": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#ReferenceBox",
+    "occurrence_path": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/ReferenceBox",
+    "engine_id": "D1IsoCarrierSupport",
+    "native_type": "Part::Box",
+    "shape_sha256": "f55682ea2dda1706b2aad0be3912f4832d3c15001b6a72e6daf9d936416e319a",
+    "volume_mm3": 63.999999999999986,
+    "size_mm": [
+      4.0,
+      4.0,
+      4.0
+    ],
+    "bounds_mm": [
+      [
+        -22.0,
+        48.75,
+        39.0
+      ],
+      [
+        -18.0,
+        52.75,
+        43.0
+      ]
+    ],
+    "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      -22.0,
+      0.0,
+      1.0,
+      0.0,
+      48.75,
+      0.0,
+      0.0,
+      1.0,
+      39.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scope": "EXPERIMENTAL_PRIVATE_CAD",
+    "warning": "DESIGN_HYPOTHESIS_NOT_FOR_MANUFACTURE",
+    "physical_admission": "DENY",
+    "cartographer_reference_mutation": "DENY",
+    "flight_ready": false
+  },
+  "previous_occurrence": null,
+  "hypotheses": [
+    {
+      "id": "P64_CAD_WITNESS",
+      "provenance": "ASSUMPTION",
+      "status": "À valider",
+      "meaning": "Contact nominal d’une butée pleine sans fixation modélisée. Les surfaces utilisées sont observées dans les natifs D.0.",
+      "refuted_if": "Le contrôle du candidat sauvegardé perd un contact nominal, introduit une pénétration ou modifie une dépendance D.0."
+    },
+    {
+      "id": "TTL_USB_PROXY_ASSOCIATIONS",
+      "provenance": "ASSUMPTION",
+      "status": "À valider",
+      "meaning": "Les faces TTL/USB-B servent au repérage visuel des deux axes sauvegardés.",
+      "refuted_if": "Le relevé des deux embases du lot et de leur course sort du repère d’accouplement supposé."
+    }
+  ],
+  "value_provenance": {
+    "size_mm": {
+      "kind": "ASSUMPTION",
+      "basis": "Volume réduit à une butée témoin entièrement assise sur P64 et adjacente à la platine isolateur dans le modèle."
+    },
+    "origin_mm": [
+      {
+        "axis": "X",
+        "kind": "ASSUMPTION",
+        "basis": "Station choisie dans une zone CAD testée avec appui continu, à distance des voisins bloquants."
+      },
+      {
+        "axis": "Y",
+        "kind": "SAVED_CAD",
+        "basis": "Plan latéral de la platine isolateur observé en 48,75 mm."
+      },
+      {
+        "axis": "Z",
+        "kind": "SAVED_CAD",
+        "basis": "Face supérieure P64 observée à 39 mm dans le repère racine."
+      }
+    ],
+    "placement": {
+      "kind": "ASSUMPTION",
+      "basis": "Butée sans rotation par rapport au porteur. Le repère porteur issu de la CAO décale Z de 36,2 mm, ce qui donne l’origine locale 2,8 mm."
+    },
+    "translation_bounds_mm": {
+      "kind": "ASSUMPTION",
+      "basis": "Écarts à la pose nominale fixés à zéro. Un seul point vérifié, aucun domaine de translation de l’isolateur extrapolé."
+    },
+    "rotation_bounds_deg": {
+      "kind": "ASSUMPTION",
+      "basis": "Écarts à la pose nominale fixés à zéro. La rotation casserait le contact nominal coplanaire et reste hors périmètre."
+    },
+    "expected_carrier_contact_area_mm2": {
+      "kind": "SAVED_CAD",
+      "basis": "Intersection plane observée entre la base hypothétique et le BRep P64 sauvegardé."
+    },
+    "expected_isolator_contact_area_mm2": {
+      "kind": "SAVED_CAD",
+      "basis": "Intersection plane observée entre la face latérale hypothétique et la platine isolateur sauvegardée."
+    }
+  },
+  "evidence_sources": [
+    "../d1/experimental_domain.json",
+    "../d1/cartographer_mapping.json",
+    "../d1/unknowns_and_assumptions.json",
+    "../d0/D0-HANDOFF.json"
+  ],
+  "occurrences": {
+    "carrier": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation",
+    "carrier_solid": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/Isolation/ResultatPassagesReprise",
+    "isolator": "assemblages/Prototype_Cartographe.FCStd#Ensemble/SA03_Prototype_Energie/UART_isole/ORCH_GeometrieDocumentee"
+  },
+  "artifact_inventory": [
+    {
+      "path": "build.json",
+      "bytes": 7238,
+      "sha256": "30651bb80a733de610940d176cd4bf3d0e8df101a78e50aee5cff67a2e93b348"
+    },
+    {
+      "path": "build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+      "bytes": 9621,
+      "sha256": "b16892458142f0b13a407b2970a6220a3da0d7e5e1830646e87811ee11a9ce79"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Airy.FCStd",
+      "bytes": 3033525,
+      "sha256": "d8f31fb861394bdf3db716f62a0bc5a75379625700622f73ad44ca175239ab11"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Antenne_RP4TD_Prototype.FCStd",
+      "bytes": 10946,
+      "sha256": "613590afa1fad83d66af9366083ddd5911bdb80f4628a555bb52404e817ec9f4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Basler.FCStd",
+      "bytes": 61305,
+      "sha256": "6a149b20f89ec4e38c0196838814f0102914c4e359fdea0e5ab2cda39119dc42"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd",
+      "bytes": 80419730,
+      "sha256": "1e88f157939f7c3ede7ac39751d8ec33949a2dffda32246963c6fb113baa0909"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Collier_T50R_AncrageRF_Prototype.FCStd",
+      "bytes": 12428,
+      "sha256": "9b4dbc5a965fe7205979b7b1b0ba16b872f0ab493e432d87b35334f3573c405f"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Collier_T50R_MIDI_Prototype.FCStd",
+      "bytes": 12461,
+      "sha256": "3aa97b97375a5fedab0723bfe1bd00ab04a45c1959873d3141c3aa66f24928ae"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_CUAV_USL_Prototype.FCStd",
+      "bytes": 7628,
+      "sha256": "94f6886b6390a8f94a8dbac6360f6df5278b38062033868bfea610e0d5e5c2c7"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Ecrou_frein_M2.FCStd",
+      "bytes": 12091,
+      "sha256": "485f08fb8183e7e1681fe340bbb62ed038a3b8344d4cf752ebd7b3680fac024d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Fujinon_CF8ZA1S.FCStd",
+      "bytes": 21862,
+      "sha256": "8984a1bd639bd21c161d8c2fe12b9452608faa352cf74071a77f283969230b87"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Gemfan1555_CCW.FCStd",
+      "bytes": 35377,
+      "sha256": "4bd64807b0f2ad6d93e39a9bc110daf07de147ba500641eea271256c086d3528"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Gemfan1555_CW.FCStd",
+      "bytes": 35321,
+      "sha256": "2a19739a716240440d13cd416982658af875564595b155a13891d8479daef904"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Holybro_PDB18138_Systeme_Candidat.FCStd",
+      "bytes": 565527,
+      "sha256": "c5ff64ca75e4c0e9c1e7bc96ddd4b545088dbf9ca394b42a408d631267c19dfa"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Holybro11072_Prototype.FCStd",
+      "bytes": 6958866,
+      "sha256": "7ec3bc5046d2ec5f2d468f5ceb5c1326711bad1fe92c8255f9edf5806ff7b032"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO10511_M3_Prototype.FCStd",
+      "bytes": 13301,
+      "sha256": "87555be94abea0a9fd69929c6cfa77d1c29f0bd95488fac8c24a99a1d3260bbc"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO10642_M3x16_Prototype.FCStd",
+      "bytes": 8986,
+      "sha256": "0c59378b0ed937647ec7cb00e77051cc86c8e27c4b95acb471c0713d9977eeda"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO10642_M3x40_Prototype.FCStd",
+      "bytes": 8985,
+      "sha256": "72a9691cb90e80781ad2931e1c8325ddfe1641ab739f69b84948025916bccd61"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4032_M2_Prototype.FCStd",
+      "bytes": 14352,
+      "sha256": "4de5e8650ad3ca2c31ef2eefb7aea668dc439743547b587b07f007ec43f965fd"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M2x12_Prototype.FCStd",
+      "bytes": 7361,
+      "sha256": "10cdf28bd351e66c966ee9cbede461981b521b3490809cb058db357e34bfe069"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x12_Prototype.FCStd",
+      "bytes": 10655,
+      "sha256": "e279a32d0db48470ae8c958dafdf7b0fc4774fc461cb785cf5021c81260182ea"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x16_Prototype.FCStd",
+      "bytes": 10883,
+      "sha256": "75a2656cc7a09b47e00feeafc02430f7a8610cb54945b8b1a572512ef83bf4e6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x55_Prototype.FCStd",
+      "bytes": 7347,
+      "sha256": "9b71763e41bcf32447d7322e03d77b162aafb0af2b19c5b816fa10e880eb93de"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x6_Prototype.FCStd",
+      "bytes": 8200,
+      "sha256": "f636b0464515ac87950293286ca9f62da5fa40f9202a1f196edd81c403101401"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x75_Prototype.FCStd",
+      "bytes": 7354,
+      "sha256": "c1725f3be23e00f8eede852d65ff9eb11fdd8babf217fd820936327229d80cbb"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO4762_M3x8_Prototype.FCStd",
+      "bytes": 10827,
+      "sha256": "e53622130b2e6e271aed1caf9068e7c09382ad7ed6c4d804ce5974115e6a9523"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO7089_M2_Prototype.FCStd",
+      "bytes": 13264,
+      "sha256": "53895ee5bbe6c3439c792ce363b66936bf8297b62b4ead53534edf285ab1286c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_ISO7089_M3_Prototype.FCStd",
+      "bytes": 12600,
+      "sha256": "fe6eee1a0d3124fc371adeacd57051279bf5978ec2c46897d90de71f22dca492"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_JBD_SP22S003_BMS.FCStd",
+      "bytes": 7504,
+      "sha256": "4c04c39a5617a52e0a3e0bf0af601717167e6c05da285ec279d39e17d2ce49d0"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Kingston_SDCE32GB.FCStd",
+      "bytes": 7532,
+      "sha256": "ab4b92c37a4d2e89090fe32666036ff818eed04e8d0c1f272113d5ccdcd4ac6b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_MIDI_Prototype.FCStd",
+      "bytes": 7289,
+      "sha256": "e04c463644a05838b6c9fbfeb18440a253d00ab16fa854aa4a3a53241aa2483b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_NTC_JBD_Prototype.FCStd",
+      "bytes": 9469,
+      "sha256": "00a535b4d4ce89e19f05757e9158104c48e8ef6803e40051bea793ad811a90c3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Pad_Batterie_Prototype.FCStd",
+      "bytes": 11079,
+      "sha256": "4af9234aba82157edca36879402b311d4a658a55d21d73ee39d33c8986de04f2"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Pad_Droit_Batterie_Prototype.FCStd",
+      "bytes": 16269,
+      "sha256": "644cf7d8935fdd8c760675c58079a6ed594f2ebf3edfa2cde794bd86dc32c524"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Phoenix_M8_1522341_Prototype.FCStd",
+      "bytes": 31772,
+      "sha256": "d8ff478c952a6b750e4ec1a84d26f3f596fbec7281acbf8e19ea138d2efddf3b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_PM08_CAN_Enveloppe_Systeme_Candidat.FCStd",
+      "bytes": 132275,
+      "sha256": "42de7a9fae173a73945817ec3a966d222c3caa8f13a56afdc65d7a397be6cc68"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Protection_CA01_Prototype.FCStd",
+      "bytes": 7233,
+      "sha256": "4c7934ae531a45ad6135c867cc4587b10123eae81e2e04e2fa559160c10935a5"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_QS8S_B9310_Prototype.FCStd",
+      "bytes": 7391,
+      "sha256": "2220469d2a92b2de658013bfc159f4391ab30f5bc3c23db4c114c94bcf16d955"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_RTK_Helical_G4_Enveloppe_Systeme_Candidat.FCStd",
+      "bytes": 640412,
+      "sha256": "929bf3e2526c818355445d14751f72964666ca1c8c2386970673c504a2edad35"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Samsung990EVOPlus_1To.FCStd",
+      "bytes": 22630,
+      "sha256": "37078b961d0eb05e23dcef05f017bdb3afca049a487471852a4ed76586c882a6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Sangle_Batterie_Prototype.FCStd",
+      "bytes": 10996,
+      "sha256": "985a96dba71a2b4f2819cf0a9d4b8ec590968e159280801f3868070c994ed16c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Sorbothane_0510010_30.FCStd",
+      "bytes": 7852,
+      "sha256": "c34984e935e00a2c10f738b124424d58ea51f855803988ad80519029d959cc6c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Sorbothane_0510030_30.FCStd",
+      "bytes": 13589,
+      "sha256": "21d77bff888bdd7518688548eb180bd852a096513b61762eb11631e57cd2d231"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Tattu20Ah6S_Dock.FCStd",
+      "bytes": 9021,
+      "sha256": "2132dd34b035f3a1081939c0b36258a7e65e22744d0fd1d66a0d76ccdd747531"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Tekko32_45A_Prototype.FCStd",
+      "bytes": 7239,
+      "sha256": "d003ea5d326959df6d38c3209352d0fee45af22f9112d8a7179dfea4305657e4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_USBFireWire_MicroB_Up_Prototype.FCStd",
+      "bytes": 587201,
+      "sha256": "8efbd0909e1e872802edb80e05c0aa0640847ce0cc2066888159fe6d07efea9d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_USBFireWire_TypeA_Prototype.FCStd",
+      "bytes": 298911,
+      "sha256": "2677d937846d34a78eb1136d3eb41d46491dffa1d8993c2f881e348d69e0254d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Vis_M2x25_CHC.FCStd",
+      "bytes": 9991,
+      "sha256": "9fc8e666b1df6b23660ac470604ac5a1eace4cc5b9b7f526cab04e2421770fe8"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Waveshare_OrinFanPWM.FCStd",
+      "bytes": 68300,
+      "sha256": "d866399cf88dfb462c49ae3eea7169a5149cf7a1645305df2aeac01ef6423dda"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_Waveshare15817_UART_Isole.FCStd",
+      "bytes": 44204,
+      "sha256": "569999ee5b46ed4ec274403f6f8ed015141f76289bdc22f60f3a53177cd13ee6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/EQ_X650_Colonne90_Prototype.FCStd",
+      "bytes": 13253,
+      "sha256": "a2fb5afc1c7a300f2ee84b65c69d63680026a66feb3e64b60569f33062dadb24"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_AIRY_ETH_Prototype.FCStd",
+      "bytes": 20146,
+      "sha256": "129a35814e11326c70f3a9ed74950d4fe831b33dfb5a50124cae4021cb21077a"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_AIRY_Prototype.FCStd",
+      "bytes": 20583,
+      "sha256": "b971bf677177595fd3e8458de3175dafa7aa9d070cdf73937756dba7ac2da567"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_AIRY_PWR_Prototype.FCStd",
+      "bytes": 21060,
+      "sha256": "7f872be3f049023310c22b940fd792adfbb559adca03ffd9953e39cd95111812"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_AIRY_SYNC_Prototype.FCStd",
+      "bytes": 19982,
+      "sha256": "204c6e8f4c79c1820b227a93740324127cfb13232e8464a8fd179edd830a624c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_BALANCE_Prototype.FCStd",
+      "bytes": 21446,
+      "sha256": "f9b8f64b941d79e2d364d64b38ee8ba0d199f1293600a37d3e14fab5c29f56f3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F_M8_Prototype.FCStd",
+      "bytes": 20840,
+      "sha256": "127d992707896985f78d489a6a8a723603f70377258833394ecc56b4fb79262c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F01_NEG_Prototype.FCStd",
+      "bytes": 20268,
+      "sha256": "cd07af1ed79045cd12fb5e60002e325998356606c291fe80e064f59e86ec9cb1"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F01_POS_Prototype.FCStd",
+      "bytes": 20348,
+      "sha256": "011c33a1c0412495f654337cd8c341995d24671df0ac57d1c7f845bb5c4e7fc5"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F02_1_Prototype.FCStd",
+      "bytes": 22169,
+      "sha256": "557d321b3319bc3be9ca59eb426f8f321e0afba3135deeea41c3d25c3e4f7707"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F02_2_Prototype.FCStd",
+      "bytes": 21590,
+      "sha256": "83c77e699a183c7433dd91ea0e0c93fe55d76c7a80495e53ce0c57a43765e60e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F02_3_Prototype.FCStd",
+      "bytes": 21384,
+      "sha256": "a2ad0dd7fac629a92147fead10047911d1e7c2b2524d58028d7e151064339dde"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F02_4_Prototype.FCStd",
+      "bytes": 21165,
+      "sha256": "a7ce37058c539dfd2e26160e3b10026f91543b5167137e4166780db923a952c3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F03_1_Prototype.FCStd",
+      "bytes": 19448,
+      "sha256": "0f77ab73860d6a17c4046bd360197d9f9c8295b38e89969cf6972a0c8861c23e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F03_2_Prototype.FCStd",
+      "bytes": 19382,
+      "sha256": "79f21deb3bfd45f108876ad4996cc51c35336ba19cd51776d2a5298000ffb73b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F03_3_Prototype.FCStd",
+      "bytes": 19478,
+      "sha256": "f72a398a1847a5119cf440251adedefd74a6a57fc1d865b9658025d87b0072c3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F03_4_Prototype.FCStd",
+      "bytes": 19517,
+      "sha256": "5a0c5354f53ca8631aa4dd802a8a3f15d5c96a59cf89e9d0a98649e25ddf4f7e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F04_1_Prototype.FCStd",
+      "bytes": 24273,
+      "sha256": "a02de0800fb8cbeebbabbf136c8e9c4f2710f9c664b9359d4cd249f8e2d4411c"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F04_2_Prototype.FCStd",
+      "bytes": 24284,
+      "sha256": "8551c67adab1662587a8b2d6841620f244ad87a9903ece92380140825eb302ab"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F04_3_Prototype.FCStd",
+      "bytes": 23842,
+      "sha256": "83f305cfa86b8d142cc72ed0c776a04da573ad1e183cd0086c33d03be4b47d11"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F04_4_Prototype.FCStd",
+      "bytes": 23713,
+      "sha256": "63d22a40b285db9928edff7958067fb6c6762ab0603f16d01c222a114e31bab3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F05_NEG_Prototype.FCStd",
+      "bytes": 19380,
+      "sha256": "5dd08e292c667809ea77380b52f64d36e91b76af42d54a7c09b643f3c998a2d4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F05_POS_Prototype.FCStd",
+      "bytes": 19709,
+      "sha256": "dd77218504683b15fe2ee248eb8ddac7c523a5f543c999cb73e8114defac181a"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F06_Prototype.FCStd",
+      "bytes": 20246,
+      "sha256": "f63388e598232eb9153057a399ab6f81a36a401c0d2f294cb8f75a4418360f64"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F08_AMONT_Prototype.FCStd",
+      "bytes": 20004,
+      "sha256": "13248417829f677e540356c19207148ea49521a35dd2a475714c5aad60238740"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F08_AVAL_Prototype.FCStd",
+      "bytes": 20375,
+      "sha256": "48dd341fd8f2104ba5fcaf833c16e398330f6a57a3bd0c6f8cfd1f2ae58985e7"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F09_Prototype.FCStd",
+      "bytes": 19728,
+      "sha256": "1b4bfe30217d5db3824a6ab64f2fe869359787673bfb7f219d2f38cab02af0d2"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F12_Prototype.FCStd",
+      "bytes": 20551,
+      "sha256": "0210cbeb4de00869b4261f1929f12a7619597bfd2b5b08ea0746b2189c378906"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F13A_Prototype.FCStd",
+      "bytes": 21142,
+      "sha256": "4bb1560b81f5bb1eb5369403d18d564c79b1b88d12e37af7c960031a72e9902d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F13B_Prototype.FCStd",
+      "bytes": 19798,
+      "sha256": "63f21d5bf639b5dd0bb78e0551247e8939e3e227b3946e6d34752d6e822eee54"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F16_Prototype.FCStd",
+      "bytes": 21811,
+      "sha256": "77eb68ace4968c1ebf79b283843e45b673e50685a03a21970c201b5bd51a01d5"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F20_Prototype.FCStd",
+      "bytes": 19592,
+      "sha256": "50cf55d0a8be88cbd1c463136aeacbaf0a397278823a1aeaf392ffbe3e3dc8c1"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F21_Prototype.FCStd",
+      "bytes": 21976,
+      "sha256": "60a7e355dcd6a62e5c9f84b94708a7e3eb4184a55c322518198383081d66cd47"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F24A_Prototype.FCStd",
+      "bytes": 21779,
+      "sha256": "69c4d94ca80ad936c6b9433b85d85725f42195a263747f4f1fe0d42b4777d37b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F24B_Prototype.FCStd",
+      "bytes": 22165,
+      "sha256": "637d5cb818a4b9b443f1bee994646edb12a6b2fdb504b7b816624e30c729ea83"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F24C_Prototype.FCStd",
+      "bytes": 20469,
+      "sha256": "9f87481429db05050673e51009bece280e186cdd7093fc58f9375121d449602a"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F25_Prototype.FCStd",
+      "bytes": 21418,
+      "sha256": "3cc03271fd77b8ac1b81b6274268a17b7064f62a48e4911184cc66c7e061961e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F31_Prototype.FCStd",
+      "bytes": 20448,
+      "sha256": "6b39f6d89699bbe3165d464d1e4206b682295b5f69b97e887603ed5a4eda94ba"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F32_Prototype.FCStd",
+      "bytes": 20259,
+      "sha256": "87f5b9f5908558ca4d21ac05c277618561b926576e5bd90acf5dc2a985116414"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F33_Prototype.FCStd",
+      "bytes": 21050,
+      "sha256": "c2d8441b8968ec853bd8b18cdb2f48a5a4af650eb87c86a20873ecd2ea6f4328"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F35_Prototype.FCStd",
+      "bytes": 20850,
+      "sha256": "cc3516deec3c102c69d2e7db68264d704052bb18f13c72a4363c8942fd76c5ae"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F36_Prototype.FCStd",
+      "bytes": 21655,
+      "sha256": "752d64818b418ae0d3dd7ac5c4e29a1565b4c9b8a9ff613808f71db2e2ba0751"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F37_NEG_Prototype.FCStd",
+      "bytes": 19539,
+      "sha256": "c9b12c941e6bf6905a5355731f68afb35b0bc03f418aa300121c512f59f1cbb8"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F37_POS_Prototype.FCStd",
+      "bytes": 20047,
+      "sha256": "44910ae45b6cb4af070d32ba25866f546e09196ae1e5e209b7d7408702440d6b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F38_NEG_Prototype.FCStd",
+      "bytes": 22336,
+      "sha256": "28153e3272c66aeec6be06f9ded7da6deebe6adc88b96ebddadd7f54509fc092"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F38_POS_Prototype.FCStd",
+      "bytes": 21329,
+      "sha256": "064ea815edb8cc41a65ae03cf5b5b39ae1ca0d2af225d51123f0af49ffe0903e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F40_Prototype.FCStd",
+      "bytes": 20532,
+      "sha256": "05dc891ff6f9996080eca8ed1450bef9153c1003126cab618fc62cc312f3376a"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_F41_Prototype.FCStd",
+      "bytes": 73039,
+      "sha256": "780997c34848a6425a19a0faed816ef124fa4f5fdb70ee16942e2e67ed699251"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_LED_1_Prototype.FCStd",
+      "bytes": 21214,
+      "sha256": "21018a5988d75a473bf5df9f4b0e9d74dee94e0acd106a7ab35ec1d2c0de6f29"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_LED_2_Prototype.FCStd",
+      "bytes": 21155,
+      "sha256": "2772f6cdd040c9bdc342d91c96bbdd3ae2e525215cd7728414302afca7e8cea4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_LED_3_Prototype.FCStd",
+      "bytes": 21098,
+      "sha256": "653cb6c1c94dcf00e7629a8e7ec32d8892039093908d719416b62d2ce107515f"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_LED_4_Prototype.FCStd",
+      "bytes": 21090,
+      "sha256": "82c99d1fc9b7173a786a939a61f5a9ccc5c54744bd4bcbb60eff9a60f2e72d53"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_NTC1_Prototype.FCStd",
+      "bytes": 19954,
+      "sha256": "07afb38f27e3f6d4f6526a3248be28cc840afdde6a12611a5c5372fee4336302"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/commerce/W_NTC2_Prototype.FCStd",
+      "bytes": 19908,
+      "sha256": "ff6cf32cf8a4058317bfa3cc6c51f7e90d59789a3fd14a2bc2f30e6f5170b5ae"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/CA01_PCB_Revue_20261003.FCStd",
+      "bytes": 842421,
+      "sha256": "b48335ba7019654a77d7afe84d887075788eb42d243865d96501577a976494b6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P10_Retenue_cable.FCStd",
+      "bytes": 23840,
+      "sha256": "56e5d80722581f2ed613875f54c28359b94d7237ab10f5d96d382452fe6c6832"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P17_Support_deporte_isolation.FCStd",
+      "bytes": 16109,
+      "sha256": "e5a48335c2face3dfa6516ccae78213c89b8f49b34215bd39c23e5f79349a891"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P18_Manchon_limiteur_metal.FCStd",
+      "bytes": 10181,
+      "sha256": "010dc6af5cbde264558dc3e54fc84e5ce730e6b3e8108bcd488c8e0384c7309f"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P19_Rondelle_capture_metal.FCStd",
+      "bytes": 8943,
+      "sha256": "8973755eb0e3b7467b18b5144ab28e848b0e0c0655970d7508f1ed52cf97dd2b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P60_Semelle_Batterie_Prototype.FCStd",
+      "bytes": 218652,
+      "sha256": "b213313a7ecb714242770bf3a6ce73adb42a5ecb881a7a76112289a88b7b668b"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P61_Butee_Batterie_Prototype.FCStd",
+      "bytes": 19887,
+      "sha256": "fa725c8b143e39c8a81c6d500c04d3bbc91198589387750019a7dfa081095863"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P62_Plateau_BMS_Prototype.FCStd",
+      "bytes": 47875,
+      "sha256": "a16a84a515b4c001807ccc5307ad4fc4fb298a6425ec51f886ed71208dc9b95e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P63_Colonne_BMS_Prototype.FCStd",
+      "bytes": 12980,
+      "sha256": "f3ff4dd6489fdb8b0562da1ecaa5080b03abf3b080c1f0b2965fda1d335af3f6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P64_Plateau_Energie_Prototype.FCStd",
+      "bytes": 400410,
+      "sha256": "27406d66fa7ec506be5dfd455b3ff0a352d692f38f3c91023ebbb29dfc17a1a8"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P65_Platine_Capteurs_Prototype.FCStd",
+      "bytes": 193759,
+      "sha256": "a4192f1000b81db9a02f1bf519b03a2437caed83aa530d0e5b66c34e00a71785"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P66_Platine_Avionique_Prototype.FCStd",
+      "bytes": 90629,
+      "sha256": "eab33964597674737709c5ac436579b28aa8ddbcca9966e5850ebbf7dba84f62"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P67_Entretoise_Avionique_Prototype.FCStd",
+      "bytes": 12981,
+      "sha256": "02083f29276203004333e54e1eac41bc9547e4f3bfe58ce878340888aff9c85d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P68_Entretoise_CA01_Prototype.FCStd",
+      "bytes": 13022,
+      "sha256": "7cb00d23d2c80e8beb1dde4213fcc87e06911f2b1313b249d5e83d4abe324f63"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P69_Support_GNSS_Prototype.FCStd",
+      "bytes": 43730,
+      "sha256": "21577d7bd05d1341c3b35f93cc9b133eb4498b79f5e3fc226c5936a4811a7951"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P70_Support_Radio_Prototype.FCStd",
+      "bytes": 39578,
+      "sha256": "35a1ab667970830b029469bfcb67935c34def9a9d3ea871dc651da8d1c791fad"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P71_Support_Securite_Prototype.FCStd",
+      "bytes": 36306,
+      "sha256": "741f763a6a4132f5d7dcd4a9f0598dadc38b74394dfc0e3a7cd344add24ac0f2"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P72_Guide_Faisceau_Gauche_Prototype.FCStd",
+      "bytes": 822782,
+      "sha256": "5648116173ce14961a60ad93b3d413c3bcb1d940039528c1134814bef259fdaa"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P73_Guide_Faisceau_Droit_Prototype.FCStd",
+      "bytes": 1925950,
+      "sha256": "d4fe607d2dd90038882daca7a33ded51e7352cb6c20f8a6003da2c78c23e1472"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P74_Cale_Energie_Prototype.FCStd",
+      "bytes": 10100,
+      "sha256": "89695df4e201711c7d673b1777f7242b4ba28b8c8fdc62676df8d4906a7ebb5d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P75_Guide_Avionique_Prototype.FCStd",
+      "bytes": 5657493,
+      "sha256": "67d63c7877f067cb3d97f74c35a8c350171b6a4059a4124b1da6e36978a0399d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P76_Berceau_QS8_Prototype.FCStd",
+      "bytes": 51685,
+      "sha256": "1a352527fe60f466b56bd253ccb2ea2dd7bd79a76c6574c718d7f68fe9823c88"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P77_Berceau_Reserve_USB_Prototype.FCStd",
+      "bytes": 138805,
+      "sha256": "c1c33506b7bcdb3d5d8c21761c4c433fc77fda67ec090d13007545eb13e2ed92"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P78_Retenue_Camera_M8_Prototype.FCStd",
+      "bytes": 113407,
+      "sha256": "82e99213076e8327e61b335de2ab2b7ed68fd77b6e40da202afd7702662652a4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P79_Selle_Bras_Amont_Prototype.FCStd",
+      "bytes": 121343,
+      "sha256": "0d1f8cfafe1a8831eb23c477311c499cba210503f38f1bdbf93f3e02a107e781"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/pieces/fabriquees/P80_Selle_Bras_Aval_Prototype.FCStd",
+      "bytes": 59771,
+      "sha256": "2c2ba754f22cb6e0b55bdd47993e77b10035455dcbd166ce8eab3cfa8dffe137"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA01_Prototype_Structure.FCStd",
+      "bytes": 37563,
+      "sha256": "f9f64de99359ad04d78ae0d57bb0e29a2a675e96d07bc0d5b6841c59260113b3"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA02_Prototype_Batterie.FCStd",
+      "bytes": 23172,
+      "sha256": "9da6af49a9a3eecbad7668adee10975d0952ddc86cb2bc8d5cb5ba76a34ec1e6"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA03_Prototype_Energie.FCStd",
+      "bytes": 10700,
+      "sha256": "a4bd09996de4f1cbeb36a6689c25e08df5cdf7dcda38fb72302ae2ffa3ccead4"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA04_Prototype_Perception.FCStd",
+      "bytes": 21477,
+      "sha256": "29352756eac3f97e6bd0aa7dff70e64bf31ae8bda113ddd66ce6d479a6edf00d"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA05_Prototype_Avionique.FCStd",
+      "bytes": 16007,
+      "sha256": "303dd7b6d4a76f4e69e53ef90bc9b58a455f656e28501c84d648b3e092642c4e"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA05B_Appui_Sorbothane.FCStd",
+      "bytes": 8117,
+      "sha256": "959420d0c4e01789a86c0369a90e7963fdf93df5caebb1237a205802543bd456"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA06_Prototype_Navigation.FCStd",
+      "bytes": 14325,
+      "sha256": "9e03f23ade27bf4ef15cd6c90205d59a008cef0e4c372de19e7a88f4d71967d1"
+    },
+    {
+      "path": "copy/hardware/mecanique/cartographe/sous_assemblages/SA07_Prototype_Faisceaux.FCStd",
+      "bytes": 44554,
+      "sha256": "96d1d056df6490223d8dc6448006bee3372d14ea66c59e17aa2964fedc8b7902"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 11175,
+      "sha256": "dcb7f68f7635e8c13648b0216b58e8e4ae82a7fb2e0d3054c0015f86f3f349c9"
+    },
+    {
+      "path": "reopen.json",
+      "bytes": 7240,
+      "sha256": "19152e08d8b7b962c7981cba04d4bbbb62b77ad3a2e8f8f1d2e473ed545633f6"
+    },
+    {
+      "path": "reopen.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reopen.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "physical_admission": "DENY",
+  "production_trust_pin": "EMPTY",
+  "cartographer_reference_mutation": "DENY",
+  "flight": "NOT_RUN",
+  "material_evidence": "PENDING"
+}

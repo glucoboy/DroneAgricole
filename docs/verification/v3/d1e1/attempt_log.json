@@ -1,0 +1,648 @@
+{
+  "schema": "v3.d1e1.attempt_log/1",
+  "run_id": "e1-20261202T115322380Z-p64",
+  "execution_platform": "Windows amd64",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "exact_compile": {
+    "executable": "C:/msys64/ucrt64/bin/cmake.exe",
+    "cwd": "D:/ProjetGuillaume/DroneAgricole",
+    "argv_configure": [
+      "-S",
+      "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/convergence_manager",
+      "-B",
+      "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe",
+      "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64",
+      "-DBUILD_TESTING=OFF",
+      "-DL5_D1_EXPERIMENTAL=ON",
+      "-DL5_D1_WORKSPACE=D:/ProjetGuillaume/DroneAgricole",
+      "-DL5_D1_FREECAD_PYTHON=C:/Program Files/FreeCAD 1.1/bin/python.exe"
+    ],
+    "argv_build": [
+      "--build",
+      "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build",
+      "--target",
+      "cartographe_experimental"
+    ],
+    "elapsed_seconds_configure_and_build": 8.953,
+    "exit_code_configure": 0,
+    "exit_code_build": 0,
+    "compiler": "GNU 16.2.0",
+    "language": "C++17"
+  },
+  "budget": {
+    "campaign_attempt_seconds": 900,
+    "native_worker_timeout_seconds": 600,
+    "max_working_builds": 2,
+    "max_unique_proposals": 1,
+    "retry_ceiling": 2,
+    "randomness": "NONE",
+    "seed": null,
+    "degrees_of_freedom": 0
+  },
+  "domain": {
+    "carrier": "P64",
+    "operation": "CREATE_SUPPORT",
+    "target": "anchor:iso-carrier",
+    "size_mm": [
+      4,
+      4,
+      4
+    ],
+    "nominal_origin_mm": [
+      -22,
+      48.75,
+      39
+    ],
+    "unsupported": [
+      "REPOSITION_DEVICE",
+      "REROUTE_HARNESS"
+    ],
+    "rejected_positive_proposals": 0,
+    "audit_creates_candidate": false,
+    "mode": "FIXED_DOMAIN"
+  },
+  "counts": {
+    "fixed_proposals": 1,
+    "unique_variants": 1,
+    "native_builds_effective": 2,
+    "transactional_reopens": 2,
+    "final_independent_reopens": 1,
+    "candidate_app_reopens_total": 3,
+    "baseline_read_only_open": 1,
+    "candidate_gui_capture_completed": 0,
+    "negative_controls": 2,
+    "construction_retries": 0,
+    "physical_tests": 0
+  },
+  "commands": [
+    {
+      "case": "dry-run",
+      "executable": "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build/cartographe_experimental.exe",
+      "argv": [
+        "--dry-run",
+        "--snapshot",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d",
+        "--source-sha256",
+        "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:54:03.4505119Z",
+      "pid": 20852,
+      "duration_seconds": 1.079,
+      "timeout_seconds": 120,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/dry-run.stdout.log",
+        "bytes": 691,
+        "sha256": "ebf271f1d9521bb60c7b736c85bfb1e0f04de890a1e726ed0993d48a0954157b"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/dry-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "baseline-open",
+      "executable": "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+      "argv": [
+        "-B",
+        "-X",
+        "utf8",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d/inventory_probe.py",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d/copy",
+        "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+        "hardware/mecanique/cartographe/verification/construction_prototype.json",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/baseline_open.raw.json",
+        "--open-only"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:54:04.5578215Z",
+      "pid": 12336,
+      "duration_seconds": 16.557,
+      "timeout_seconds": 300,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/baseline-open.stdout.log",
+        "bytes": 56,
+        "sha256": "af94864068d08c38821f4cc7753554b1a46fe9f2fcea907c9f999aea0b362b51"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/baseline-open.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "refuse-reference",
+      "executable": "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build/cartographe_experimental.exe",
+      "argv": [
+        "--attempt-build",
+        "--snapshot",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d",
+        "--source-sha256",
+        "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+        "--operation",
+        "CREATE_SUPPORT",
+        "--target",
+        "anchor:iso-carrier",
+        "--output",
+        "D:/ProjetGuillaume/DroneAgricole/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:54:21.1194377Z",
+      "pid": 26448,
+      "duration_seconds": 0.016,
+      "timeout_seconds": 30,
+      "timeout_reached": false,
+      "exit_code": 2,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/refuse-reference.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/refuse-reference.stderr.log",
+        "bytes": 402,
+        "sha256": "489cd02ccb3c40919d07ca815e98565bbf578d7c9abce09478b02903e18f8356"
+      }
+    },
+    {
+      "case": "refuse-provenance",
+      "executable": "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build/cartographe_experimental.exe",
+      "argv": [
+        "--attempt-build",
+        "--snapshot",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d",
+        "--source-sha256",
+        "07eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+        "--operation",
+        "CREATE_SUPPORT",
+        "--target",
+        "anchor:iso-carrier",
+        "--output",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1-candidates/e1-20261202T115322380Z-p64-refuse-provenance"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:54:21.1388891Z",
+      "pid": 23500,
+      "duration_seconds": 0.014,
+      "timeout_seconds": 30,
+      "timeout_reached": false,
+      "exit_code": 2,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/refuse-provenance.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/refuse-provenance.stderr.log",
+        "bytes": 396,
+        "sha256": "5cb0a817414d6578670ea1e3125ea87d2d0591c07390c65d712ea8dbb8292285"
+      }
+    },
+    {
+      "case": "attempt-build",
+      "executable": "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-build/cartographe_experimental.exe",
+      "argv": [
+        "--attempt-build",
+        "--snapshot",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d",
+        "--source-sha256",
+        "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+        "--operation",
+        "CREATE_SUPPORT",
+        "--target",
+        "anchor:iso-carrier",
+        "--output",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1-candidates/e1-20261202T115322380Z-p64"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:55:18.6531990Z",
+      "pid": 22076,
+      "duration_seconds": 211.84,
+      "timeout_seconds": 900,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/attempt-build.stdout.log",
+        "bytes": 11408,
+        "sha256": "7a9b31520d99c87533af1e8b705399d4c55e8cf2552a57ef6c4904ce39bbc9f8"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/attempt-build.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "configure-report-tests",
+      "executable": "C:/msys64/ucrt64/bin/cmake.exe",
+      "argv": [
+        "-S",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/convergence_manager",
+        "-B",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-report-tests",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe",
+        "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64",
+        "-DBUILD_TESTING=ON",
+        "-DL5_D1_EXPERIMENTAL=ON",
+        "-DL5_D1_WORKSPACE=D:/ProjetGuillaume/DroneAgricole",
+        "-DL5_D1_FREECAD_PYTHON=C:/Program Files/FreeCAD 1.1/bin/python.exe"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:57:45.9899747Z",
+      "pid": 10308,
+      "duration_seconds": 2.15,
+      "timeout_seconds": 120,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/configure-report-tests.stdout.log",
+        "bytes": 770,
+        "sha256": "2110af9f77eb9b18c03db56eb33a49942b8fe9b56a2b5aa8eb450e789575ac8e"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/configure-report-tests.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "build-report-tests",
+      "executable": "C:/msys64/ucrt64/bin/cmake.exe",
+      "argv": [
+        "--build",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-report-tests",
+        "--target",
+        "test_l5_v3_d1_reports"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:57:48.1847673Z",
+      "pid": 24288,
+      "duration_seconds": 6.586,
+      "timeout_seconds": 180,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/build-report-tests.stdout.log",
+        "bytes": 754,
+        "sha256": "e29f7ea63ad069d1bdc544711c37a19166a743ff69351bebaf4554e207b6abe1"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/build-report-tests.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "ctest-reports",
+      "executable": "C:/msys64/ucrt64/bin/ctest.exe",
+      "argv": [
+        "--test-dir",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/.runtime/d1e1-report-tests",
+        "-R",
+        "^l5_v3_d1_reports$",
+        "--output-on-failure"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:57:54.7748934Z",
+      "pid": 13088,
+      "duration_seconds": 0.074,
+      "timeout_seconds": 60,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/ctest-reports.stdout.log",
+        "bytes": 250,
+        "sha256": "5fe4a4bca6d7186bd715f45dd44fce336204896177fb04eea38eef838873ea17"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/ctest-reports.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "executable": "PowerShell",
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "case": "transfer",
+      "argv": [
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/transfer.ps1"
+      ],
+      "duration_seconds": 1.051,
+      "utc": null,
+      "observed_utc": "2026-12-02T11:59:04.6819280Z",
+      "timestamp_source": "Création NTFS du dossier candidate. Heure de début non journalisée."
+    },
+    {
+      "case": "final-reopen",
+      "executable": "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+      "argv": [
+        "-B",
+        "-X",
+        "utf8",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/docs/verification/v3/d1e1/reopen_freecad.py",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/candidate/copy",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/final_reopen.raw.json"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:59:05.5453723Z",
+      "pid": 15072,
+      "duration_seconds": 143.638,
+      "timeout_seconds": 540,
+      "timeout_reached": false,
+      "exit_code": 0,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/final-reopen.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/final-reopen.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "gui-capture",
+      "executable": "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+      "argv": [
+        "-B",
+        "-X",
+        "utf8",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/e1w/docs/verification/v3/d1e1/capture_freecad.py",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d0/20261128-int4-401821d/copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/candidate/copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/captures"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T11:59:24.5800698Z",
+      "pid": 22708,
+      "duration_seconds": 180.074,
+      "timeout_seconds": 180,
+      "timeout_reached": true,
+      "exit_code": -1,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-capture.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-capture.stderr.log",
+        "bytes": 543,
+        "sha256": "a06a687138241c8ca1032673edd7fb399f289a74c4bf04097fdf4197cabb8c99"
+      }
+    },
+    {
+      "case": "archive",
+      "executable": "PowerShell",
+      "argv": [
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/archive.ps1"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T12:00:42.2778070Z",
+      "duration_seconds": 2.179,
+      "exit_code": 0
+    },
+    {
+      "case": "gui-freecad",
+      "executable": "C:/Program Files/FreeCAD 1.1/bin/FreeCAD.exe",
+      "argv": [
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/capture.FCMacro"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T12:01:52.9694967Z",
+      "pid": 28924,
+      "duration_seconds": 120.08,
+      "timeout_seconds": 120,
+      "timeout_reached": true,
+      "exit_code": -1,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-freecad.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-freecad.stderr.log",
+        "bytes": 271,
+        "sha256": "f1d5aa25a1fc2839ee3327b10ae50ae1b0f3ba42a69982e99d26168cd54392eb"
+      }
+    },
+    {
+      "case": "gui-freecad-retry",
+      "executable": "C:/Program Files/FreeCAD 1.1/bin/FreeCAD.exe",
+      "argv": [
+        "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64/capture.FCMacro"
+      ],
+      "cwd": "D:/ProjetGuillaume/DroneAgricole",
+      "utc": "2026-12-02T17:41:37.9120322Z",
+      "pid": 1760,
+      "duration_seconds": 120.133,
+      "timeout_seconds": 120,
+      "timeout_reached": true,
+      "exit_code": -1,
+      "stdout": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-freecad-retry.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/gui-freecad-retry.stderr.log",
+        "bytes": 82,
+        "sha256": "cbbcdf18e7f2185f7f57084983d8c49f202654cb3341bc7c6a04a5e80d30662e"
+      }
+    }
+  ],
+  "native_trials": [
+    {
+      "trial": "trial-a",
+      "processes": [
+        {
+          "phase": "build",
+          "pid": 11816,
+          "status": "PASS",
+          "root_sha256": "b16892458142f0b13a407b2970a6220a3da0d7e5e1830646e87811ee11a9ce79",
+          "geometry_identity": "f2d55e6d5c9e4f8b965726846c14dd7554d87ee5448cae7e0bc3fc9b792bc42e",
+          "saved_content_identity": "26a026d5fa5a792094715b5c5c606476cd35e28f004702c798aa8604e9ba6699",
+          "saved_candidate_brep_sha256": "362043c00b95e6938b2fdade2c5c698b86a2fea59ee9bfe01f45d1d33b4cfecd",
+          "candidate_occurrence_brep_sha256": "30b4c7a0e1164fa22872087329ea09ed1611514f443c7a9649019d943f050c6e",
+          "save_performed": true,
+          "documents_closed": true,
+          "finalized": true,
+          "private_receipt": {
+            "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/candidate/build.json",
+            "bytes": 7238,
+            "sha256": "30651bb80a733de610940d176cd4bf3d0e8df101a78e50aee5cff67a2e93b348"
+          }
+        },
+        {
+          "phase": "reopen",
+          "pid": 25444,
+          "status": "PASS",
+          "root_sha256": "b16892458142f0b13a407b2970a6220a3da0d7e5e1830646e87811ee11a9ce79",
+          "geometry_identity": "f2d55e6d5c9e4f8b965726846c14dd7554d87ee5448cae7e0bc3fc9b792bc42e",
+          "saved_content_identity": "26a026d5fa5a792094715b5c5c606476cd35e28f004702c798aa8604e9ba6699",
+          "saved_candidate_brep_sha256": "362043c00b95e6938b2fdade2c5c698b86a2fea59ee9bfe01f45d1d33b4cfecd",
+          "candidate_occurrence_brep_sha256": "7e6151f74b5c82b14e1b3cb08eb6663938e54e5062280126773ee79a2a61aa6c",
+          "save_performed": false,
+          "documents_closed": true,
+          "finalized": true,
+          "private_receipt": {
+            "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/candidate/reopen.json",
+            "bytes": 7240,
+            "sha256": "19152e08d8b7b962c7981cba04d4bbbb62b77ad3a2e8f8f1d2e473ed545633f6"
+          }
+        }
+      ]
+    },
+    {
+      "trial": "trial-b",
+      "processes": [
+        {
+          "phase": "build",
+          "pid": 24956,
+          "status": "PASS",
+          "root_sha256": "32aa44fac95ccbc7f5b9c30bce52acf436eb7af82b7c33f2626fc7ea7c165e96",
+          "geometry_identity": "f2d55e6d5c9e4f8b965726846c14dd7554d87ee5448cae7e0bc3fc9b792bc42e",
+          "saved_content_identity": "26a026d5fa5a792094715b5c5c606476cd35e28f004702c798aa8604e9ba6699",
+          "saved_candidate_brep_sha256": "362043c00b95e6938b2fdade2c5c698b86a2fea59ee9bfe01f45d1d33b4cfecd",
+          "candidate_occurrence_brep_sha256": "30b4c7a0e1164fa22872087329ea09ed1611514f443c7a9649019d943f050c6e",
+          "save_performed": true,
+          "documents_closed": true,
+          "finalized": true,
+          "private_receipt": {
+            "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/trial-b-build.raw.json",
+            "bytes": 7238,
+            "sha256": "1a495b3fb08e5befcc84fc6009c46bbd3f8df8962db85e3bc470f3d07c1f74d6"
+          }
+        },
+        {
+          "phase": "reopen",
+          "pid": 17492,
+          "status": "PASS",
+          "root_sha256": "32aa44fac95ccbc7f5b9c30bce52acf436eb7af82b7c33f2626fc7ea7c165e96",
+          "geometry_identity": "f2d55e6d5c9e4f8b965726846c14dd7554d87ee5448cae7e0bc3fc9b792bc42e",
+          "saved_content_identity": "26a026d5fa5a792094715b5c5c606476cd35e28f004702c798aa8604e9ba6699",
+          "saved_candidate_brep_sha256": "362043c00b95e6938b2fdade2c5c698b86a2fea59ee9bfe01f45d1d33b4cfecd",
+          "candidate_occurrence_brep_sha256": "7e6151f74b5c82b14e1b3cb08eb6663938e54e5062280126773ee79a2a61aa6c",
+          "save_performed": false,
+          "documents_closed": true,
+          "finalized": true,
+          "private_receipt": {
+            "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/trial-b-reopen.raw.json",
+            "bytes": 7240,
+            "sha256": "685fb3947103e206a1b48b9b471062b46bf85ac199b6d7fde45916e99f4044f0"
+          }
+        }
+      ]
+    }
+  ],
+  "gui_attempts": [
+    {
+      "status": "SCREENSHOTS_NOT_RUN",
+      "pid": 22708,
+      "images": [],
+      "native_gui_opens": 0,
+      "save": false,
+      "freecad": [
+        "1",
+        "1",
+        "3",
+        "20260725 (Git shallow)",
+        "Unknown",
+        "2026/07/25 04:52:02",
+        "grafted,grafted",
+        "145529fe741292ff0b3977a01195bf0247425794"
+      ],
+      "detail_center_mm": [
+        -20,
+        50.75,
+        41
+      ],
+      "detail_height_mm": 115,
+      "detail_projection": "Orthographic",
+      "detail_visibility": [
+        "Isolation",
+        "UART_isole",
+        "ReferenceBox"
+      ],
+      "error": "Access violation",
+      "documents_closed": true,
+      "private_receipt": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/captures/captures.raw.json",
+        "bytes": 597,
+        "sha256": "5dcf6459dfef3d56688494990335d3ea2b2595a3e499594089320ac3f0d9f6a4"
+      },
+      "label": "gui-capture",
+      "capture_script_sha256": "18d0bce10a1dec7712e6a3e4ccda4f1b6d8e4f683880aae3c1167e2e6cba4534"
+    },
+    {
+      "status": "SCREENSHOTS_NOT_RUN",
+      "pid": 28924,
+      "images": [],
+      "native_gui_opens": 0,
+      "save": false,
+      "freecad": [
+        "1",
+        "1",
+        "3",
+        "20260725 (Git shallow)",
+        "Unknown",
+        "2026/07/25 04:52:02",
+        "grafted,grafted",
+        "145529fe741292ff0b3977a01195bf0247425794"
+      ],
+      "detail_center_mm": [
+        -20,
+        50.75,
+        41
+      ],
+      "detail_height_mm": 115,
+      "detail_projection": "Orthographic",
+      "detail_visibility": [
+        "Isolation",
+        "UART_isole",
+        "ReferenceBox"
+      ],
+      "error": "module 'FreeCADGui' has no attribute 'showMainWindow'",
+      "documents_closed": true,
+      "private_receipt": {
+        "path": ".runtime/d1e1/e1-20261202T115322380Z-p64/captures-gui/captures.raw.json",
+        "bytes": 634,
+        "sha256": "ae0c76a8ea4cab189d42f0fe67430cd52dba5e980133fe9a5957d4fef5b2a810"
+      },
+      "label": "gui-freecad",
+      "capture_script_sha256": "18d0bce10a1dec7712e6a3e4ccda4f1b6d8e4f683880aae3c1167e2e6cba4534",
+      "macro_sha256": "b674f40fe983a267af3216a214adffff6f3e2714d6416af2656e35ec2930b547"
+    },
+    {
+      "label": "gui-freecad-retry",
+      "status": "SCREENSHOTS_NOT_RUN",
+      "images": [],
+      "native_gui_opens": null,
+      "timeout_reached": true,
+      "private_receipt": null,
+      "last_stderr": "Extension is not a python addable version: 'PartGui::ViewProviderAttachExtension'",
+      "environment": {
+        "QT_QPA_PLATFORM": "windows",
+        "D1E1_CAPTURE_RUN": "D:/ProjetGuillaume/DroneAgricole/.runtime/d1e1/e1-20261202T115322380Z-p64",
+        "D1E1_CAPTURE_OUTPUT": "captures-gui2"
+      }
+    }
+  ],
+  "private_transaction": ".runtime/d1-candidates/e1-20261202T115322380Z-p64",
+  "note": "Une proposition fixe construite deux fois sur clones neufs D.0 par une seule tentative de CLI. Aucun candidat de qualification D.1 réutilisé."
+}
