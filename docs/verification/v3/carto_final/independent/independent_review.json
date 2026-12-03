@@ -1,0 +1,136 @@
+{
+  "schema": "v3.carto_final.independent_review/1",
+  "verdict": "INDEPENDENT_PARTIAL",
+  "scope": "EXPERIMENTAL_PRIVATE_CAD",
+  "measurements_local_date": "2026-12-02",
+  "reception_local_date": "2026-12-03",
+  "branch": "codex/v3-carto-final-independent-review",
+  "base_commit": "7468dcc55941b70c9bc185c4e8b0b29a26d10ab2",
+  "tested_commit": "320f7a387fb15bb2334a70dd3f4090593c21e8dd",
+  "source_root_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+  "model_run_id": "20261202-airy-final",
+  "checks": {
+    "P1": {
+      "status": "PASS",
+      "value": 12,
+      "threshold": "≥10"
+    },
+    "P2": {
+      "status": "PASS",
+      "value": 4,
+      "threshold": "≥3"
+    },
+    "P3": {
+      "status": "PASS",
+      "value": 4,
+      "threshold": "≥2"
+    },
+    "P4": {
+      "status": "FAIL",
+      "value": 65.06874615760634,
+      "threshold_mm3": 13.013748966
+    },
+    "P5": {
+      "status": "FAIL",
+      "value": 0,
+      "threshold": "≥4 à 1e-7 mm³"
+    },
+    "P6": {
+      "status": "FAIL",
+      "value": {
+        "AIRY_PWR | hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P75_Cadre/ResultatPassagesReprise": 0.01378591077575211
+      },
+      "threshold": 0
+    },
+    "P7": {
+      "status": "PASS",
+      "value": {
+        "xlinks": 375,
+        "outside_scope_changes": 0,
+        "endpoints_profiles": "FIXED"
+      }
+    },
+    "P8": {
+      "status": "PASS",
+      "value": {
+        "native_valid": true,
+        "physical_radius": "UNKNOWN"
+      }
+    },
+    "P9": {
+      "status": "NOT_RUN",
+      "value": null
+    },
+    "P10": {
+      "status": "FAIL",
+      "value": "INDEPENDENT_PARTIAL",
+      "threshold": "INDEPENDENT_PASS"
+    }
+  },
+  "proofs": [
+    {
+      "path": "docs/verification/v3/carto_final/independent/native_remeasurements.json",
+      "bytes": 106433,
+      "sha256": "bb1125c8f39546a8295161ae2e12fae9a9330974eb0343927ae80ccf26c28b00"
+    },
+    {
+      "path": "docs/verification/v3/carto_final/independent/proposal_diversity.json",
+      "bytes": 17164,
+      "sha256": "c8246245aba4a6bf9c45ffc276f841e9279e19604c16a38abb27aab4d6a0f2be"
+    },
+    {
+      "path": "docs/verification/v3/carto_final/independent/reference_integrity.json",
+      "bytes": 2906,
+      "sha256": "22ff6a8301a52dbf79cc0dbd4beb0801f487e9e773a12e40102fbd26176c4c42"
+    },
+    {
+      "path": "docs/verification/v3/carto_final/independent/adversarial.json",
+      "bytes": 7173,
+      "sha256": "4de35a5799709ae274e9cf1ab1f7e38d4f5d5a5522afd8940bf73132b9dc7b9f"
+    },
+    {
+      "path": "docs/verification/v3/carto_final/independent/visual_evidence.json",
+      "bytes": 419,
+      "sha256": "eb9059ccac1543dbd167b48f47a3d56b0969fa64409759b7c502e6627c736030"
+    },
+    {
+      "path": "docs/verification/v3/carto_final/independent/contradictions.json",
+      "bytes": 1099,
+      "sha256": "c0cfb4832e126b3d01c3bd6fdd8077f0b600f6aa8daa9a1ce3a23d1f6e4b291c"
+    }
+  ],
+  "best_multi_diagnostic": "airy-05",
+  "unit_witness": "one-airy",
+  "reference_protected": true,
+  "regression_executed": {
+    "selected_ctest_l5": {
+      "tests": 6,
+      "failures": 0,
+      "report": {
+        "path": ".runtime/v3-carto-final/20261202-airy-independent/ctest.xml",
+        "bytes": 2912,
+        "sha256": "a4a20692a6fe09ca912930aeccf034b4f499eb6cc1a6f1f4b5f93405f065eae5"
+      }
+    },
+    "search_replay": {
+      "path": ".runtime/v3-carto-final/20261202-airy-independent/search-replay.json",
+      "bytes": 96230,
+      "sha256": "08b9b30d686193aaaef1bbb35c03e39e2641bf09ff5fcac667789ce4b14464c4"
+    },
+    "cpp17_build": {
+      "path": ".runtime/v3-carto-final/20261202-airy-independent/build.log",
+      "bytes": 2787,
+      "sha256": "63ad51adc7356f1df3b122d208f722d8a7a1dac1e2cc1d2fab31166e36a0f41e"
+    },
+    "c2": {
+      "path": ".runtime/v3-carto-final/20261202-airy-independent/multiharness-c2.log",
+      "bytes": 49,
+      "sha256": "b5268c0e38ead67705bc43a83d37649003a8e466ad7f6f78a6d1e40c0322016b"
+    }
+  },
+  "method": "Copies privées neuves, processus FreeCAD distincts, BRep OCCT réouverts et opérations directes.",
+  "first_blocker": "P4_AND_P5_UNCHANGED_RAW_OVERLAPS; P6_AIRY_PWR_P75_COLLISION",
+  "physical_admission": "DENY",
+  "production_trust_pin": "EMPTY",
+  "flight_ready": false
+}
