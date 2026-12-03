@@ -4776,6 +4776,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Adaptateur expérimental D.1, hypothèse P64 et contrôles natifs de publication | T-CARTO-V3-D1, audit, deux sauvegardes et réouvertures, adversaires et rejeux | [Résultat](#cartographe-v3-d1), [acceptation](verification/v3/d1/acceptance.json) | `V3_D1_EXPERIMENTAL_ADAPTER_GO`, parcours CAO privé **Qualifié** sur Windows amd64. Réception physique **À valider**. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Assemblage natif privé avec la butée P64, vérifié après transfert | T-CARTO-V3-D1E1, comparaison D.0, contrôles OCCT et deux refus CLI | [Résultat](#cartographe-v3-d1e1), [acceptation](verification/v3/d1e1/acceptance.json) | `V3_D1E1_NATIVE_CANDIDATE_BUILT`, contrôles géométriques partiels sur Windows amd64. Admission physique `DENY`. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Recherche couplée et reconstruction `WireFlex`/`ArchCable` du cartographe D.0 | T-CARTO-V3-AIRY, réouvertures, mesures indépendantes OCCT et contrôles de provenance | [Résultat](#cartographe-v3-airy), [verdict](verification/v3/carto_final/final_verdict.json) | `V3_CARTO_PARTIAL_PROGRESS`, mutation CAO privée **Implémenté**. Dégagement P75 et service physique **À valider**. |
+| METH-001 | Référentiel du [moteur mécatronique V4](architecture/ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4), en soutien d'ORCH-CAO-MASSE-1 | P0-A : ascendance, règles, intégrité, liens et transmission | [Preuve P0-A](verification/v4/p0-a/handoff.json) | Contrôles documentaires. Moteur **Planifié**, faisabilité physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4844,6 +4845,36 @@ FreeCAD neuf, registres et exports cohérents puis revue indépendante.
 Une définition encore bloquée ne vaut pas clôture : terminer les travaux
 indépendants et préciser le plan fabricant ou la mesure nécessaire.
 Aucune campagne ni qualification physique ne découle de ces contrôles.
+
+<a id="cartographe-v4-p0a"></a>
+**Préparation V4 — 3 décembre 2026.** La branche de reconception part de
+`c605680bded6f3f0beced32b93428b77fefdafc1`. Ce commit descend du constructeur
+AIRY et contient le verdict de clôture. Le commit de revue qu'il intègre a
+le même arbre que la revue publiée sur sa branche indépendante. Les deux
+historiques sont conservés. Le [handoff P0-A](verification/v4/p0-a/handoff.json)
+consigne les références, les vérifications et la prochaine décision. La revue
+de référence est celle de la [clôture V3](#cartographe-v3-airy).
+
+Pour chaque mission V4, versionner la transmission légère sous
+`docs/verification/v4/<mission>/handoff.json` et écrire les sorties locales
+dans un répertoire neuf sous `.runtime/v4/`. Une construction éventuelle
+s'effectue sur une copie isolée avec fermeture XLink et dépendances. Les
+cas A et B ont des entrées, exécutions et résultats distincts. Réserver les
+témoins à l'évaluation indépendante et les exclure des entrées, du réglage
+et du classement par le solveur. Les preuves synthétiques portent sur leurs
+cas d'essai. La réception sur matériel conserve les prérequis d'ORCH-CAO-MASSE-1.
+
+Pour les futurs essais logiciels CAO, appliquer les cinq contrats T0
+génériques du §3. `run_request.json` fige les entrées autorisées, leurs
+empreintes et les paramètres. `t0_run_manifest.json` décrit les versions et
+l'état terminal, `t0_metrics.json` les mesures et leurs unités, `artifacts.json`
+les chemins et empreintes des sorties, et `events.jsonl` le déroulement et
+la finalisation. Le [précédent CAO V3-A](../electromechanical_graph/tests/verify_reference.py)
+et le [validateur générique](../simulation/contracts/Evidence.cpp) servent
+de référence hors ligne, avec le domaine `electromechanical`. Les extensions
+ROS 2, Gazebo et PX4 SITL relèvent des essais de vol simulé. P0-A est une
+vérification Git et documentaire. P0-B doit établir la disponibilité et la
+reproductibilité des outils locaux avant la preuve de faisabilité.
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5636,6 +5667,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **3 décembre 2026** — Référentiel V4 P0-A : base Git, contrôles d'intégrité et transmission des essais CAO hors ligne. [Preuve](#cartographe-v4-p0a)
 
 - **3 décembre 2026** — Clôture indépendante du reroutage AIRY privé. La mutation native est vérifiée et les quatre variantes couplées échouent au gain et au dégagement. [Verdict](#cartographe-v3-airy)
 

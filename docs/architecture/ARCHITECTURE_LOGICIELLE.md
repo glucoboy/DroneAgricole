@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 2 décembre 2026 |
+| Dernière mise à jour | 3 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -19,11 +19,11 @@ physiques sont détaillées dans [DOC-ELEC](ARCHITECTURE_ELECTRIQUE_RESEAUX.md).
 
 ## 2. Principes d'architecture
 
-- Toute logique exécutable propriétaire est écrite en C++17.
-  L’action 1 prescrit un moteur de banc électromécanique en Python pour
-  exploiter l’environnement embarqué de FreeCAD et le Workbench Cables.
-  Ce moteur est un outil de conception autonome, hors station et chaîne de
-  vol. Voir son [périmètre dans DOC-MEC](ARCHITECTURE_MECANIQUE.md#moteur-electromecanique).
+- La logique exécutable propriétaire de la station et de l'embarqué relève
+  de C++17. [AGENTS.md](../../AGENTS.md) fixe la règle générale et l'exception
+  Python pour les algorithmes et expérimentations du [moteur mécatronique V4](#moteur-mecatronique-v4).
+  Le [moteur de banc historique de l'action 1](ARCHITECTURE_MECANIQUE.md#moteur-electromecanique)
+  conserve son environnement Python embarqué dans FreeCAD avec Cables.
 - L'interface desktop utilise Qt 6 Widgets ; sa structure est placée au maximum
   dans des fichiers `.ui`.
 - Présentation, application, domaine, algorithmes et adaptateurs sont séparés par
@@ -551,6 +551,33 @@ mesure après réouverture décide du dégagement nominal. Sur P75, le cadre
 occupait une zone déjà signalée par le criblage de D.0 et le score relatif
 de boîtes a manqué la nouvelle interférence exacte.
 [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
+
+<a id="moteur-mecatronique-v4"></a>
+### 2.7 Moteur de conception mécatronique V4 — Planifié
+
+Le solveur hors ligne prendra les données du cartographe par interfaces et
+repères explicites. Sa généricité couvre les variantes utiles au prototype
+sans dock d'ORCH-CAO-MASSE-1. Les hypothèses physiques restent sourcées et
+**À valider**. La définition de l'environnement Python du solveur sera
+versionnée avec versions et dépendances verrouillées. L'adaptateur natif
+s'exécutera séparément dans l'environnement FreeCAD/Cables identifié par
+l'essai. C++17 reste possible pour le noyau et sera privilégié si le profilage
+identifie un coût de calcul qui le justifie.
+
+| Patrimoine V3 | Interface et périmètre de réemploi |
+|---|---|
+| Inventaire natif et fermeture | [Recette `extract`](../../electromechanical_engine/README.md), [`v3_native.py`](../../electromechanical_engine/v3_native.py) pour les occurrences et placements, [`xlink_native.py`](../../electromechanical_engine/xlink_native.py) pour le relevé natif, [`workspace_guard.py`](../../.agents/skills/electromechanical-integration/scripts/workspace_guard.py) pour la copie XLink et la vérification des empreintes. Déclarer les dépendances hors fermeture et le mapping des ports et des contraintes. |
+| Graphe et interfaces | [Schéma `v3.graph/1`](../electromechanical_v3/graph.schema.json), [import du graphe](../../electromechanical_graph/src/Import.hpp) et [interconnexion L2](../../interconnection_engine/README.md). Réemployer l'identification des occurrences par leur chaîne XLink et le rapprochement des affectations d'interfaces déclarées. |
+| Mesures et câbles FreeCAD | [`freecad_geometry.py`](../../.agents/skills/electromechanical-integration/scripts/freecad_geometry.py) pour les contrôles de fils, solides et paires, avec limite des rayons échantillonnés. [`cable_workbench_prototype.py`](../../hardware/mecanique/cartographe/verification/cable_workbench_prototype.py) expose les opérations de construction native et de lecture du fil effectif pour le prototype. |
+| Intégrité et mesure indépendante | [D.0](../verification/v3/d0/README.md) fournit le contrôle de fermeture gelée et de réouverture. [B.2](../verification/v3/b2/REPORT.md), [`v3_verify.py`](../../convergence_manager/native/v3_verify.py) et [`v3_cross_measure.py`](../../convergence_manager/native/v3_cross_measure.py) documentent la vérification et la remesure dans des processus distincts. |
+| Constructeur AIRY | [`v3_carto_airy.py`](../../convergence_manager/native/v3_carto_airy.py) expose `mutate` et `inspect` pour les définitions et parcours AIRY sur la copie D.0 scellée, avec ses chemins et versions historiques. Référence pour l'interface de construction et de mesure. Voir la [recette V3](../verification/v3/carto_final/README.md). |
+
+[`V3Search`](../../convergence_manager/src/V3Search.cpp) et `cartographe_reroute`
+restent les références historiques de la recherche par déplacements de nœuds
+et criblage de boîtes sur D.0. Leur domaine AIRY et leur score sont propres à
+cette campagne. Le cœur de recherche V4 sera conçu à partir des besoins des
+cas d'essai. Leur séparation et les preuves attendues sont cadrées dans
+[DOC-VAL](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0a).
 
 ## 3. Contexte et déploiement
 
@@ -1530,6 +1557,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **3 décembre 2026** — Règle de langage harmonisée, séparation des environnements et cartographie des interfaces V3 pour le moteur V4 **Planifié** (§2.7).
 
 - **2 décembre 2026** — Recherche couplée V3 AIRY en C++17 et mutation des définitions XLink sur copies privées. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 

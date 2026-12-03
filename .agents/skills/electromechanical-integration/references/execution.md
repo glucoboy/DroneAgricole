@@ -44,7 +44,7 @@ essai. Conserver paramètres/empreintes et résultats par candidat ; réutiliser
 le constructeur existant sans modifier sa source. Les essais et retours arrière
 restent isolés, aucune promotion dans les natifs originaux n'est implicite.
 
-Le noyau métier est C++17/Qt6Core ; les scripts Python sont les adaptateurs de mesure FreeCAD et l'infrastructure de copie/test. Ils ne réécrivent pas le constructeur existant. Le [contrat du planificateur](planner-contract.md) donne compilation et commandes `plan`/`validate`, ainsi qu'une fixture sans noms de pièces spécifiques.
+Le planificateur de corridors décrit ici utilise C++17/Qt6Core. Les scripts Python associés servent aux mesures FreeCAD et à l'infrastructure de copie et de test. Le [contrat du planificateur](planner-contract.md) donne compilation et commandes `plan`/`validate`, ainsi qu'une fixture sans noms de pièces spécifiques.
 
 Après compilation, un premier essai autonome :
 

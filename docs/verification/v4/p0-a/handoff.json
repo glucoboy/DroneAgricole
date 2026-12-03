@@ -1,0 +1,90 @@
+{
+  "mission": "p0-a",
+  "status": "READY_P0A",
+  "scope": "Référentiel Git et documentaire pour le moteur V4 planifié, sous ORCH-CAO-MASSE-1 sur le prototype sans dock.",
+  "base_commit": "c605680bded6f3f0beced32b93428b77fefdafc1",
+  "branch": "codex/v4-cartographer-redesign",
+  "input_refs": {
+    "repository": "glucoboy/DroneAgricole",
+    "initial_checkout": {
+      "branch": "codex/v3-d-cartographer-demo",
+      "commit": "551db0d9c9cda8a7717aa4aa99b407b2861417b8"
+    },
+    "branches_verified_locally_and_on_github": {
+      "codex/sw0-consolidation": "4463ffeee77653ae92dca59fae4cf6c16c6f2f80",
+      "codex/v3-carto-final-airy-construction": "7468dcc55941b70c9bc185c4e8b0b29a26d10ab2",
+      "codex/v3-carto-final-acceptance": "c605680bded6f3f0beced32b93428b77fefdafc1",
+      "codex/v3-carto-final-independent-review": "6586a5db60b0f8aa6890513bd3f13395e652ac13"
+    },
+    "review_commit_in_acceptance": "ef71d1a4a80405150ec5a7e95617ea1cbfaa0727",
+    "shared_review_tree": "1ef9fefc431668ccbdf08d0ee4502276c0ffb45c",
+    "mission_brief": {
+      "name": "01_P0-A_Referentiel.md",
+      "sha256": "5beb6907f6ad77fb985c20a94ce5d3ca8448481c8240143e2227ac7ba300c1f8"
+    }
+  },
+  "environment_ref": {
+    "workspace": "D:/ProjetGuillaume/DroneAgricole",
+    "os": "Windows NT 10.0.26300.0",
+    "architecture": "amd64",
+    "git": "2.54.0.windows.1",
+    "powershell": "7.6.9",
+    "python_verification_only": "3.14.4",
+    "git_core_autocrlf": true
+  },
+  "commands": [
+    "git status --short --branch, git branch -avv --no-abbrev, git worktree list --porcelain et git for-each-ref pour les références locales et de suivi",
+    "git ls-remote --heads origin sur les références ciblées (échec DNS dans le shell), puis recherche de branches et comparaison GitHub de chaque référence distante contre son SHA local (4 identiques, branche V4 absente)",
+    "git merge-base c605680 6586a5db, git rev-list --left-right --count sur les couples de références, git diff --exit-code ef71d1a 6586a5db et git diff --exit-code 551db0d9 c605680 -- hardware",
+    "git cat-file blob c605680:<chemin> puis comparaison taille et SHA-256 avec les entrées des manifestes V3. Pour les preuves locales, comparaison des fichiers aux manifestes de la revue et du constructeur, puis des deux fermetures actives aux listes de freeze.json",
+    "git switch -c codex/v4-cartographer-redesign c605680bded6f3f0beced32b93428b77fefdafc1 après contrôle de propreté",
+    "git grep sur les prescriptions C++17, contrôle des cibles et ancres des liens Markdown ajoutés ou revus, et lecture JSON de ce handoff",
+    "git check-ignore -v -- .runtime/v4/p0-a/probe.bin et git check-ignore -q -- docs/verification/v4/p0-a/handoff.json",
+    "git diff --check et comparaison du périmètre des modifications à la base V3"
+  ],
+  "measurements": {
+    "github_refs_matching_local": 4,
+    "sw0_to_acceptance_commits": 86,
+    "construction_to_acceptance_commits": 2,
+    "acceptance_review_divergence": {"acceptance_only": 2, "review_only": 1},
+    "review_content_diff_files": 0,
+    "hardware_diff_files_from_initial_checkout": 0,
+    "project_skills_inspected": 10,
+    "canonical_precepts_inspected": 22,
+    "v3_git_manifest_entries_verified": {"constructor": 14, "independent_review": 13, "acceptance": 7},
+    "v3_local_artifacts_verified_by_sha256": {"constructor": 3, "independent_review": 10},
+    "v3_private_model_entrypoints_present": 5,
+    "v3_frozen_files_verified_per_tree": {"active_workspace": 150, "private_d0_copy": 150},
+    "v3_airy_relative_links_verified": 33,
+    "added_or_revised_markdown_links_verified": 33
+  },
+  "checks": {
+    "base_selection": "Acceptation descendante de la construction, avec clôture et preuves indépendantes déjà intégrées à contenu identique. Aucune fusion requise.",
+    "policy": "Exception Python ciblée dans AGENTS.md et références alignées. Solveur séparé de FreeCAD, versions et dépendances reproductibles, noyau C++17 selon profilage.",
+    "historical_integrity": "Les recettes et preuves V3 sont conservées. Le manifeste d'acceptation épingle notamment le DOC-VAL historique. Vérifier ses entrées sur les blobs de c605680. Quatre scripts de revue ont des fins de ligne CRLF dans le checkout Windows historique et leurs blobs concordent avec les empreintes publiées.",
+    "transmission": "Handoffs légers versionnables, sorties sous .runtime/v4/ ignorées par la règle existante. Cas A et B distincts avec témoins réservés à l'évaluation.",
+    "t0": "Les cinq contrats génériques sont applicables aux futurs essais logiciels CAO. P0-A est une vérification documentaire et ne génère pas d'exécution T0.",
+    "independent_review": "Avis favorable après vérification des liens et clarification dans DOC-SW du cadrage des cas A et B. Leur définition et leurs preuves restent à établir.",
+    "independent_review": "Favorable. Contrôle du diff, des règles, des maturités, des 33 liens ajoutés ou revus, de l'applicabilité T0, des 34 entrées des manifestes V3 et des deux fermetures. Aucun écart bloquant.",
+    "not_run": [
+      "Compilation et CTest : aucun logiciel modifié par P0-A.",
+      "Construction et réouverture FreeCAD, exécutions T0 et rejeux V3 : intégrité des sources et preuves contrôlée sans réexécution. La qualification des outils relève de P0-B.",
+      "Gazebo, PX4, essais matériels et vol : hors du périmètre CAO hors ligne."
+    ]
+  },
+  "artifacts": [
+    {"path": "AGENTS.md", "role": "Règle de langage"},
+    {"path": ".agents/skills/electromechanical-integration/references/engineering-autonomy.md", "role": "Application de la règle de langage à la démarche de conception"},
+    {"path": ".agents/skills/electromechanical-integration/references/execution.md", "role": "Périmètre du planificateur de corridors existant"},
+    {"path": "docs/architecture/HLD.md", "role": "Décision ORCH-CAO-MASSE-1"},
+    {"path": "docs/architecture/ARCHITECTURE_LOGICIELLE.md", "role": "Interfaces et périmètre du moteur V4"},
+    {"path": "docs/VALIDATION_QUALIFICATION.md", "role": "Validation et transmission par mission"},
+    {"path": "docs/verification/v3/carto_final/MANIFEST_SHA256.json", "role": "Clôture V3 AIRY, référence immuable", "sha256": "e00171a3aa7eef828a91c580e976f3cf695dbd7deb65f2b44c5ce559501f0818"},
+    {"path": "docs/verification/v3/carto_final/independent/proof_manifest.json", "role": "Manifeste de revue indépendante V3", "sha256": "890967caed9998bd7a90a828983ee5b863a8d47087ee6e4102dfe80d2f7d3705"},
+    {"path": "docs/verification/v3/carto_final/artifacts_manifest.json", "role": "Archive et index des candidats privés", "sha256": "fdc432353ed2631bb46bbd4f12662bbf6f5f8e116e28e1c3f95028df5272af2f"},
+    {"path": "docs/verification/v3/carto_final/freeze.json", "role": "Fermetures D.0 et actif protégé", "sha256": "05e6d0697bf65ee63def74c66bc61f5d1621d3222e956b812b8b6b85eca859e4"},
+    {"path": "docs/verification/v3/d0/D0-HANDOFF.json", "role": "Baseline privée D.0", "sha256": "cfd625062f06f6c2f9d171f93d89c1c173f369fbba4ca2638b226497735102e0"}
+  ],
+  "blockers": [],
+  "next_action": "P0-B : qualifier les outils locaux et établir la configuration reproductible avant de décider du lancement de la preuve de faisabilité."
+}

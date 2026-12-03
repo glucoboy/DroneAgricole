@@ -23,7 +23,7 @@ Ce fichier s'applique à l'ensemble du workspace.
 ## Invariants d'architecture et de sûreté
 
 - PX4 assure le vol critique, les boucles d'asservissement et les mécanismes de sécurité. ROS 2 fournit des consignes de haut niveau et des fonctions avancées ; aucun composant propriétaire ne commande directement les moteurs.
-- Écrire toute logique exécutable propriétaire en C++17. Les fichiers déclaratifs et d'infrastructure restent autorisés hors C++ lorsqu'ils ne contiennent pas de logique métier.
+- Écrire la logique exécutable propriétaire en C++17, notamment pour l'embarqué et la station. Les fichiers déclaratifs et d'infrastructure restent autorisés hors C++ lorsqu'ils ne contiennent pas de logique métier. Par exception, Python est autorisé pour les algorithmes et expérimentations du moteur de conception mécatronique V4. C++17 est autorisé et privilégié pour un noyau performant si le profilage le justifie. Versionner la définition de l'environnement Python du solveur et verrouiller ses versions et dépendances, séparément de l'environnement de FreeCAD.
 - Développer les interfaces desktop avec Qt 6 Widgets et placer le maximum de leur structure dans des fichiers `.ui` éditables.
 - Séparer présentation Qt, services applicatifs, domaine, algorithmes et adaptateurs techniques par des dépendances de compilation explicites. L'UI et la CLI partagent les services et règles applicatives.
 - Ajouter une capacité par ses contrats, modules et tests plutôt que par des branches métier dans `MainWindow`, les pages Qt, la CLI ou un noyau technique universel.

@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-HLD` |
 | Nature | document vivant |
-| Dernière mise à jour | 19 novembre 2026 |
+| Dernière mise à jour | 3 décembre 2026 |
 | Statut | architecture système préliminaire ; capacités qualifiées indiquées explicitement |
 
 ## 1. Objet et périmètre
@@ -92,6 +92,25 @@ conservée comme référence et les pièces carbone et aluminium sont estimées 
 volumes CAO et de densités analogues sourcées. Ces estimations sont distinctes
 des masses mesurées ; les différences entre kit complet et montage actif,
 ainsi que les variantes de propulsion encore incertaines, restent explicites.
+
+**Décision V4, 3 décembre 2026 — ORCH-CAO-MASSE-1.** La recherche V3 est
+arrêtée comme stratégie de reconception. La [clôture AIRY](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
+établit que la construction sur copies fonctionne dans son périmètre, mais
+que les quatre variantes couplées manquent les objectifs de réduction des
+intersections et introduisent un recouvrement sur P75. Les recettes, preuves
+et interfaces V3 restent disponibles pour le diagnostic et le réemploi ciblé.
+
+Le moteur mécatronique V4 est **Planifié** pour le prototype sans dock. Son
+premier objectif est d'éprouver, hors ligne et sur des cas distincts, si une
+nouvelle recherche géométrique peut produire un candidat dont les gains sont
+confirmés sur le natif rouvert. Une discordance avec les mesures indépendantes
+met en cause cette piste. Le responsable autorise Python pour accélérer ces
+itérations, avec un noyau C++17 privilégié si un profilage le justifie. Le
+solveur et FreeCAD auront des environnements séparés. Les règles de langage
+de la station et de l'embarqué restent celles d'[AGENTS.md](../../AGENTS.md).
+Le [périmètre logiciel](ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4) et
+la [validation par étapes](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0a)
+servent la complétude géométrique et massique, avec faisabilité physique **À valider**.
 
 **GO3A historique, 14 novembre 2026.** La cible H-01 conserve
 le prototype sans dock, les équipements de sa nomenclature et la chaîne de
@@ -1766,6 +1785,7 @@ la pièce jointe : `49872e3caadea148a8ecb2f1edd9953bdd95c1debe26b63b7edb21069aed
 
 | Date | Modification |
 |---|---|
+| 3 décembre 2026 | ORCH-CAO-MASSE-1 : arrêt de la stratégie de reconception V3 après la clôture AIRY et cadrage du moteur V4 avec exception Python ciblée (§1.1). |
 | 17 novembre 2026 | GO3B construit sur copies, contre-validation et décision NO_GO motivée. Reprise appui/diagnostic définie au §1.1. |
 | 18 novembre 2026 | V3-A borne la reprise F40/F41 à l’observation de la fermeture et aux dépendances d’opérations virtuelles (§1.1). |
 | 18 novembre 2026 | V3-A.1 autorise les essais d’opérateurs sur banc XLink synthétique scellé (§1.1). |
