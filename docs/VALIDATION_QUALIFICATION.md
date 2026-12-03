@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 2 décembre 2026 |
+| Dernière mise à jour | 3 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -3544,12 +3544,16 @@ Windows amd64, FreeCAD 1.1.3, OCCT 7.8.1 et Cables 0.3.7.
 | `CAB-CARTO-001` | Mutation unitaire puis recherche `REROUTE_ONLY` couplée | Le témoin Ethernet conserve le profil, les axes et les extrémités CAO. La recherche évalue 1 296 combinaisons et retient 12 propositions distinctes. Les quatre variantes couplées rouvertes modifient les quatre solides et leurs courbes. |
 | `MEC-INT-001` | Intersections OCCT sur les BRep rouverts | D.0 totalise 65,0687448300927 mm³ dans l’éclatement nominal. Les quatre variantes n’abaissent pas ce total et introduisent un recouvrement AIRY_PWR/P75 compris entre 0,013786 et 249,873891 mm³. |
 
-La mutation CAO privée est **Implémenté**. Le constructeur présente le
-témoin unitaire et les variantes à la revue indépendante. Le seuil de gain,
-le dégagement au cadre P75 et les captures graphiques conditionnent le
-verdict de la campagne. Les repères et le service physiques restent
-**À valider**. Admission physique `DENY`.
-[Preuves constructeur](verification/v3/carto_final/BUILDER_REPORT.md)
+La mutation CAO privée est **Implémenté**. La revue indépendante confirme
+les quatre variantes et le témoin, la constance de la paire F37_POS/P73
+et l’absence de changement des fichiers protégés. La campagne conclut
+`V3_CARTO_PARTIAL_PROGRESS`. Le parcours Ethernet unitaire démontre
+la mutation native. Les quatre variantes couplées échouent aux seuils
+de gain et de dégagement. La session graphique et le contrat T0 SITL
+ont expiré. Les repères et le service physiques restent **À valider**.
+Admission physique `DENY`.
+[Verdict](verification/v3/carto_final/final_verdict.json) ·
+[Revue indépendante](verification/v3/carto_final/independent/REVIEW_REPORT.md)
 
 ### 12.2 Carte avionique CA01 — ébauche schématique, 20 septembre 2026
 
@@ -4771,6 +4775,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Copie privée du natif actif et de sa fermeture, placements et BRep sauvegardés | T-CARTO-V3-D0, réouverture, remesure et quatre refus | [Résultat](#cartographe-v3-d0), [acceptation](verification/v3/d0/acceptance.json) | `V3_D0_BASELINE_GO`, fidélité numérique **Qualifié** sur Windows amd64. Réception physique **À valider**. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Adaptateur expérimental D.1, hypothèse P64 et contrôles natifs de publication | T-CARTO-V3-D1, audit, deux sauvegardes et réouvertures, adversaires et rejeux | [Résultat](#cartographe-v3-d1), [acceptation](verification/v3/d1/acceptance.json) | `V3_D1_EXPERIMENTAL_ADAPTER_GO`, parcours CAO privé **Qualifié** sur Windows amd64. Réception physique **À valider**. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Assemblage natif privé avec la butée P64, vérifié après transfert | T-CARTO-V3-D1E1, comparaison D.0, contrôles OCCT et deux refus CLI | [Résultat](#cartographe-v3-d1e1), [acceptation](verification/v3/d1e1/acceptance.json) | `V3_D1E1_NATIVE_CANDIDATE_BUILT`, contrôles géométriques partiels sur Windows amd64. Admission physique `DENY`. |
+| MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Recherche couplée et reconstruction `WireFlex`/`ArchCable` du cartographe D.0 | T-CARTO-V3-AIRY, réouvertures, mesures indépendantes OCCT et contrôles de provenance | [Résultat](#cartographe-v3-airy), [verdict](verification/v3/carto_final/final_verdict.json) | `V3_CARTO_PARTIAL_PROGRESS`, mutation CAO privée **Implémenté**. Dégagement P75 et service physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5631,6 +5636,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **3 décembre 2026** — Clôture indépendante du reroutage AIRY privé. La mutation native est vérifiée et les quatre variantes couplées échouent au gain et au dégagement. [Verdict](#cartographe-v3-airy)
 
 - **2 décembre 2026** — Reroutage AIRY sur le cartographe complet privé, mesures de jonction et interférences du cadre P75. [Résultat](#cartographe-v3-airy)
 
