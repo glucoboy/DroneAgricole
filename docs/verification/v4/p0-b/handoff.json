@@ -1,0 +1,511 @@
+{
+  "mission": "p0-b",
+  "status": "READY_P0B",
+  "base_commit": "16584c6af73e95234cca651d17d791341f1876e6",
+  "input_refs": {
+    "mission_brief": {
+      "name": "02_P0-B_Compatibilite.md",
+      "sha256": "4c39b5dd495cd24fcc55ca3e02eb6ebbe176a5f1b12f384393050596205b2a7d"
+    },
+    "p0_a": {
+      "path": "docs/verification/v4/p0-a/handoff.json",
+      "sha256": "37ca184715cc0859cf549dfe7cdf6c8e6390a19514b657ea9bd732707a4ab3b4",
+      "bytes": 7299
+    },
+    "d0_closure": {
+      "path": "docs/verification/v3/d0/source_closure.json",
+      "sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+      "bytes": 360770
+    },
+    "d1_recipe": "docs/verification/v3/d1/README.md",
+    "airy_freeze": {
+      "path": "docs/verification/v3/carto_final/freeze.json",
+      "sha256": "05e6d0697bf65ee63def74c66bc61f5d1621d3222e956b812b8b6b85eca859e4",
+      "bytes": 49799
+    }
+  },
+  "environment_ref": {
+    "path": "docs/verification/v4/p0-b/environment.json",
+    "sha256": "ee08cca655ada9c4c197bf826d492ac74e98990f7f0777de3fb71325760ac234",
+    "bytes": 17417
+  },
+  "commands": [
+    "git status --short --branch; git rev-parse HEAD; git check-ignore -v -- .runtime/v4/p0-b-run-20261203/native/mesh-input.json",
+    "Python FreeCAD -B .runtime/d0/20261128-int4-401821d/d0_closure.py verify-copy <D.0>",
+    "Python FreeCAD -B .agents/skills/electromechanical-integration/scripts/tests_freecad.py --builder hardware/mecanique/cartographe/verification/cable_workbench_prototype.py --output <run>/native/freecad-smoke.json",
+    "uv 0.11.8 : installation locale CPython 3.12.13, venv, pip sync --require-hashes --only-binary :all:, pip check et pip sync --offline --dry-run",
+    "Python venv -B electromechanical_engine/v4/p0_b/geometry_smoke.py --output <run>/geometry/smoke.json",
+    "Python -B -m electromechanical_engine.v4.p0_b.t0_evidence <run>",
+    "Python FreeCAD -B -m electromechanical_engine.v4.p0_b.native_roundtrip extract <run>/native",
+    "Python venv -B -m electromechanical_engine.v4.p0_b.exchange <run>/native",
+    "Python FreeCAD -B -m electromechanical_engine.v4.p0_b.native_roundtrip build <run>/native puis reopen <run>/native, processus distincts",
+    "Python FreeCAD -B electromechanical_engine/v4/p0_b/views.py gui|export <copy> <build.json> <run>/views, puis render <run>/views",
+    "Python -B -m electromechanical_engine.v4.p0_b.t0_evidence <run> --finish-with <t0-summary.json>",
+    "cartographe-evidence self-test puis validate <run> . et validation des instances des cinq schémas avec Draft202012Validator",
+    "Contrôle de refus d'un échange en m/repère sensor, avec code 1 et aucun plan, et analyse syntaxique Python via ast.parse"
+  ],
+  "measurements": {
+    "closure": {
+      "documents": 137,
+      "xlinks": 375,
+      "native_paths": 2772,
+      "visible_solids": 565,
+      "max_placement_error": 0.0
+    },
+    "protected_files_unchanged": {
+      "active": 150,
+      "d0": 150
+    },
+    "inherited_invalid_unmounted_x650": [
+      "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd#Part__Feature080",
+      "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd#Part__Feature081",
+      "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd#Part__Feature082",
+      "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd#Part__Feature083",
+      "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd#X650_FRAME_2024CHU_ASM_73_1_ASM_ASM"
+    ],
+    "allowed_native_write": [
+      "hardware/mecanique/cartographe/pieces/commerce/W_AIRY_ETH_Prototype.FCStd"
+    ],
+    "cable": {
+      "id": "AIRY_ETH",
+      "diameter_mm": 5.5,
+      "radius_mm": 10.0,
+      "solids": 1,
+      "length_before_mm": 171.67326994295263,
+      "length_after_mm": 171.91731225846988,
+      "volume_before_mm3": 4078.664095258285,
+      "volume_after_mm3": 4084.4621244468462,
+      "ports_global_mm": [
+        [
+          -80.0,
+          64.0,
+          120.0
+        ],
+        [
+          13.0,
+          40.5,
+          137.0
+        ]
+      ],
+      "max_terminal_tangent_error": 0.0,
+      "max_command_point_error_mm": 0.0
+    },
+    "exchange": {
+      "meshes": 4,
+      "triangles": 1662716,
+      "open3d_query_s": 0.8650295999832451,
+      "brep_distances_mm": [
+        {
+          "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "distance_mm": 1.024506305812011
+        },
+        {
+          "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/RondelleStackH1/Resultat0",
+          "distance_mm": 27.350595232822883
+        },
+        {
+          "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/AIRY/Cable",
+          "distance_mm": 0.0
+        }
+      ]
+    },
+    "time_and_memory": {
+      "extraction_two_references": {
+        "seconds": 110.66381499997806,
+        "peak_working_set_bytes": 2813423616
+      },
+      "build": {
+        "seconds": 29.644859199994244,
+        "peak_working_set_bytes": 1184641024
+      },
+      "reopen": {
+        "seconds": 161.80832330003614,
+        "peak_working_set_bytes": 1821769728
+      },
+      "geometry_smoke": {
+        "seconds": 1.6267265999922529,
+        "peak_working_set_bytes": 110731264
+      },
+      "view_mesh_export": {
+        "command": [
+          "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+          "-B",
+          "electromechanical_engine/v4/p0_b/views.py",
+          "export",
+          ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/copy",
+          ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/build.json",
+          ".runtime/v4/p0-b-run-20261203/views"
+        ],
+        "pid": 16144,
+        "timeout_s": 150,
+        "elapsed_s": 56.0025943,
+        "timed_out": false,
+        "exit_code": 0,
+        "peak_working_set_bytes": 1968214016,
+        "qt_qpa_platform": "offscreen"
+      },
+      "view_render": {
+        "command": [
+          "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+          "-B",
+          "electromechanical_engine/v4/p0_b/views.py",
+          "render",
+          ".runtime/v4/p0-b-run-20261203/views"
+        ],
+        "pid": 8256,
+        "timeout_s": 90,
+        "elapsed_s": 2.7695125,
+        "timed_out": false,
+        "exit_code": 0,
+        "peak_working_set_bytes": 873713664,
+        "qt_qpa_platform": "offscreen"
+      }
+    },
+    "views": [
+      {
+        "file": "global.png",
+        "sha256": "ee43b7d6bde2327ec25257e2ab6f2fe56f8f247f42fcb269e50d2f9dd99e093a",
+        "size_px": [
+          1440,
+          1012
+        ],
+        "image_bytes": 194058,
+        "foreground_fraction": 0.13384108040201004,
+        "luminance_stddev": 49.60474898577888,
+        "tested_crop_px": [
+          0,
+          92,
+          1440,
+          888
+        ],
+        "view": "axonométrie orthographique",
+        "pixels_per_mm": 1.1504421836844156,
+        "scale_bar_mm": 100,
+        "scale_bar_px": 115.04421836844156,
+        "camera_focal_mm": [
+          20.705890985475435,
+          -32.15503070685597,
+          -26.987733137649673
+        ],
+        "camera_axes_columns": [
+          [
+            0.8407643312101911,
+            -0.3009765560151125,
+            0.45003161232735855
+          ],
+          [
+            0.5414012738853503,
+            0.46739888698817467,
+            -0.6988726214966039
+          ],
+          [
+            -0.0,
+            0.8312348604164153,
+            0.5559214034632077
+          ]
+        ],
+        "layers": [
+          "SA01_Prototype_Structure",
+          "SA02_Prototype_Batterie",
+          "SA03_Prototype_Energie",
+          "SA04_Prototype_Perception",
+          "SA05_Prototype_Avionique",
+          "SA06_Prototype_Navigation",
+          "SA07_Prototype_Faisceaux"
+        ]
+      },
+      {
+        "file": "local.png",
+        "sha256": "509d1b9264d3fb7a066a120357d553d722427ccda73a6be7a4ba2be03960d7fe",
+        "size_px": [
+          1440,
+          1012
+        ],
+        "image_bytes": 110712,
+        "foreground_fraction": 0.3103582146845338,
+        "luminance_stddev": 50.758873606544384,
+        "tested_crop_px": [
+          0,
+          92,
+          1440,
+          888
+        ],
+        "view": "axonométrie orthographique",
+        "pixels_per_mm": 12.686571093503648,
+        "scale_bar_mm": 20,
+        "scale_bar_px": 253.73142187007295,
+        "camera_focal_mm": [
+          -31.90779791957961,
+          62.53945863044275,
+          142.20867673494075
+        ],
+        "camera_axes_columns": [
+          [
+            0.8407643312101911,
+            -0.3009765560151125,
+            0.45003161232735855
+          ],
+          [
+            0.5414012738853503,
+            0.46739888698817467,
+            -0.6988726214966039
+          ],
+          [
+            -0.0,
+            0.8312348604164153,
+            0.5559214034632077
+          ]
+        ],
+        "layers": [
+          "AIRY",
+          "AIRY_ETH",
+          "AIRY_PWR",
+          "AIRY_SYNC"
+        ]
+      },
+      {
+        "file": "projection-xy.png",
+        "sha256": "f2937551951f0eb6955bd80c3a07e2dba0bcd3b77e4250e60ec56b63d24b6864",
+        "size_px": [
+          1320,
+          720
+        ],
+        "image_bytes": 35715,
+        "foreground_fraction": 0.11010311447811448,
+        "luminance_stddev": 34.07902948088451,
+        "tested_crop_px": null,
+        "view": "projection XY",
+        "axis_units": "mm"
+      }
+    ],
+    "gui_attempts": {
+      "gui-process": {
+        "status": "LAUNCHER_ERROR",
+        "attempted_qt_backend": "windows",
+        "exit_code": 1,
+        "last_observed_peak_working_set_bytes": 2155810816,
+        "reason": "Le lanceur PowerShell initial a sélectionné la surcharge Int32 de Math.Max lors du relevé de mémoire.",
+        "capture_receipt_present": false,
+        "stdout_and_stderr_exclusively_readable": true,
+        "evidence": "gui.stderr.log"
+      },
+      "gui-retry-process": {
+        "command": [
+          "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+          "-B",
+          "electromechanical_engine/v4/p0_b/views.py",
+          "gui",
+          ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/copy",
+          ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/build.json",
+          ".runtime/v4/p0-b-run-20261203/views"
+        ],
+        "pid": 6788,
+        "timeout_s": 120,
+        "elapsed_s": 120.2478271,
+        "timed_out": false,
+        "exit_code": 1,
+        "peak_working_set_bytes": 2831429632,
+        "qt_qpa_platform": "windows"
+      }
+    }
+  },
+  "checks": {
+    "native_and_backend_smoke": "19 tests natifs/synthétiques FreeCAD et 6 témoins numériques réussis",
+    "closure": "D.0 et actif concordants; 150 fichiers chacun et fermeture rouverte du candidat",
+    "fresh_native_roundtrip": "Cache ArchCable vidé avant recalcul; chemin et solide changés après réouverture",
+    "ports": "Profil, attaches, positions, tangentes et placement conservés",
+    "view_provenance": "Rendu VTK indépendant des BRep de la copie sauvegardée et rouverte; projection XY",
+    "gui": "Vue globale FreeCAD GUI vérifiée. La capture locale GUI a échoué à l'activation de la scène. Les vues VTK et la projection passent.",
+    "mcp": "Non exécuté; aucun appel RPC nécessaire au chemin natif",
+    "negative_exchange": "Contrat m/sensor refusé avant écriture du plan avec retour 1",
+    "independent_review": "450 fichiers réempreintés, chaîne maillage à PNG rapprochée, trois images VTK inspectées. Avis favorable à READY_P0B.",
+    "corrections": "Instrumentation d'extraction corrigée avant écriture. Une garde de destination a refusé la première demande avant création. Conteneur local créé et unique sauvegarde native réussie.",
+    "qualification_physical": "À valider",
+    "t0": "Contrats génériques conformes : validation C++ effective, cinq fichiers contrôlés par schéma dont deux événements, 34 négatifs rejetés par le self-test.",
+    "not_run": [
+      "MCP RPC : le chemin dédié FreeCAD a suffi.",
+      "Compilation C++ du solveur : aucun noyau C++ envisagé pour ce témoin.",
+      "A*, choix des cas V4, SITL et essais matériels : hors P0-B."
+    ],
+    "git_proof_integrity": "Empreintes des preuves et de la recette versionnées contrôlées sur les blobs Git normalisés."
+  },
+  "blockers": [],
+  "artifacts": [
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/host.json",
+      "sha256": "c67d5e83e1a637da1fd76f2d79f24183b0e8c5722f307614952d25ece10133e9",
+      "bytes": 4125
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/geometry/smoke.json",
+      "sha256": "66bc11cc711c0ed5777706ad1144a3fe19b5265a2f2b93c13ec3381ca945ad66",
+      "bytes": 5841
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/baseline.json",
+      "sha256": "30877337a21b6bb52172c5afac8d719c92c9820689c21ebf3b6d36dffb3c4b92",
+      "bytes": 1263479
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/freecad-smoke.json",
+      "sha256": "ab21cd37ade7cc6f4dd46c83999ddeadd03feb014830953441b515471fcd4c7c",
+      "bytes": 7050
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/mesh-input.json",
+      "sha256": "aefbff4770a3918e8643f36585e6dea2ecc9fa0ba90cc931a762c97c1f50ff4f",
+      "bytes": 89853280
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/exchange.json",
+      "sha256": "cbafe942abb8bbbf1521ac13d48f7b267a2866b94e30e614622d448125057d6d",
+      "bytes": 2376
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/plan.json",
+      "sha256": "81dffc37b260745dbfcb2113e1f4f2e6af5435cbdd0e97cb721609bd7fa20f16",
+      "bytes": 354
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/build.json",
+      "sha256": "6de2ad832ade5f0397df901b746ed631227ab885faea21257dfc9b33ac26f013",
+      "bytes": 23073
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/reopened.json",
+      "sha256": "16e1f2cf60e691a7cc509c2f0abb46aecc679d90fbcb792d8a9e28c4872468ef",
+      "bytes": 8566
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/mesh-export.json",
+      "sha256": "964d72c05078c646cc22a80c85b6489c5c9d7bcf8334ca5a09a336906bec5490",
+      "bytes": 91850
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/render-evidence.json",
+      "sha256": "2f51cb76f5d5054092527522203d3c4de7d849a432739cd80640ab7d316be257",
+      "bytes": 3415
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/export-process.json",
+      "sha256": "ca311db5f72030afb95160f95296998efc785082d9dc7974c02f057ce710f60f",
+      "bytes": 528
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/render-process.json",
+      "sha256": "928cadfe59272929a8ee609dac5d9cd40c1694887cdab1e3b3b3529c64873038",
+      "bytes": 378
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/visual-review.json",
+      "sha256": "bb484ecdfd44c4572fb01147e7c0db148b0fbbe1e6985cf3cbaffbe7b48e4233",
+      "bytes": 1341
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/global.png",
+      "sha256": "ee43b7d6bde2327ec25257e2ab6f2fe56f8f247f42fcb269e50d2f9dd99e093a",
+      "bytes": 194058
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/local.png",
+      "sha256": "509d1b9264d3fb7a066a120357d553d722427ccda73a6be7a4ba2be03960d7fe",
+      "bytes": 110712
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/projection-xy.png",
+      "sha256": "f2937551951f0eb6955bd80c3a07e2dba0bcd3b77e4250e60ec56b63d24b6864",
+      "bytes": 35715
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/gui-process.json",
+      "sha256": "9683e3f228a314a80967d94b0c38cc7a295261d983a27cc06f10810fdbb3f838",
+      "bytes": 391
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/gui-retry-process.json",
+      "sha256": "281921e6fbc21e9ac4ef9ae8fa03e7228eb91e7d1cfbed82b836d68aa102299d",
+      "bytes": 523
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/gui-review.json",
+      "sha256": "e1ccaa2bda9ac6c8db16e271146f4b9a7125dafa148ad5e70730074efb6b8c2e",
+      "bytes": 1257
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/gui-global.png",
+      "sha256": "130521600df95381eb1dd7fb3697e4b785762ab10782458fb1e81f350ce77a91",
+      "bytes": 83825
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/copy/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+      "sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+      "bytes": 7995
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/candidates/one-airy/copy/hardware/mecanique/cartographe/pieces/commerce/W_AIRY_ETH_Prototype.FCStd",
+      "sha256": "04ab9e8d2435f795cc176b8425f3f1eeb4c9ceb04ed9186d5b1a41a6f3da8284",
+      "bytes": 18729
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/views/native-meshes.npz",
+      "sha256": "994c1447842625d5bf6ca36b6200a80391d0096338b48441bb21bd1b47529f57",
+      "bytes": 46093916
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/geometry/rejected-frame.log",
+      "sha256": "99b60071f05abc8f66ebc32d53f52ecf0294b91a46c81e3f03c4e0f77c25522f",
+      "bytes": 507
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/native/closure-d0.log",
+      "sha256": "6a71371962d7be58dbffa657fc69e6eaeee525dc464df8e3cfce334f817aeacc",
+      "bytes": 90
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/run_request.json",
+      "sha256": "fd1d6b7d38a815392c91ff38ab6aa72c10efd66063bc37224211bc1510c8d3e9",
+      "bytes": 2412
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0_run_manifest.json",
+      "sha256": "595c57ac1c876cc1693046a24b731aa479b2b489a858ae1b4f5ff3a7c525100b",
+      "bytes": 3328
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0_metrics.json",
+      "sha256": "e90b776d17cbeeeaa808bd12ad540283aa70db4faa0fca15df7529f2d070d1ef",
+      "bytes": 3085
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/artifacts.json",
+      "sha256": "a15d133d278fee40c02bf5a30431016f50feb7b8e82012b96eff162cc4280a29",
+      "bytes": 9344
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/events.jsonl",
+      "sha256": "812cc0a6e6a19359156b39f37f9f53e9f68c814a0760887cb551d2dfaae2535f",
+      "bytes": 1702
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0-summary.json",
+      "sha256": "17ee5a2eeb009f43ff1a1edb694d4b637e7798e05889f412bf6a369e374ae855",
+      "bytes": 4140
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0-validator.log",
+      "sha256": "f3645caf0eb3c6274bdc74861ba0782fa666c4e39e51340cc04ac303429c09d2",
+      "bytes": 10
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0-schemas.log",
+      "sha256": "02c199963fd0a2223c8e683fd4ad4ef8b491d2ca4acb51ef5cad10b3eb738bad",
+      "bytes": 222
+    },
+    {
+      "path": ".runtime/v4/p0-b-run-20261203/t0-self-test.log",
+      "sha256": "d3ef7de44bc58d864f147c778f1a75f3c41bd8cfb448f9f73920dc152e8117ac",
+      "bytes": 104
+    }
+  ],
+  "next_action": "P0-C : choisir les défauts et les témoins à partir de la référence et des mesures natives."
+}

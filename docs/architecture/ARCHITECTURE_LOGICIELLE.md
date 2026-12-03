@@ -558,10 +558,17 @@ de boîtes a manqué la nouvelle interférence exacte.
 Le solveur hors ligne prendra les données du cartographe par interfaces et
 repères explicites. Sa généricité couvre les variantes utiles au prototype
 sans dock d'ORCH-CAO-MASSE-1. Les hypothèses physiques restent sourcées et
-**À valider**. La définition de l'environnement Python du solveur sera
-versionnée avec versions et dépendances verrouillées. L'adaptateur natif
-s'exécutera séparément dans l'environnement FreeCAD/Cables identifié par
-l'essai. C++17 reste possible pour le noyau et sera privilégié si le profilage
+**À valider**. P0-B a éprouvé les deux processus sous Windows amd64. Le
+calcul externe utilise CPython 3.12.13 et Open3D CPU 0.20.0 dans un venv
+avec 60 distributions verrouillées. Le constructeur natif s'exécute dans
+le Python de FreeCAD 1.1.3 avec Cables 0.3.7. Les maillages s'échangent
+en mm dans le repère racine, avec sommets déjà transformés, matrices
+homogènes par lignes et empreintes des fichiers. Les tests distinguent
+distance aux triangles, occupation par solide et EDT de grille.
+[Recette P0-B](../../electromechanical_engine/v4/p0_b/README.md) ·
+[Résultats](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0b)
+
+C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
 
 | Patrimoine V3 | Interface et périmètre de réemploi |
@@ -1557,6 +1564,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **3 décembre 2026** — Environnement Windows et échange minimal P0-B éprouvés sur un témoin natif. Le moteur de recherche V4 reste **Planifié** (§2.7).
 
 - **3 décembre 2026** — Règle de langage harmonisée, séparation des environnements et cartographie des interfaces V3 pour le moteur V4 **Planifié** (§2.7).
 

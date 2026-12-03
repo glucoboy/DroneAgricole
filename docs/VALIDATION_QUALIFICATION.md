@@ -4777,6 +4777,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Assemblage natif privé avec la butée P64, vérifié après transfert | T-CARTO-V3-D1E1, comparaison D.0, contrôles OCCT et deux refus CLI | [Résultat](#cartographe-v3-d1e1), [acceptation](verification/v3/d1e1/acceptance.json) | `V3_D1E1_NATIVE_CANDIDATE_BUILT`, contrôles géométriques partiels sur Windows amd64. Admission physique `DENY`. |
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Recherche couplée et reconstruction `WireFlex`/`ArchCable` du cartographe D.0 | T-CARTO-V3-AIRY, réouvertures, mesures indépendantes OCCT et contrôles de provenance | [Résultat](#cartographe-v3-airy), [verdict](verification/v3/carto_final/final_verdict.json) | `V3_CARTO_PARTIAL_PROGRESS`, mutation CAO privée **Implémenté**. Dégagement P75 et service physique **À valider**. |
 | METH-001 | Référentiel du [moteur mécatronique V4](architecture/ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4), en soutien d'ORCH-CAO-MASSE-1 | P0-A : ascendance, règles, intégrité, liens et transmission | [Preuve P0-A](verification/v4/p0-a/handoff.json) | Contrôles documentaires. Moteur **Planifié**, faisabilité physique **À valider**. |
+| METH-001, MEC-ARC-001, CAB-CARTO-001 | Calcul externe et reconstruction du témoin AIRY_ETH sur clone D.0 | T-CARTO-V4-P0B : proximité, fermeture, sauvegarde, réouverture et vues | [Preuve P0-B](verification/v4/p0-b/handoff.json) | Boucle expérimentale **Implémenté** sur Windows amd64. Moteur **Planifié**, faisabilité physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4875,6 +4876,25 @@ de référence hors ligne, avec le domaine `electromechanical`. Les extensions
 ROS 2, Gazebo et PX4 SITL relèvent des essais de vol simulé. P0-A est une
 vérification Git et documentaire. P0-B doit établir la disponibilité et la
 reproductibilité des outils locaux avant la preuve de faisabilité.
+
+<a id="cartographe-v4-p0b"></a>
+**Boucle CAO V4 P0-B — 3 décembre 2026.** Le test `T-CARTO-V4-P0B`
+éprouve les outils de la prochaine preuve ORCH-CAO-MASSE-1 sur Windows
+amd64 et le cartographe sans dock. La copie D.0 et l'actif concordent sur
+137 documents, 375 XLinks et 2 772 chemins. Les cinq formes invalides
+identifiées dans la source X650 sont hors feuilles visibles montées.
+
+| Exigence | Contrôle | Résultat et portée |
+|---|---|---|
+| `METH-001` | Venv verrouillé, Open3D CPU et EDT SciPy, puis lecture des maillages réels exportés en mm | Six témoins numériques réussis. Une capsule de rayon 0,25 mm touche une plaque de 0,1 mm que son axe frôle sans intersection. Le passage de référence conserve 1,5 mm de dégagement malgré son AABB. L'occupation est agrégée par solide fermé et reste inconnue sur la forme ouverte. L'EDT mesurée porte sur les centres de grille. |
+| `MEC-ARC-001`, `CAB-CARTO-001` | Reconstruction `WireFlex`/`ArchCable` du témoin AIRY_ETH, puis mesure d'un FCStd rouvert dans un processus neuf | Déplacement d'un point intérieur de 0,25 mm. Longueur de 171,673 à 171,917 mm, rayon CAO 10 mm, extrémités, axes et profil conservés. Un seul FCStd a changé dans le clone. Le cache du solide a été vidé et les formes modifiées sont visibles après réouverture. |
+| `MEC-ARC-001` | Vues orthographiques et projection XY sur les formes rouvertes | Vues globale des sept sous-assemblages et locale AIRY, puis projection XY, vérifiées par rendu indépendant VTK/Matplotlib des BRep tessellés. L'essai FreeCAD GUI a produit une vue globale. La scène locale GUI a échoué. |
+
+`READY_P0B` pour ouvrir P0-C, choix des défauts et des témoins. Le
+périmètre est celui d'une reconstruction témoin et la faisabilité physique
+reste **À valider**.
+[Environnement](verification/v4/p0-b/environment.json) ·
+[Transmission et empreintes](verification/v4/p0-b/handoff.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5667,6 +5687,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **3 décembre 2026** — Boucle CAO privée V4 P0-B avec proximité maillée, mutation témoin, mesures après réouverture et vues. [Résultat](#cartographe-v4-p0b)
 
 - **3 décembre 2026** — Référentiel V4 P0-A : base Git, contrôles d'intégrité et transmission des essais CAO hors ligne. [Preuve](#cartographe-v4-p0a)
 
