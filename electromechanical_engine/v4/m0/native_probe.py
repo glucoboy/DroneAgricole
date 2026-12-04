@@ -261,10 +261,16 @@ def measure(queries, scenarios, obstacles, excluded_bounds, tolerance, start):
     return measurements
 
 
-def run(inputs, output, frozen=None):
+def run(inputs, output, frozen=None, *, reconcile=False, prior_exports=None):
     start = perf_counter()
     problem_path = inputs / "case-a.json"
     extract_path = inputs / "extract.json"
+    if reconcile:
+        case = read(reference.WORKSPACE / "docs/verification/v4/p0-c-bis/handoff.json")["case_a"]
+        for path, ref in zip((problem_path, extract_path, inputs / "solver-scene.npz"),
+                             (case["problem"], *case["extract"]), strict=True):
+            require(path.stat().st_size == ref["bytes"] and sha256(path) == ref["sha256"],
+                    f"Entrée différente du scellé P0-C bis : {path}")
     problem = read(problem_path)
     extracted = read(extract_path)
     require(problem["schema"] == "v4.routing-problem/1", "Schéma du problème incompatible")
@@ -288,6 +294,13 @@ def run(inputs, output, frozen=None):
                          "archive": extracted["mesh_sha256"]}
         if frozen is None:
             queries = freeze_queries(problem, obstacles, start, tolerance)
+            if reconcile:
+                for i, port in enumerate(problem["cable"]["ports"], 1):
+                    axis = value(port, "outward_axis")
+                    tip = point_offset(value(port, "position_mm"), axis, value(port, "terminal_straight_min_mm"))
+                    queries.append({"id": f"port-{i}-continuation", "group": "ports",
+                                    "a_mm": tip, "b_mm": point_offset(tip, axis, 1)})
+                require(len(queries) <= MAX_QUERIES, "Budget de requêtes OCCT dépassé")
             freeze = {"schema": "v4.m0-native-queries/1", "length_unit": "mm", "frame": "assembly_root",
                       "inputs_sha256": inputs_sha256, "queries": queries}
         else:
@@ -304,7 +317,22 @@ def run(inputs, output, frozen=None):
         print(f"Requêtes OCCT gelées : {path} {digest}", flush=True)
         excluded_bounds = [records[key]["bounds_mm"] for key in excluded]
         measurements = measure(queries, service_boxes(problem), obstacles, excluded_bounds, tolerance, start)
+        additions = {}
+        if reconcile:
+            from .native_occupancy import measure_occupancy
+            from .native_terminals import measure_terminals
+
+            additions["terminals"] = measure_terminals(problem, obstacles, excluded_bounds, start)
+            # L'index M0 désigne un défaut de cette extraction. L'identité
+            # complète a été comparée au BRep avant de sélectionner la pièce.
+            row = next(row for row in rows.values() if row["mesh"] == "o21")
+            additions["occupancy"] = measure_occupancy(problem, row, shapes[row["occurrence"]],
+                                                       inputs / "solver-scene.npz", output, start, queries,
+                                                       prior_exports=prior_exports)
         require(digest == sha256(path), "Le gel OCCT a changé pendant les mesures")
+        require(all(sha256(inputs / filename) == inputs_sha256[key]
+                    for filename, key in (("case-a.json", "problem"), ("extract.json", "extract"),
+                                          ("solver-scene.npz", "archive"))), "Payload modifié pendant la passe OCCT")
     finally:
         reference.close_all()
     require(workspace_hashes(hashes) == before, "CAO active modifiée")
@@ -316,7 +344,7 @@ def run(inputs, output, frozen=None):
               "distance_tolerance_mm": tolerance, "elapsed_s": perf_counter() - start,
               "peak_working_set_bytes": peak_working_set(), "closed_native_documents": len(opened),
               "protected_active_files": len(before), "closed_copy_files": len(hashes),
-              "finalized": True}
+              "finalized": True, **additions}
     publish(output / "native-results.json", report)
     print(output / "native-results.json", flush=True)
 
@@ -326,15 +354,25 @@ def main():
     parser.add_argument("inputs", type=Path, help="Dossier du payload A vérifié")
     parser.add_argument("output", type=Path, help="Répertoire natif neuf sous .runtime/v4/m0/")
     parser.add_argument("--queries", type=Path, help="Rejouer les requêtes gelées d’une passe précédente")
+    parser.add_argument("--m0-bis", action="store_true", help="Occupation BRep et terminaux à faces planes")
+    parser.add_argument("--reuse-exports", nargs=3, metavar=("DOSSIER", "SHA_0_05", "SHA_0_025"),
+                        help="Réutiliser les deux réexports d'une passe M0 bis interrompue")
     args = parser.parse_args()
-    runtime = reference.WORKSPACE / ".runtime/v4/m0"
+    runtime = reference.WORKSPACE / (".runtime/v4/m0-bis" if args.m0_bis else ".runtime/v4/m0")
     inputs = reference.guard.inside(runtime, args.inputs.absolute())
     output = reference.guard.inside(runtime, args.output.absolute())
+    prior_exports = None
+    if args.reuse_exports:
+        require(args.m0_bis, "Réexports réservés à M0 bis")
+        folder, *digests = args.reuse_exports
+        prior = reference.guard.inside(runtime, Path(folder).absolute())
+        prior_exports = {step: (prior / f"occupancy-shells-{step:g}.npz", digest)
+                         for step, digest in zip((.05, .025), digests, strict=True)}
     require(inputs.is_dir() and not output.exists() and os.environ.get("QT_QPA_PLATFORM") == "offscreen",
             "Entrée M0, nouvelle sortie et QT_QPA_PLATFORM=offscreen requis")
     output.mkdir()
     frozen = reference.guard.inside(runtime, args.queries.absolute()) if args.queries else None
-    run(inputs, output, frozen)
+    run(inputs, output, frozen, reconcile=args.m0_bis, prior_exports=prior_exports)
 
 
 if __name__ == "__main__":

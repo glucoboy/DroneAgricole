@@ -4781,6 +4781,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Admission de cas statiques sur la fermeture D.0 du cartographe sans dock | T-CARTO-V4-P0C, criblage BRep, réouverture locale et sensibilité CAN1 | [Preuve P0-C](verification/v4/p0-c/handoff.json) | `BLOCKED_P0C`. Six liaisons examinées, zéro cas admis. Comparaison au témoin **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Scénarios paramétriques et reconstruction native sur copies de D.0 | T-CARTO-V4-P0C-BIS, ports, courbure analytique, gardes, XLinks et gains après réouverture | [Preuve P0-C bis](verification/v4/p0-c-bis/handoff.json) | Deux témoins admissibles dans leurs scénarios nominaux de niveau 1. Conception et qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Noyau V4 M0 pour l'espace navigable du cartographe D.0 | T-CARTO-V4-M0, points, segments, arcs, couverture native et monotonie des scénarios | [Preuve M0](verification/v4/m0/handoff.json) | `PARTIAL_M0`. Noyau **Implémenté** et résultat expérimental **préliminaire**. Garde du second terminal et couverture de l'intérieur maillé **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Réconciliation V4 M0 bis sur D.0 | T-CARTO-V4-M0-BIS, partition BRep, cylindres terminaux, raccords C1, grilles et contre-mesure OCCT | [Preuve M0 bis](verification/v4/m0-bis/handoff.json) | `READY_M0_BIS` sur A. Accès locaux démontrés au niveau 1. Parcours complet et qualification physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4998,6 +4999,53 @@ avec l'interface native et de lever localement l'incertitude sur `o21`
 par une mesure BRep ou une tessellation contrôlée avant M1. La faisabilité
 d'un parcours complet et la qualification physique demeurent **À valider**.
 [Transmission, tests et coupes](verification/v4/m0/handoff.json)
+
+<a id="cartographe-v4-m0-bis"></a>
+**Réconciliation V4 M0 bis — 4 décembre 2026.** Le test
+`T-CARTO-V4-M0-BIS` conclut `READY_M0_BIS` pour le seul cas A de D.0,
+au niveau 1 sur Windows amd64. Le BRep du cadre P75 (`o21` dans
+l'extraction scellée) est valide, avec un solide et une coque fermée.
+Les réexports à 0,05 et 0,025 mm conservent les trois arêtes à une face
+et les trois à quatre faces. La partition de matière à 0,5 mm,
+halo inclus, classe 1 181 513 cellules extérieures, 16 642 intérieures
+et 115 893 indéterminées près des faces. Les 49 contrôles OCCT dans le
+périmètre de la partition concordent avec ses bornes. Les autres proxies
+de maillages laissent les deux pointes indéterminées après cette seule
+substitution. Les contre-mesures continues des deux amorces tangentes de
+1 mm donnent des bornes locales sur la distance à tous les solides.
+
+| Terminal | Distance axe–solides | Garde cylindre–solides | Garde cylindre–services minimale |
+|---|---:|---:|---:|
+| J508 | 3,179701 mm | 2,053114 mm | 27,198531 mm |
+| AD&IO | 1,240993 mm | 1,197680 mm | 3,826741 mm |
+
+La distance d'axe d'AD&IO atteint son minimum au port, avec le point
+d'obstacle du côté extérieur de la face plane. Les deux cylindres de
+rayon 1,2 mm ont un volume d'intersection nul et respectent les gardes
+de 0,1 mm aux solides et de 1 mm à chacun des deux gabarits dans les trois
+scénarios. Le dégagement continu des deux amorces tangentes est confirmé
+par OCCT. À chaque pointe, la capsule de l'amorce couvre le disque de
+jonction au cylindre et le début du raccord.
+
+| Pas global | Centres libres avant → après | Voxels entiers libres avant → après |
+|---|---:|---:|
+| 1 mm | 0 → 477 | 0 → 238 |
+| 0,5 mm | 0 → 3 875 | 0 → 2 771 |
+
+Deux composantes par champ et scénario sont accessibles localement, avec
+12 liens de position contrôlés par capsule depuis chaque pointe. La
+connectivité à six voisins et le contrôle C1 de l'amorce ont des critères
+distincts. Les deux composantes ne se rejoignent dans aucune des grilles.
+L'incertitude d'occupation de plusieurs maillages, dont six faisceaux,
+subsiste entre les zones démontrées. Une contre-mesure locale sur des
+requêtes gelées peut élargir les zones si la borne de garde le permet.
+Les 37 requêtes hors des deux amorces fournissent 111 comparaisons par
+scénario, sans faux `FREE` ni faux `BLOCKED` observé. Les 33 résultats
+`UNKNOWN` y restent conservateurs. La monotonie, les tests du noyau et de
+FreeCAD, les régressions P0-B et la finalisation T0 passent. La revue
+indépendante ouvre l'expérimentation M1 dans ce périmètre. La traversée
+avec rayons et tangentes, ainsi que l'admission physique, restent **À valider**.
+[Transmission, limites et recettes](verification/v4/m0-bis/handoff.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5790,6 +5838,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **4 décembre 2026** — M0 bis sur D.0, gardes des cylindres terminaux, partition du cadre et deux voisinages libres vérifiés. [Résultat](#cartographe-v4-m0-bis)
 
 - **4 décembre 2026** — M0 sur le cas A, couverture et contre-mesure de 37 requêtes sur D.0, écart terminal et intérieur de maillage ouvert. [Résultat](#cartographe-v4-m0)
 

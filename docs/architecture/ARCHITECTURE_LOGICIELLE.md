@@ -582,11 +582,33 @@ Les autres composantes conservent une région d'incertitude. Les distances aux
 deux gabarits +Z et au domaine érodé sont calculées séparément. La subdivision
 couvre les segments et les arcs avec des bornes de déplacement. Les grilles
 stockent les distances et les états des centres et des voxels, et les ports
-restent interrogeables à leurs coordonnées contractuelles. M0 rend
-`PARTIAL_M0` sur le cas A. La recherche de chemin M1 reste **Planifiée** et
-dépend de la résolution des incertitudes observées en M0.
+restent interrogeables à leurs coordonnées contractuelles. Le résultat
+historique de M0 est `PARTIAL_M0` sur le cas A.
 [Interface et commandes](../../electromechanical_engine/v4/m0/README.md) ·
 [Résultat sur D.0](../VALIDATION_QUALIFICATION.md#cartographe-v4-m0)
+
+M0 bis ajoute un reçu natif **Implémenté** lié aux empreintes du problème,
+de l'extraction, de l'archive et du gel de requêtes. Le solveur peut substituer
+une partition de matière BRep à un maillage indéterminé par identité
+d'occurrence. Les distances aux cellules potentiellement occupées minorent
+la distance à la matière. Les cellules intérieures prouvées fournissent des
+majorants. Le solveur combine les solides par union et conserve l'état
+`UNKNOWN` lorsque les bornes laissent une décision ouverte. Les mesures
+OCCT de primitives gelées donnent aussi des minorants locaux de distance à
+l'ensemble des solides par décroissance 1-Lipschitz. Les gabarits et le
+domaine conservent leurs contrôles propres.
+
+`terminal_query` contrôle le reçu des cylindres à faces planes. Le raccord
+commence à la section intérieure avec tangente commune. `terminal_join_query`
+applique le contrôle continu de la capsule depuis cette section et vérifie
+le rayon minimal des arcs. Le segment droit terminal et le début du raccord
+partagent le disque de section. Les primitives suivantes gardent leurs propres
+contrôles. Le verdict `READY_M0_BIS` ouvre la recherche M1 **Planifiée** sur
+le cas A. Le graphe de positions et les poches locales validées servent à
+l'expérimentation. La traversée complète et les marges physiques restent
+**À valider**.
+[Interface de réconciliation](../../electromechanical_engine/v4/m0/README.md#m0-bis) ·
+[Validation de M0 bis](../VALIDATION_QUALIFICATION.md#cartographe-v4-m0-bis)
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -1584,6 +1606,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **4 décembre 2026** — M0 bis, occupation de matière bornée par le BRep, cylindre terminal exact et raccord tangent avec preuve locale (§2.7).
 
 - **4 décembre 2026** — Noyau M0 de proximité, occupation et primitives continues, interface Python et grilles réutilisables (§2.7).
 

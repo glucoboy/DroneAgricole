@@ -21,10 +21,13 @@ from electromechanical_engine.v4.p0_b.geometry_smoke import peak_working_set_byt
 from .geometry import Geometry, State
 from .grid import MAX_CENTERS, MAX_GRID_BYTES, build_grid
 from .inputs import load_problem, load_scene, read_json, require, sha256
+from .diagnostics import cause_counts, connectivity, terminal_interfaces
+from .reconciliation import load_reconciliation
 
 
 WORKSPACE = Path(__file__).resolve().parents[3]
 ROOT = WORKSPACE / ".runtime/v4/m0"
+ROOT_BIS = WORKSPACE / ".runtime/v4/m0-bis"
 HANDOFF = WORKSPACE / "docs/verification/v4/p0-c-bis/handoff.json"
 ENVIRONMENT = WORKSPACE / "docs/verification/v4/p0-b/environment.json"
 INPUT_NAMES = ("case-a.json", "extract.json", "solver-scene.npz")
@@ -130,6 +133,7 @@ def comparison(geometry, native_dir, hashes):
             and set(measures) == {row["id"] for row in query["queries"]},
             "OCCT", "inventaires de requêtes et mesures différents ou hors budget")
     rows = []
+    refinement_ids = {row.id for row in geometry.reconciliation.local_clearances} if geometry.reconciliation else set()
     for specimen in query["queries"]:
         a = np.asarray(specimen["a_mm"], dtype=float)
         endpoint = specimen["b_mm"]
@@ -152,6 +156,7 @@ def comparison(geometry, native_dir, hashes):
         min_proxy = float(np.min(samples.proxy_mm))
         row = {
             "id": specimen["id"], "group": specimen["group"], "samples": len(points),
+            "local_bound_input": specimen["id"] in refinement_ids,
             "mesh_triangle_surface_mm": surface, "native_solid_surface_mm": surface_native,
             "mesh_nearest": geometry.geometry_ids[int(samples.geometry_id[closest_index])],
             "mesh_minus_brep_surface_mm": [max(0., surface - half_step - geometry.numeric_mm) - surface_native,
@@ -174,10 +179,18 @@ def comparison(geometry, native_dir, hashes):
             _, _, _, service = geometry.classify(samples, sid)
             native_service = measured["service"][sid]["volumes"]
             require(set(service) == set(native_service), specimen["id"], "gabarits natifs différents du contrat")
+            tolerance = native["distance_tolerance_mm"]
+            solid_slack = measured["solid_set_mm"] - geometry.problem.cable_radius_mm - scenario.obstacle_clearance_mm
+            native_slack = min(solid_slack, *(item["set_mm"] - geometry.problem.cable_radius_mm
+                                             - scenario.service_clearance_mm for item in native_service.values()),
+                               float(samples.domain_slack_mm.min()))
+            exact = measured["solid_set_min_certified_over_excluded"]
+            verdict = ("BLOCKED" if native_slack < -tolerance else
+                       "FREE" if exact and native_slack > tolerance else "UNKNOWN")
             row["scenarios"][sid] = {
                 "query": status,
-                "native_solid_axis_margin_mm": measured["solid_set_mm"] - geometry.problem.cable_radius_mm
-                - scenario.obstacle_clearance_mm,
+                "native_solid_axis_margin_mm": solid_slack,
+                "native_capsule_state": verdict,
                 "mesh_service_minus_brep_mm": {key: float(np.min(values)) - native_service[key]["set_mm"]
                                                for key, values in service.items()},
             }
@@ -185,11 +198,17 @@ def comparison(geometry, native_dir, hashes):
     return {
         "query_sha256": sha256(gel), "native_receipt_sha256": sha256(receipt),
         "count": len(rows),
+        "independent_of_local_bounds": len(rows) - len(refinement_ids),
         "surface_delta_sample_max_abs_mm": max(abs(row["mesh_triangle_surface_mm"] - row["native_solid_surface_mm"])
                                                for row in rows),
         "surface_delta_envelope_mm": [min(row["mesh_minus_brep_surface_mm"][0] for row in rows),
                                       max(row["mesh_minus_brep_surface_mm"][1] for row in rows)],
         "comparison_half_step_max_mm": 0.01,
+        "false_free": [{"id": row["id"], "scenario": key} for row in rows for key, result in row["scenarios"].items()
+                       if result["query"]["state"] == State.FREE and result["native_capsule_state"] == "BLOCKED"],
+        "false_blocked": [{"id": row["id"], "scenario": key} for row in rows
+                          for key, result in row["scenarios"].items()
+                          if result["query"]["state"] == State.BLOCKED and result["native_capsule_state"] == "FREE"],
         "service_delta_sample_max_abs_mm": max((abs(delta) for row in rows
                                                 for scenario in row["scenarios"].values()
                                                 for delta in scenario["mesh_service_minus_brep_mm"].values()),
@@ -198,7 +217,28 @@ def comparison(geometry, native_dir, hashes):
     }
 
 
-def evaluate(run, native_dir):
+def evaluate_grids(geometry, run, *, center_causes=False, analyze_connectivity=False):
+    measurements = []
+    for resolution in (1, 0.5):
+        arrays, measure = build_grid(geometry, resolution, center_causes=center_causes)
+        measure["scenario_monotonicity"] = monotonicity(geometry, arrays)
+        if center_causes:
+            measure["causes"] = cause_counts(arrays, geometry.problem.scenarios)
+        if analyze_connectivity:
+            measure["connectivity_6_neighbors"] = connectivity(geometry, arrays)
+        key = f"grid-{resolution:g}.npz"
+        started_write = perf_counter()
+        with (run / key).open("xb") as stream:
+            np.savez_compressed(stream, **arrays)
+        measure.update(compression_seconds=perf_counter() - started_write,
+                       file_bytes=(run / key).stat().st_size, sha256=sha256(run / key),
+                       peak_working_set_bytes=peak_working_set_bytes())
+        measurements.append(measure)
+        print(f"Grille {resolution:g} mm : {measure['cells']} centres, {measure['seconds']:.2f} s", flush=True)
+    return measurements
+
+
+def evaluate(run, native_dir, *, native_sha256=None):
     started_at = datetime.now(timezone.utc)
     started = perf_counter()
     for name in ("summary.json", "grid-1.npz", "grid-0.5.npz", "comparison.json"):
@@ -211,24 +251,22 @@ def evaluate(run, native_dir):
     problem = load_problem(input_dir / INPUT_NAMES[0], expected_sha256=hashes[INPUT_NAMES[0]])
     scene = load_scene(problem, input_dir / INPUT_NAMES[1], input_dir / INPUT_NAMES[2],
                        expected_extract_sha256=hashes[INPUT_NAMES[1]])
-    geometry = Geometry(problem, scene)
-    load_seconds = perf_counter() - started
+    reconciliation = (load_reconciliation(problem, scene, native_dir / "native-results.json",
+                                          expected_sha256=native_sha256) if native_sha256 else None)
+    before = None
+    if reconciliation:
+        folder = run / "before"
+        folder.mkdir()
+        baseline_started = perf_counter()
+        before = {"grids": evaluate_grids(Geometry(problem, scene), folder, center_causes=True),
+                  "elapsed_s": perf_counter() - baseline_started}
+    measured_started = perf_counter()
+    geometry = Geometry(problem, scene, reconciliation=reconciliation)
+    load_seconds = perf_counter() - (measured_started if reconciliation else started)
     print(f"Scène {problem.case_id} : {len(scene.meshes)} occurrences, {geometry.triangle_count} triangles, "
           f"préparation {load_seconds:.2f} s", flush=True)
-    measurements = []
-    for resolution in (1, 0.5):
-        arrays, measure = build_grid(geometry, resolution)
-        measure["scenario_monotonicity"] = monotonicity(geometry, arrays)
-        key = f"grid-{resolution:g}.npz"
-        started_write = perf_counter()
-        with (run / key).open("xb") as stream:
-            np.savez_compressed(stream, **arrays)
-        measure.update(compression_seconds=perf_counter() - started_write,
-                       file_bytes=(run / key).stat().st_size, sha256=sha256(run / key),
-                       peak_working_set_bytes=peak_working_set_bytes())
-        measurements.append(measure)
-        print(f"Grille {resolution:g} mm : {measure['cells']} centres, {measure['seconds']:.2f} s", flush=True)
-        del arrays
+    measurements = evaluate_grids(geometry, run, center_causes=bool(reconciliation),
+                                  analyze_connectivity=bool(reconciliation))
     comparison_ref = None
     if native_dir is not None:
         results = comparison(geometry, native_dir, hashes)
@@ -267,6 +305,14 @@ def evaluate(run, native_dir):
         "comparison": comparison_ref,
         "finalized": True,
     }
+    if reconciliation:
+        summary.update(before=before, corrected_seconds=perf_counter() - measured_started,
+                       native_receipt_sha256=reconciliation.receipt_sha256,
+                       bounded_occurrence=reconciliation.occupancy.occurrence if reconciliation.occupancy else None,
+                       local_clearance_queries=[asdict(row) for row in reconciliation.local_clearances],
+                       interfaces=terminal_interfaces(geometry))
+    require(perf_counter() - started < 720 and peak_working_set_bytes() <= 4 * (1 << 30),
+            "solveur", "budget temps ou mémoire dépassé")
     write_json(run / "summary.json", summary)
 
 
@@ -275,16 +321,20 @@ def main():
     parser.add_argument("phase", choices=("stage", "evaluate"))
     parser.add_argument("run", type=Path)
     parser.add_argument("--native", type=Path, help="dossier M0 de contre-mesure OCCT déjà finalisé")
+    parser.add_argument("--native-sha256", help="empreinte attendue du reçu de réconciliation pour M0 bis")
     args = parser.parse_args()
     run = args.run.resolve()
     native = args.native.resolve() if args.native else None
-    if run.parent != ROOT or (native is not None and native.parent != ROOT):
-        parser.error(f"dossier enfant direct de {ROOT} attendu")
+    if run.parent.parent == ROOT_BIS:
+        if args.phase == "evaluate" and (native is None or native.parent != run.parent or not args.native_sha256):
+            parser.error("M0 bis exige un reçu natif du même lot et son SHA-256")
+    elif run.parent != ROOT or args.native_sha256 or (native is not None and native.parent != ROOT):
+        parser.error(f"dossier enfant direct de {ROOT} ou lot M0 bis attendu")
     try:
         if args.phase == "stage":
             stage(run)
         else:
-            evaluate(run, native)
+            evaluate(run, native, native_sha256=args.native_sha256)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"M0 : {error}\n")
 

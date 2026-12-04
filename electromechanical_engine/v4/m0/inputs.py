@@ -33,6 +33,10 @@ def digest(value, where):
 
 
 def read_json(path, expected=None):
+    return read_hashed_json(path, expected)[0]
+
+
+def read_hashed_json(path, expected=None):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -46,9 +50,10 @@ def read_json(path, expected=None):
     path = Path(path)
     with path.open("rb") as stream:
         contents = stream.read()
+    measured = hash_bytes(contents).hexdigest()
     if expected is not None:
-        require(hash_bytes(contents).hexdigest() == digest(expected, path), path, "SHA-256 différent")
-    return json.loads(contents, object_pairs_hook=unique, parse_constant=invalid_number)
+        require(measured == digest(expected, path), path, "SHA-256 différent")
+    return json.loads(contents, object_pairs_hook=unique, parse_constant=invalid_number), measured
 
 
 def field(row, key, where):
@@ -163,6 +168,10 @@ class Problem:
     ports: tuple[Port, Port]
     service_boxes: tuple[ServiceBox, ...]
     scenarios: tuple[Scenario, ...]
+    source_sha256: str | None = None
+    distance_tolerance_mm: float = 1e-6
+    volume_tolerance_mm3: float = 1e-6
+    position_tolerance_mm: float = 1e-6
 
     def scenario(self, scenario_id):
         for scenario in self.scenarios:
@@ -178,7 +187,7 @@ class Problem:
 
 
 def load_problem(path, *, expected_sha256=None):
-    data = read_json(path, expected_sha256)
+    data, source_sha256 = read_hashed_json(path, expected_sha256)
     equal(data, "schema", "v4.routing-problem/1", "problem")
     scene = field(data, "scene", "problem")
     for key, value in (("frame", FRAME), ("length_unit", "mm"), ("matrix_convention", MATRIX),
@@ -255,7 +264,9 @@ def load_problem(path, *, expected_sha256=None):
         if field(row, "classification", where) == "INCONNUE":
             require(field(row, "value", where) is None, where, "donnée inconnue à conserver à null")
     return Problem(identifier(field(data, "case_id", "problem"), "problem.case_id"), root_hash,
-                   target, domain, diameter / 2, bend, tuple(ports), tuple(service_boxes), tuple(scenarios))
+                   target, domain, diameter / 2, bend, tuple(ports), tuple(service_boxes), tuple(scenarios),
+                   source_sha256, constraints["distance_tolerance_mm"]["value"],
+                   constraints["volume_tolerance_mm3"]["value"], constraints["position_tolerance_mm"]["value"])
 
 
 @dataclass(frozen=True)
@@ -273,10 +284,12 @@ class Mesh:
 class Scene:
     deflection_mm: float
     meshes: tuple[Mesh, ...]
+    extract_sha256: str | None = None
+    archive_sha256: str | None = None
 
 
 def load_scene(problem, extract_path, mesh_path, *, expected_extract_sha256=None):
-    extract = read_json(extract_path, expected_extract_sha256)
+    extract, extract_sha256 = read_hashed_json(extract_path, expected_extract_sha256)
     for key, value in (("schema", "v4.routing-obstacles/1"), ("frame", FRAME),
                        ("length_unit", "mm"), ("root_sha256", problem.root_sha256)):
         equal(extract, key, value, "extract")
@@ -331,4 +344,4 @@ def load_scene(problem, extract_path, mesh_path, *, expected_extract_sha256=None
                 triangles.flags.writeable = False
                 meshes.append(Mesh(name, key, definition, brep, world, vertices, triangles))
     unique_ids((mesh.occurrence for mesh in meshes), "extract.obstacles.occurrence")
-    return Scene(deflection, tuple(meshes))
+    return Scene(deflection, tuple(meshes), extract_sha256, expected_hash)

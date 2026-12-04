@@ -4,6 +4,8 @@ from html import escape
 
 import numpy as np
 
+from .geometry import DOMAIN, NATIVE_BOUND, PROXY, SERVICE, SOLID
+
 
 AXES = "xyz"
 PALETTE = ("#e6bb61", "#c5e1de", "#994852")
@@ -24,8 +26,8 @@ def rect(x, y, width, height, attributes):
             f'height="{height:.2f}" {attributes}/>')
 
 
-def cells_svg(state, columns, rows, xy):
-    paths = [[], [], []]
+def cells_svg(state, columns, rows, xy, palette=PALETTE):
+    paths = [[] for _ in palette]
     for row_index, row in enumerate(state.T):
         changes = np.flatnonzero(row[:-1] != row[1:]) + 1
         cuts = np.r_[0, changes, len(row)]
@@ -36,7 +38,7 @@ def cells_svg(state, columns, rows, xy):
                 f"M{x:.2f},{y:.2f}H{right:.2f}V{bottom:.2f}H{x:.2f}Z"
             )
     return [f'<path fill="{color}" shape-rendering="crispEdges" d="{" ".join(path)}"/>'
-            for color, path in zip(PALETTE, paths, strict=True) if path]
+            for color, path in zip(palette, paths, strict=True) if path and color]
 
 
 def service_boxes(problem):
@@ -74,7 +76,7 @@ def caption(side, boxes, ports, axis, level, counts):
     return items, y + 48
 
 
-def cut_svg(problem, axes, states, horizontal, vertical, normal, boxes):
+def cut_svg(problem, axes, states, horizontal, vertical, normal, boxes, *, causes=None, stage=None):
     domain = problem.domain_mm
     lower, upper = domain
     ports = problem.ports
@@ -94,11 +96,12 @@ def cut_svg(problem, axes, states, horizontal, vertical, normal, boxes):
 
     right, bottom = xy(upper[horizontal], lower[vertical])
     name = xa + ya
-    title = f"Espace navigable · Coupe {name.upper()}"
+    title = f"Espace navigable · Coupe {name.upper()}" + (f" · {stage}" if stage else "")
+    cell_layers = cells_svg(plane, columns, rows, xy)
     items = [
         label(38, 42, title, 26, 'font-weight="650"'),
         label(38, 70, f"Cas {problem.case_id} · nominal · {na} = {level:.3f} mm · pas 0,5 mm", 15),
-        *cells_svg(plane, columns, rows, xy),
+        *cell_layers,
         rect(x0, y0, right - x0, bottom - y0, 'fill="none" stroke="#252c38" stroke-width="1.5"'),
     ]
     for tick in range(int(np.ceil(lower[horizontal] / 10)) * 10, int(np.floor(upper[horizontal])) + 1, 10):
@@ -135,6 +138,23 @@ def cut_svg(problem, axes, states, horizontal, vertical, normal, boxes):
     legend, legend_bottom = caption(sidebar, boxes, ports, normal, level,
                                     np.bincount(plane.ravel(), minlength=3))
     items.extend(legend)
+    if causes is not None:
+        flags = np.moveaxis(causes, (horizontal, vertical, normal), (0, 1, 2))[:, :, index]
+        geometry_unknown = ((plane == 0) & ((flags & (NATIVE_BOUND | PROXY)) != 0)).astype(np.uint8)
+        overlay_index = 2 + len(cell_layers)
+        items[overlay_index:overlay_index] = [
+            '<defs><pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse">'
+            '<path d="M0 5L5 0" stroke="#856e38" stroke-width="0.7"/></pattern></defs>',
+            *cells_svg(geometry_unknown, columns, rows, xy, (None, "url(#mesh)"))]
+        items.append(label(sidebar, legend_bottom, "Causes dans la coupe", 16, 'font-weight="600"'))
+        for i, (bit, title_bit) in enumerate(((SOLID, "Solides"), (SERVICE, "Service"), (DOMAIN, "Domaine"),
+                                              (PROXY, "Intérieur maillé indéterminé"),
+                                              (NATIVE_BOUND, "Borne native insuffisante")), 1):
+            total = int(np.count_nonzero(flags & bit))
+            items.append(label(sidebar, legend_bottom + 20 * i, f"{title_bit} · {total}"))
+        legend_bottom += 130
+        items.append(label(sidebar, legend_bottom, "Hachures · inconnue d’occupation ou de borne"))
+        legend_bottom += 30
     length = 10 * scale
     bar_y = max(bottom + 65, legend_bottom)
     items.extend((f'<path d="M{x0},{bar_y - 4}v8m0,-4h{length:.2f}m0,-4v8" stroke="#252c38" stroke-width="1.5"/>',
@@ -148,11 +168,12 @@ def cut_svg(problem, axes, states, horizontal, vertical, normal, boxes):
             + "\n".join(items) + "\n</g>\n</svg>\n")
 
 
-def render(problem, grid):
+def render(problem, grid, *, stage=None):
     axes = tuple(grid[name] for name in AXES)
     states = grid["nominal_state"]
     if states.shape != tuple(len(axis) for axis in axes) or states.dtype != np.uint8 or np.any(states > 2):
         raise ValueError("Grille nominale invalide pour les coupes")
     boxes = service_boxes(problem)
-    return {f"coupe-{AXES[a]}{AXES[b]}.svg": cut_svg(problem, axes, states, a, b, n, boxes)
+    flags = grid["nominal_cause"] if stage else None
+    return {f"coupe-{AXES[a]}{AXES[b]}.svg": cut_svg(problem, axes, states, a, b, n, boxes, causes=flags, stage=stage)
             for a, b, n in ((0, 1, 2), (0, 2, 1), (1, 2, 0))}

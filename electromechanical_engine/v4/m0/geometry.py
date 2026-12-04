@@ -10,6 +10,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 from .inputs import array, require, scalar
+from .reconciliation import TerminalValidation
 
 
 class State(IntEnum):
@@ -23,8 +24,10 @@ SERVICE = 2
 DOMAIN = 4
 PROXY = 8
 SUBDIVISION = 16
+NATIVE_BOUND = 32
 CAUSES = {SOLID: "solid", SERVICE: "service", DOMAIN: "domain",
-          PROXY: "unresolved_mesh_interior", SUBDIVISION: "subdivision_budget_or_tolerance"}
+          PROXY: "unresolved_mesh_interior", SUBDIVISION: "subdivision_budget_or_tolerance",
+          NATIVE_BOUND: "unresolved_native_distance_bound"}
 MAX_BATCH = 32_768
 MAX_COMPONENT_PAIR_CHECKS = 20_000_000
 
@@ -127,6 +130,8 @@ class PointResult:
     service_set_mm: dict[str, float]
     domain_slack_mm: float
     free_slack_mm: float
+    native_solid_bounds_mm: tuple[float, float] | None = None
+    native_union_lower_mm: float | None = None
 
 
 @dataclass(frozen=True)
@@ -146,18 +151,28 @@ class Samples:
     inside: np.ndarray
     proxy_mm: np.ndarray
     domain_slack_mm: np.ndarray
+    model_surface_mm: np.ndarray
+    native_lower_mm: np.ndarray | None
+    native_upper_mm: np.ndarray | None
+    native_union_lower_mm: np.ndarray | None
 
     @property
     def solid_set_mm(self):
-        return np.where(self.inside, 0, self.surface_mm)
+        return np.where(self.inside, 0, self.model_surface_mm)
 
 
 class Geometry:
     def __init__(self, problem, scene, *, mesh_review_band_mm=None, threads=4,
-                 intersection_pair_budget=300_000_000):
+                 intersection_pair_budget=300_000_000, reconciliation=None):
         self.problem = problem
         self.scene = scene
         self.threads = threads
+        require(reconciliation is None or (reconciliation.problem is problem and reconciliation.scene is scene),
+                "geometry", "reçu chargé pour un autre problème ou une autre scène")
+        self.reconciliation = reconciliation
+        self._native_bounds = reconciliation.occupancy if reconciliation else None
+        self._native_surface = None
+        self._native_mesh = None
         self.mesh_review_band_mm = scalar(scene.deflection_mm if mesh_review_band_mm is None
                                           else mesh_review_band_mm, "mesh_review_band_mm")
         self.surfaces = o3d.t.geometry.RaycastingScene(nthreads=threads)
@@ -215,17 +230,31 @@ class Geometry:
                     valid_triangles.append(faces[valid_faces] + offset)
                     offset += len(vertices)
             if valid_triangles:
-                scene_id = triangles_to_scene(self.surfaces, np.concatenate(valid_vertices),
-                                              np.concatenate(valid_triangles))
-                self.geometry_ids[scene_id] = mesh.id
+                if self._native_bounds and self._native_bounds.occurrence == mesh.occurrence:
+                    # Les triangles restent disponibles pour la comparaison de surfaces.
+                    self._native_surface = o3d.t.geometry.RaycastingScene(nthreads=threads)
+                    triangles_to_scene(self._native_surface, np.concatenate(valid_vertices), np.concatenate(valid_triangles))
+                    self._native_mesh = mesh.id
+                else:
+                    scene_id = triangles_to_scene(self.surfaces, np.concatenate(valid_vertices),
+                                                  np.concatenate(valid_triangles))
+                    self.geometry_ids[scene_id] = mesh.id
             self.triangle_count += len(mesh.triangles)
-        require(bool(self.geometry_ids), "geometry", "aucun triangle surfacique exploitable")
+        self._has_model_surfaces = bool(self.geometry_ids)
+        require(self._has_model_surfaces or self._native_surface is not None, "geometry",
+                "aucun triangle surfacique exploitable")
+        if self._native_bounds:
+            require(self._native_surface is not None, "geometry", "occurrence bornée sans triangles de diagnostic")
+            self._native_geometry_id = max(self.geometry_ids, default=-1) + 1
+            self.geometry_ids[self._native_geometry_id] = self._native_mesh
         self.audit_pairs = intersection_pair_budget - remaining
         # Garde de travail du calcul Float32, corroborée localement par les essais.
         # Elle ne certifie ni le moteur d'intersection ni l'écart de tessellation.
         self.numeric_mm = max(1e-6, 32 * np.finfo(np.float32).eps * max(1, float(scale)))
-        self._closed = tuple(part for part in self.components if part.topology == "closed")
-        self._proxies = tuple(sorted((part for part in self.components if part.topology != "closed"),
+        self._closed = tuple(part for part in self.components
+                             if part.topology == "closed" and part.mesh_id != self._native_mesh)
+        self._proxies = tuple(sorted((part for part in self.components
+                                      if part.topology != "closed" and part.mesh_id != self._native_mesh),
                                      key=lambda part: -np.prod(part.high - part.low)))
 
     def service_bounds(self, scenario_id):
@@ -239,11 +268,29 @@ class Geometry:
                 and np.isfinite(points).all() and np.max(np.abs(points)) < np.finfo(np.float32).max / 4,
                 "sample", "lot de points dans la plage Float32 attendu")
         tensor = o3d.core.Tensor(points, dtype=o3d.core.Dtype.Float32)
-        nearest = self.surfaces.compute_closest_points(tensor, nthreads=self.threads)
-        surface = np.linalg.norm(nearest["points"].numpy().astype(float) - points, axis=1)
-        ids = nearest["geometry_ids"].numpy()
-        require(np.all(np.isfinite(surface)) and all(int(key) in self.geometry_ids for key in np.unique(ids)),
-                "sample", "distance ou géométrie Open3D indéterminée")
+        if self._has_model_surfaces:
+            nearest = self.surfaces.compute_closest_points(tensor, nthreads=self.threads)
+            model_surface = np.linalg.norm(nearest["points"].numpy().astype(float) - points, axis=1)
+            ids = nearest["geometry_ids"].numpy()
+            require(np.all(np.isfinite(model_surface)) and all(int(key) in self.geometry_ids for key in np.unique(ids)),
+                    "sample", "distance ou géométrie Open3D indéterminée")
+        else:
+            model_surface = np.full(len(points), np.inf)
+            ids = np.full(len(points), -1)
+        surface = model_surface
+        native_lower = native_upper = None
+        native_union_lower = None
+        if self.reconciliation and self.reconciliation.local_clearances:
+            native_union_lower = np.zeros(len(points))
+            for measured in self.reconciliation.local_clearances:
+                np.maximum(native_union_lower, measured.lower_at(points), out=native_union_lower)
+        if self._native_bounds:
+            native_lower, native_upper = self._native_bounds.sample(points)
+            nearest_native = self._native_surface.compute_closest_points(tensor, nthreads=self.threads)
+            diagnostic = np.linalg.norm(nearest_native["points"].numpy().astype(float) - points, axis=1)
+            require(np.isfinite(diagnostic).all(), "sample", "distance diagnostique Open3D indéterminée")
+            ids = np.where(diagnostic < model_surface, self._native_geometry_id, ids)
+            surface = np.minimum(model_surface, diagnostic)
         inside = np.zeros(len(points), dtype=bool)
         batch_low, batch_high = points.min(axis=0), points.max(axis=0)
         for component in self._closed:
@@ -265,7 +312,8 @@ class Geometry:
             proxy[useful] = np.minimum(proxy[useful], np.linalg.norm(bound[useful], axis=1))
         domain = np.min(np.minimum(points - self.problem.domain_mm[0],
                                    self.problem.domain_mm[1] - points), axis=1)
-        return Samples(points, surface, ids, inside, proxy, domain - self.problem.cable_radius_mm)
+        return Samples(points, surface, ids, inside, proxy, domain - self.problem.cable_radius_mm,
+                       model_surface, native_lower, native_upper, native_union_lower)
 
     def classify(self, samples, scenario_id, coverage_mm=0):
         """Couvre des boules de rayon coverage_mm autour des échantillons."""
@@ -288,6 +336,17 @@ class Geometry:
         slacks = ((SOLID, mesh_slack - mesh_guard), (PROXY, proxy_slack - mesh_guard),
                   (SERVICE, service_slack - self.numeric_mm),
                   (DOMAIN, samples.domain_slack_mm - self.numeric_mm))
+        if samples.native_lower_mm is not None:
+            blocked |= ((samples.native_upper_mm + self.numeric_mm + coverage_mm < margin).astype(np.uint8) * SOLID)
+            slacks += ((NATIVE_BOUND, samples.native_lower_mm - margin - self.numeric_mm),)
+        if samples.native_union_lower_mm is not None:
+            native_slack = samples.native_union_lower_mm - margin - self.numeric_mm
+            native_free = native_slack > coverage_mm
+            # La borne de l'union native couvre aussi les occurrences dont le
+            # maillage est indéterminé, sur la seule région prouvée par cette borne.
+            blocked[native_free] &= SERVICE | DOMAIN
+            slacks = tuple((code, np.where(native_free, native_slack, slack))
+                           if code in (SOLID, PROXY, NATIVE_BOUND) else (code, slack) for code, slack in slacks)
         undecided = np.zeros(len(samples.points), dtype=np.uint8)
         for code, slack in slacks:
             undecided[slack <= coverage_mm] |= code
@@ -304,7 +363,46 @@ class Geometry:
                            self.geometry_ids[int(samples.geometry_id[0])], bool(samples.inside[0]),
                            float(samples.solid_set_mm[0]), float(samples.proxy_mm[0]),
                            {key: float(values[0]) for key, values in service.items()},
-                           float(samples.domain_slack_mm[0]), float(slack[0]))
+                           float(samples.domain_slack_mm[0]), float(slack[0]),
+                           None if samples.native_lower_mm is None else
+                           (float(samples.native_lower_mm[0]), float(samples.native_upper_mm[0])),
+                           None if samples.native_union_lower_mm is None else float(samples.native_union_lower_mm[0]))
+
+    def terminal_query(self, port_id, scenario_id):
+        self._port(port_id)
+        self.problem.scenario(scenario_id)
+        if self.reconciliation is None:
+            return TerminalValidation("UNKNOWN", ("missing_native_terminal_receipt",), (0., math.inf), {})
+        return self.reconciliation.terminals[port_id, scenario_id]
+
+    def _port(self, port_id):
+        for port in self.problem.ports:
+            if port.id == port_id:
+                return port
+        raise ValueError(f"Port inconnu : {port_id}")
+
+    def terminal_join_query(self, port_id, scenario_id, *, straight_mm=None, center_mm=None,
+                            axis=None, sweep_rad=None):
+        """Contrôle depuis la face intérieure, en sens sortant pour chacun des ports."""
+        terminal = self.terminal_query(port_id, scenario_id)
+        if terminal.state != "FREE":
+            return PrimitiveResult(State[terminal.state], terminal.causes, 0)
+        port = self._port(port_id)
+        tip = port.position_mm + port.straight_mm * port.outward_axis
+        if straight_mm is not None:
+            require(center_mm is None and axis is None and sweep_rad is None, "raccord", "une seule primitive attendue")
+            length = scalar(straight_mm, "raccord.straight_mm", positive=True)
+            return self.segment_query(tip, tip + length * port.outward_axis, scenario_id)
+        center = array(center_mm, (3,), "raccord.center_mm")
+        normal = array(axis, (3,), "raccord.axis")
+        u = tip - center
+        radius = np.linalg.norm(u)
+        require(radius >= self.problem.minimum_bend_radius_mm, "raccord", "rayon de courbure insuffisant")
+        require(type(sweep_rad) in (float, int) and 0 < abs(sweep_rad) <= 2 * math.pi,
+                "raccord", "angle de raccord invalide")
+        tangent = np.sign(sweep_rad) * np.cross(normal, u) / radius
+        require(np.allclose(tangent, port.outward_axis, rtol=0, atol=1e-10), "raccord", "tangente non continue")
+        return self.arc_query(center, u, normal, sweep_rad, scenario_id)
 
     def segment_query(self, a_mm, b_mm, scenario_id, *, tolerance_mm=0.025, max_samples=1025):
         a = array(a_mm, (3,), "a_mm")

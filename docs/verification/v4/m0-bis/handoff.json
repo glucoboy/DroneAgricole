@@ -1,0 +1,1843 @@
+{
+  "mission": "M0 bis",
+  "schema": "v4.mission-handoff/1",
+  "status": "READY_M0_BIS",
+  "validation_maturity": "préliminaire",
+  "base_commit": "5cb0713108f5b5aa98bcaa8b8590b6b5ea90208a",
+  "branch": "codex/v4-cartographer-redesign",
+  "verification_id": "T-CARTO-V4-M0-BIS",
+  "configuration": {
+    "id": "prototype_cartographe",
+    "dock": false,
+    "scene": "D.0",
+    "case_id": "A",
+    "level": 1
+  },
+  "input_refs": {
+    "m0": {
+      "path": "docs/verification/v4/m0/handoff.json",
+      "sha256": "7346b0b38d3696f4b3f63858a44dfcf388d4373966719fec34a5b6b2a168039a",
+      "bytes": 20736
+    },
+    "p0c_bis_handoff": {
+      "path": "docs/verification/v4/p0-c-bis/handoff.json",
+      "sha256": "1c4a32281358fda1bf816a4ae2e488410c169042b577cdd92fa8dae309adae4f",
+      "bytes": 8815
+    },
+    "solver_payload": [
+      {
+        "path": "docs/verification/v4/p0-c-bis/case-a.json",
+        "sha256": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "bytes": 11845
+      },
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/extract.json",
+        "sha256": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "bytes": 10727
+      },
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/solver-scene.npz",
+        "sha256": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "bytes": 19569868
+      }
+    ],
+    "native_root_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+    "d0_closure": {
+      "path": "docs/verification/v3/d0/source_closure.json",
+      "sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c"
+    },
+    "p0c_bis_seal": {
+      "path": ".runtime/v4/evaluation/p0-c-bis/seal.json",
+      "sha256": "28f28c4cf896ec9d69a11fb9ec7309ddc2f072a6576b9526bee7f9d5bbbae608",
+      "bytes": 298492
+    },
+    "environment": {
+      "path": "docs/verification/v4/p0-b/environment.json",
+      "sha256": "ee08cca655ada9c4c197bf826d492ac74e98990f7f0777de3fb71325760ac234",
+      "bytes": 17417
+    }
+  },
+  "environment": {
+    "solver": {
+      "python": "3.12.13",
+      "arch": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "open3d": "0.20.0",
+      "installed_distributions": 60,
+      "lock_sha256": "c86aba22de70633a96b8548e3382aa3b15088d62e226f3a3b10c1bc645281711"
+    },
+    "native": {
+      "python": "3.11.14",
+      "FreeCAD": [
+        "1",
+        "1",
+        "3",
+        "20260725 (Git shallow)",
+        "Unknown",
+        "2026/07/25 04:52:02",
+        "grafted,grafted",
+        "145529fe741292ff0b3977a01195bf0247425794"
+      ],
+      "OCCT": "7.8.1"
+    }
+  },
+  "source_preservation": {
+    "initial_git": "Branche V4 propre et HEAD identique au commit M0 attendu.",
+    "active_files_hashes_unchanged": 150,
+    "copy_files_hashes_unchanged": 150,
+    "closed_documents": 137,
+    "sealed_payload_verified": true,
+    "reserved_evaluation_geometry_read": false,
+    "historical_m0_inputs_verified": true,
+    "diff_check": "pass"
+  },
+  "occupancy": {
+    "identity": {
+      "mesh": "o21",
+      "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P75_Cadre/ResultatPassagesReprise",
+      "definition": "hardware/mecanique/cartographe/pieces/fabriquees/P75_Guide_Avionique_Prototype.FCStd#ResultatPassagesReprise",
+      "world_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "brep_sha256": "633af58ece606e55414ddf634cd80d72ff3f02294090c88ed6c1dfa95f3005ee"
+    },
+    "cause_observed": "BRep valide avec une coque fermée. Le maillage scellé et les deux réexports conservent trois arêtes à une face et trois à quatre faces. Aucun triangle dupliqué ou dégénéré dans l’archive originale. La part respective de la tessellation et de l’arrondi Float32 reste indéterminée pour les réexports archivés.",
+    "native_solids": [
+      {
+        "valid": true,
+        "volume_mm3": 76351.21140602844,
+        "surface_area_mm2": 88833.56561243681,
+        "shells": [
+          {
+            "closed": true,
+            "faces": 1059,
+            "orientation": "Forward"
+          }
+        ]
+      }
+    ],
+    "original": {
+      "vertices": 70964,
+      "unique_vertices": 70964,
+      "triangles": 142229,
+      "edge_face_counts": {
+        "1": 3,
+        "2": 213336,
+        "4": 3
+      },
+      "bad_edges": 6,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "surface_area_mm2": 88827.73583222169,
+      "signed_mesh_volume_mm3": 76313.44742732744,
+      "aabb_mm": [
+        [
+          -131.49952697753906,
+          -117.93812561035156,
+          27.67652702331543
+        ],
+        [
+          131.5,
+          117.93812561035156,
+          173.81370544433594
+        ]
+      ]
+    },
+    "reexports": [
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/occupancy-shells-0.05.npz",
+        "sha256": "b9df272ad30a4019c93295400e11e3a13e9fe25d31abf4698930ae9c81a9f119",
+        "bytes": 1056268,
+        "deflection_mm": 0.05,
+        "mesh_statistics": {
+          "vertices": 70432,
+          "unique_vertices": 70432,
+          "triangles": 141165,
+          "edge_face_counts": {
+            "1": 3,
+            "2": 211740,
+            "4": 3
+          },
+          "bad_edges": 6,
+          "degenerate_triangles": 1,
+          "duplicate_triangles": 0,
+          "surface_area_mm2": 88829.16648441536,
+          "signed_mesh_volume_mm3": 76311.02850087402
+        }
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/occupancy-shells-0.025.npz",
+        "sha256": "acbbceed6f64e3736d9cdc1244798774957495cf6b00980b564c34631a9eca79",
+        "bytes": 1071951,
+        "deflection_mm": 0.025,
+        "mesh_statistics": {
+          "vertices": 71343,
+          "unique_vertices": 71343,
+          "triangles": 142987,
+          "edge_face_counts": {
+            "1": 3,
+            "2": 214473,
+            "4": 3
+          },
+          "bad_edges": 6,
+          "degenerate_triangles": 1,
+          "duplicate_triangles": 0,
+          "surface_area_mm2": 88829.37103037843,
+          "signed_mesh_volume_mm3": 76313.75645680095
+        }
+      }
+    ],
+    "method": "AABB tolérancées des faces BRep, composantes à six voisins et isInside par solide, puis union OR. EDT minorée par la demi-diagonale, l’écart au centre et le bord du halo. Un centre de matière prouvé majore la distance à la matière. Triangle de diagnostic distinct.",
+    "partition": {
+      "archive": "occupancy-bounds.npz",
+      "archive_sha256": "8a451032192e187d3fbdfd310c1da3f66bd468bd1d1c6b0401f2c3182fdd817b",
+      "archive_bytes": 9067,
+      "lower_mm": [
+        37.5,
+        -60.5,
+        95.5
+      ],
+      "upper_mm": [
+        85.5,
+        -2.5,
+        154.5
+      ],
+      "step_mm": 0.5,
+      "shape_xyz": [
+        96,
+        116,
+        118
+      ],
+      "rounding_guard_mm": 1e-06,
+      "outside_cells": 1181513,
+      "inside_cells": 16642,
+      "unknown_boundary_cells": 115893,
+      "solids": [
+        {
+          "components_without_boundary": 13,
+          "inside_component_count": 8,
+          "boundary_candidate_cells": 115893,
+          "inside_cells": 16642
+        }
+      ]
+    },
+    "queries": {
+      "within_partition": 49,
+      "outside_partition": 41,
+      "contradictions": 0,
+      "groups": [
+        "matière",
+        "extérieur",
+        "deux côtés des défauts",
+        "passages étroits",
+        "pointes"
+      ]
+    }
+  },
+  "terminals": {
+    "model": "oriented_flat_cylinder",
+    "constructor_source": {
+      "code": "Cables 0.3.7 ArchCable.makePipeShell, profil circulaire, solid=True",
+      "sha256_archCable_py": "964709f67b10530c7e01d373964a06c7ef4d4d85dbb5c561642ca5072c4630d2"
+    },
+    "tolerances": {
+      "distance_mm": 1e-06,
+      "volume_mm3": 1e-09,
+      "position_mm": 1e-05
+    },
+    "measurements": [
+      {
+        "port_id": "CA01_J508",
+        "position_mm": [
+          65.0,
+          -16.0,
+          103.0
+        ],
+        "outward_axis": [
+          0.42562826537937437,
+          -0.681005224606999,
+          0.595879571531124
+        ],
+        "tip_mm": [
+          67.12814132689687,
+          -19.405026123034993,
+          105.97939785765561
+        ],
+        "straight_mm": 5,
+        "radius_mm": 1.2,
+        "axis_solids": {
+          "set_mm": 3.179701243827787,
+          "nearest": {
+            "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/CA01/ComposantsKiCad",
+            "solid_index": 118,
+            "query_point_mm": [
+              65.0,
+              -16.0,
+              103.0
+            ],
+            "obstacle_point_mm": [
+              61.870000000000005,
+              -16.0,
+              103.56
+            ],
+            "longitudinal_mm": 0.0
+          },
+          "lower_bound_mm": 3.179700243827787,
+          "upper_bound_mm": 3.179702243827787,
+          "excluded_aabb_lower_bound_mm": 15.0,
+          "min_certified_over_excluded": true
+        },
+        "cylinder_solids": {
+          "set_mm": 2.0531140622250765,
+          "nearest": {
+            "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/CA01/ComposantsKiCad",
+            "solid_index": 118,
+            "query_point_mm": [
+              63.9164473556621,
+              -16.33187506029524,
+              103.39468039133251
+            ],
+            "obstacle_point_mm": [
+              61.870000000000005,
+              -16.33187506029524,
+              103.56
+            ],
+            "longitudinal_mm": 1.6375789613221059e-15
+          },
+          "lower_bound_mm": 2.0531130622250764,
+          "upper_bound_mm": 2.0531150622250767,
+          "excluded_aabb_lower_bound_mm": 14.036311434033834,
+          "min_certified_over_excluded": true,
+          "intersections": [],
+          "intersection_volume_max_mm3": 0.0
+        },
+        "native_sweep": {
+          "solid_count": 1,
+          "face_types": [
+            "Part::GeomCylinder",
+            "Part::GeomPlane",
+            "Part::GeomPlane"
+          ],
+          "volume_mm3": 22.61946710584637
+        },
+        "domain": {
+          "state": "FREE",
+          "bounds_mm": [
+            [
+              63.91412227447903,
+              -20.283760390628718,
+              102.03631143403383
+            ],
+            [
+              68.21401905241784,
+              -15.121265732406277,
+              106.94308642362178
+            ]
+          ],
+          "clearance_mm": 4.036311434033834
+        },
+        "scenarios": {
+          "nominal": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "FREE",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 28.481302569024564,
+                "cylinder_mm": 27.343848112180442,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 28.333106026334235,
+                "cylinder_mm": 27.198531097521794,
+                "intersection_mm3": 0.0
+              }
+            }
+          },
+          "sensibilite": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "FREE",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 28.481302569024564,
+                "cylinder_mm": 27.343848112180442,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 28.333106026334235,
+                "cylinder_mm": 27.198531097521794,
+                "intersection_mm3": 0.0
+              }
+            }
+          },
+          "contraignant": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "FREE",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 28.481302569024564,
+                "cylinder_mm": 27.343848112180442,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 28.333106026334235,
+                "cylinder_mm": 27.198531097521794,
+                "intersection_mm3": 0.0
+              }
+            }
+          }
+        }
+      },
+      {
+        "port_id": "HOLYBRO_AD_IO",
+        "position_mm": [
+          45.825,
+          -10.5,
+          135.5
+        ],
+        "outward_axis": [
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "tip_mm": [
+          45.825,
+          -10.5,
+          138.0
+        ],
+        "straight_mm": 2.5,
+        "radius_mm": 1.2,
+        "axis_solids": {
+          "set_mm": 1.2409926987181412,
+          "nearest": {
+            "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+            "solid_index": 1051,
+            "query_point_mm": [
+              45.825,
+              -10.5,
+              135.5
+            ],
+            "obstacle_point_mm": [
+              46.150000762878314,
+              -10.5,
+              134.3023199999999
+            ],
+            "longitudinal_mm": 0.0
+          },
+          "lower_bound_mm": 1.2409916987181413,
+          "upper_bound_mm": 1.2409936987181411,
+          "excluded_aabb_lower_bound_mm": 15.145642984740617,
+          "min_certified_over_excluded": true
+        },
+        "cylinder_solids": {
+          "set_mm": 1.197679999998087,
+          "nearest": {
+            "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+            "solid_index": 1051,
+            "query_point_mm": [
+              46.55000076287831,
+              -9.543771003458968,
+              135.5
+            ],
+            "obstacle_point_mm": [
+              46.55000076287831,
+              -9.543771003458968,
+              134.3023200000019
+            ],
+            "longitudinal_mm": 0.0
+          },
+          "lower_bound_mm": 1.197678999998087,
+          "upper_bound_mm": 1.1976809999980869,
+          "excluded_aabb_lower_bound_mm": 14.146960711105883,
+          "min_certified_over_excluded": true,
+          "intersections": [],
+          "intersection_volume_max_mm3": 0.0
+        },
+        "native_sweep": {
+          "solid_count": 1,
+          "face_types": [
+            "Part::GeomCylinder",
+            "Part::GeomPlane",
+            "Part::GeomPlane"
+          ],
+          "volume_mm3": 11.309733552923273
+        },
+        "domain": {
+          "state": "FREE",
+          "bounds_mm": [
+            [
+              44.625,
+              -11.7,
+              135.5
+            ],
+            [
+              47.025000000000006,
+              -9.3,
+              138.0
+            ]
+          ],
+          "clearance_mm": 4.300000000000001
+        },
+        "scenarios": {
+          "nominal": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "BLOCKED",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 5.0267409919350285,
+                "cylinder_mm": 3.8267409919350253,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 5.37174319937206,
+                "cylinder_mm": 4.171743199372062,
+                "intersection_mm3": 0.0
+              }
+            }
+          },
+          "sensibilite": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "BLOCKED",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 5.0267409919350285,
+                "cylinder_mm": 3.8267409919350253,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 5.37174319937206,
+                "cylinder_mm": 4.171743199372062,
+                "intersection_mm3": 0.0
+              }
+            }
+          },
+          "contraignant": {
+            "state": "FREE",
+            "required_solid_mm": 0.1,
+            "required_service_mm": 1,
+            "axis_capsule_solid_state": "BLOCKED",
+            "services": {
+              "CAN1-52.85": {
+                "state": "FREE",
+                "axis_mm": 5.0267409919350285,
+                "cylinder_mm": 3.8267409919350253,
+                "intersection_mm3": 0.0
+              },
+              "CAN1-53.2": {
+                "state": "FREE",
+                "axis_mm": 5.37174319937206,
+                "cylinder_mm": 4.171743199372062,
+                "intersection_mm3": 0.0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "local_clearances": [
+      {
+        "id": "port-1-continuation",
+        "a_mm": [
+          67.12814132689687,
+          -19.405026123034993,
+          105.97939785765561
+        ],
+        "b_mm": [
+          67.55376959227624,
+          -20.086031347641992,
+          106.57527742918674
+        ],
+        "lower_mm": 5.655684337220212
+      },
+      {
+        "id": "port-2-continuation",
+        "a_mm": [
+          45.825,
+          -10.5,
+          138.0
+        ],
+        "b_mm": [
+          45.825,
+          -10.5,
+          139.0
+        ],
+        "lower_mm": 3.7119341931670706
+      }
+    ],
+    "junction": "Disque commun et tangente sortante de chaque port. Le cylindre fixe se termine à la pointe. L’amorce capsule de 1 mm démarre à la pointe et passe dans les trois scénarios. Rayon de cintrage minimal 5 mm et garde continue pour la primitive suivante.",
+    "native_1mm_axis_checks": [
+      {
+        "id": "port-1-continuation",
+        "solid_mm": 5.655685337220212,
+        "service_mm": {
+          "nominal": 28.030045016617727,
+          "sensibilite": 28.030045016617727,
+          "contraignant": 28.030045016617727
+        }
+      },
+      {
+        "id": "port-2-continuation",
+        "solid_mm": 3.7119351931670708,
+        "service_mm": {
+          "nominal": 5.0267409919350285,
+          "sensibilite": 5.0267409919350285,
+          "contraignant": 5.0267409919350285
+        }
+      }
+    ]
+  },
+  "grids": {
+    "before": [
+      {
+        "resolution_mm": 1.0,
+        "shape_xyz": [
+          43,
+          53,
+          54
+        ],
+        "cells": 123066,
+        "half_diagonal_mm": 0.8660254037844386,
+        "seconds": 1.516595099994447,
+        "array_bytes": 6031434,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 113482,
+              "FREE": 0,
+              "BLOCKED": 9584
+            },
+            "center_state": {
+              "UNKNOWN": 84165,
+              "FREE": 0,
+              "BLOCKED": 38901
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 113598,
+              "FREE": 0,
+              "BLOCKED": 9468
+            },
+            "center_state": {
+              "UNKNOWN": 84285,
+              "FREE": 0,
+              "BLOCKED": 38781
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 113308,
+              "FREE": 0,
+              "BLOCKED": 9758
+            },
+            "center_state": {
+              "UNKNOWN": 83985,
+              "FREE": 0,
+              "BLOCKED": 39081
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      },
+      {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          86,
+          106,
+          108
+        ],
+        "cells": 984528,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 1.8065614000079222,
+        "array_bytes": 48244272,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 714509,
+              "FREE": 0,
+              "BLOCKED": 270019
+            },
+            "center_state": {
+              "UNKNOWN": 673003,
+              "FREE": 0,
+              "BLOCKED": 311525
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 715485,
+              "FREE": 0,
+              "BLOCKED": 269043
+            },
+            "center_state": {
+              "UNKNOWN": 674147,
+              "FREE": 0,
+              "BLOCKED": 310381
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 713045,
+              "FREE": 0,
+              "BLOCKED": 271483
+            },
+            "center_state": {
+              "UNKNOWN": 671287,
+              "FREE": 0,
+              "BLOCKED": 313241
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      }
+    ],
+    "partition_only": [
+      {
+        "resolution_mm": 1.0,
+        "shape_xyz": [
+          43,
+          53,
+          54
+        ],
+        "cells": 123066,
+        "half_diagonal_mm": 0.8660254037844386,
+        "seconds": 1.6158359999535605,
+        "array_bytes": 6031434,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 112934,
+              "FREE": 0,
+              "BLOCKED": 10132
+            },
+            "center_state": {
+              "UNKNOWN": 89172,
+              "FREE": 0,
+              "BLOCKED": 33894
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 113050,
+              "FREE": 0,
+              "BLOCKED": 10016
+            },
+            "center_state": {
+              "UNKNOWN": 89292,
+              "FREE": 0,
+              "BLOCKED": 33774
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 112760,
+              "FREE": 0,
+              "BLOCKED": 10306
+            },
+            "center_state": {
+              "UNKNOWN": 88992,
+              "FREE": 0,
+              "BLOCKED": 34074
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      },
+      {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          86,
+          106,
+          108
+        ],
+        "cells": 984528,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 3.0392577000311576,
+        "array_bytes": 48244272,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 742510,
+              "FREE": 0,
+              "BLOCKED": 242018
+            },
+            "center_state": {
+              "UNKNOWN": 701045,
+              "FREE": 0,
+              "BLOCKED": 283483
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 743486,
+              "FREE": 0,
+              "BLOCKED": 241042
+            },
+            "center_state": {
+              "UNKNOWN": 702189,
+              "FREE": 0,
+              "BLOCKED": 282339
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 741046,
+              "FREE": 0,
+              "BLOCKED": 243482
+            },
+            "center_state": {
+              "UNKNOWN": 699329,
+              "FREE": 0,
+              "BLOCKED": 285199
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "resolution_mm": 1.0,
+        "shape_xyz": [
+          43,
+          53,
+          54
+        ],
+        "cells": 123066,
+        "half_diagonal_mm": 0.8660254037844386,
+        "seconds": 1.460356800002046,
+        "array_bytes": 6031434,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 112696,
+              "FREE": 238,
+              "BLOCKED": 10132
+            },
+            "center_state": {
+              "UNKNOWN": 88695,
+              "FREE": 477,
+              "BLOCKED": 33894
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 112812,
+              "FREE": 238,
+              "BLOCKED": 10016
+            },
+            "center_state": {
+              "UNKNOWN": 88815,
+              "FREE": 477,
+              "BLOCKED": 33774
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 112522,
+              "FREE": 238,
+              "BLOCKED": 10306
+            },
+            "center_state": {
+              "UNKNOWN": 88515,
+              "FREE": 477,
+              "BLOCKED": 34074
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      },
+      {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          86,
+          106,
+          108
+        ],
+        "cells": 984528,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 3.341782899980899,
+        "array_bytes": 48244272,
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 739739,
+              "FREE": 2771,
+              "BLOCKED": 242018
+            },
+            "center_state": {
+              "UNKNOWN": 697170,
+              "FREE": 3875,
+              "BLOCKED": 283483
+            }
+          },
+          "sensibilite": {
+            "state": {
+              "UNKNOWN": 740715,
+              "FREE": 2771,
+              "BLOCKED": 241042
+            },
+            "center_state": {
+              "UNKNOWN": 698314,
+              "FREE": 3875,
+              "BLOCKED": 282339
+            }
+          },
+          "contraignant": {
+            "state": {
+              "UNKNOWN": 738275,
+              "FREE": 2771,
+              "BLOCKED": 243482
+            },
+            "center_state": {
+              "UNKNOWN": 695454,
+              "FREE": 3875,
+              "BLOCKED": 285199
+            }
+          }
+        },
+        "scenario_monotonicity": [
+          {
+            "from": "nominal",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "nominal",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          },
+          {
+            "from": "sensibilite",
+            "to": "contraignant",
+            "violations": {
+              "service_distance": 0,
+              "state_free": 0,
+              "state_blocked": 0,
+              "center_state_free": 0,
+              "center_state_blocked": 0
+            }
+          }
+        ]
+      }
+    ],
+    "nominal_causes_by_mask": [
+      {
+        "resolution_mm": 1.0,
+        "before": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 35412,
+              "service": 955,
+              "domain": 25722,
+              "unresolved_mesh_interior": 113482,
+              "unresolved_native_distance_bound": 0
+            },
+            "BLOCKED": {
+              "solid": 8844,
+              "service": 1036,
+              "domain": 0,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 2357,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 84165,
+              "unresolved_native_distance_bound": 0
+            },
+            "BLOCKED": {
+              "solid": 27945,
+              "service": 1412,
+              "domain": 14334,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        },
+        "partition_only": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 20330,
+              "service": 955,
+              "domain": 25601,
+              "unresolved_mesh_interior": 112934,
+              "unresolved_native_distance_bound": 37731
+            },
+            "BLOCKED": {
+              "solid": 9392,
+              "service": 1036,
+              "domain": 0,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 2139,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 89172,
+              "unresolved_native_distance_bound": 21634
+            },
+            "BLOCKED": {
+              "solid": 21344,
+              "service": 1412,
+              "domain": 14334,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        },
+        "after": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 20330,
+              "service": 955,
+              "domain": 25601,
+              "unresolved_mesh_interior": 112696,
+              "unresolved_native_distance_bound": 37731
+            },
+            "BLOCKED": {
+              "solid": 9392,
+              "service": 1036,
+              "domain": 0,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 2139,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 88695,
+              "unresolved_native_distance_bound": 21634
+            },
+            "BLOCKED": {
+              "solid": 21344,
+              "service": 1412,
+              "domain": 14334,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        }
+      },
+      {
+        "resolution_mm": 0.5,
+        "before": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 121154,
+              "service": 4097,
+              "domain": 41178,
+              "unresolved_mesh_interior": 714509,
+              "unresolved_native_distance_bound": 0
+            },
+            "BLOCKED": {
+              "solid": 176092,
+              "service": 9592,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 33003,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 673003,
+              "unresolved_native_distance_bound": 0
+            },
+            "BLOCKED": {
+              "solid": 222943,
+              "service": 12172,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        },
+        "partition_only": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 73914,
+              "service": 4097,
+              "domain": 43428,
+              "unresolved_mesh_interior": 742510,
+              "unresolved_native_distance_bound": 177254
+            },
+            "BLOCKED": {
+              "solid": 138550,
+              "service": 9592,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 14749,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 701045,
+              "unresolved_native_distance_bound": 133555
+            },
+            "BLOCKED": {
+              "solid": 186245,
+              "service": 12172,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        },
+        "after": {
+          "state": {
+            "UNKNOWN": {
+              "solid": 73914,
+              "service": 4097,
+              "domain": 43428,
+              "unresolved_mesh_interior": 739739,
+              "unresolved_native_distance_bound": 177254
+            },
+            "BLOCKED": {
+              "solid": 138550,
+              "service": 9592,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          },
+          "center_state": {
+            "UNKNOWN": {
+              "solid": 14749,
+              "service": 0,
+              "domain": 0,
+              "unresolved_mesh_interior": 697170,
+              "unresolved_native_distance_bound": 133555
+            },
+            "BLOCKED": {
+              "solid": 186245,
+              "service": 12172,
+              "domain": 114672,
+              "unresolved_mesh_interior": 0,
+              "unresolved_native_distance_bound": 0
+            }
+          }
+        }
+      }
+    ],
+    "all_scenario_causes_ref": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/summary.json",
+      "sha256": "4e0d35c8a051e7a30d3a0778716c5d945418f340a6c7ea43ec4422f506608f5d",
+      "bytes": 58558
+    },
+    "local_lifts_only_from_unknown": true,
+    "remaining_proxies": {
+      "at_CA01_tip": [
+        "o11",
+        "o10",
+        "o16"
+      ],
+      "at_AD_IO_tip": [
+        "o11",
+        "o17",
+        "o16"
+      ],
+      "on_nominal_unknown_centers_1mm_nonexclusive": {
+        "o16": 84876,
+        "o17": 48469,
+        "o11": 46268,
+        "o9": 39706,
+        "o10": 34076,
+        "o12": 32798,
+        "o4": 2020
+      }
+    },
+    "connectivity": [
+      {
+        "resolution_mm": 1.0,
+        "same_in_every_scenario": true,
+        "nominal": {
+          "state": {
+            "components": 2,
+            "largest_component_centers": 215,
+            "search_radius_mm": 2,
+            "max_links_per_tip": 12,
+            "ports": {
+              "CA01_J508": {
+                "nearby_centers": 35,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  2
+                ],
+                "reachable_centers_in_graph": 215
+              },
+              "HOLYBRO_AD_IO": {
+                "nearby_centers": 21,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  1
+                ],
+                "reachable_centers_in_graph": 23
+              }
+            },
+            "shared_components": []
+          },
+          "center_state": {
+            "components": 2,
+            "largest_component_centers": 404,
+            "search_radius_mm": 2,
+            "max_links_per_tip": 12,
+            "ports": {
+              "CA01_J508": {
+                "nearby_centers": 35,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  2
+                ],
+                "reachable_centers_in_graph": 404
+              },
+              "HOLYBRO_AD_IO": {
+                "nearby_centers": 32,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  1
+                ],
+                "reachable_centers_in_graph": 73
+              }
+            },
+            "shared_components": []
+          }
+        }
+      },
+      {
+        "resolution_mm": 0.5,
+        "same_in_every_scenario": true,
+        "nominal": {
+          "state": {
+            "components": 2,
+            "largest_component_centers": 2419,
+            "search_radius_mm": 2,
+            "max_links_per_tip": 12,
+            "ports": {
+              "CA01_J508": {
+                "nearby_centers": 268,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  2
+                ],
+                "reachable_centers_in_graph": 2419
+              },
+              "HOLYBRO_AD_IO": {
+                "nearby_centers": 264,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  1
+                ],
+                "reachable_centers_in_graph": 352
+              }
+            },
+            "shared_components": []
+          },
+          "center_state": {
+            "components": 2,
+            "largest_component_centers": 3255,
+            "search_radius_mm": 2,
+            "max_links_per_tip": 12,
+            "ports": {
+              "CA01_J508": {
+                "nearby_centers": 268,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  2
+                ],
+                "reachable_centers_in_graph": 3255
+              },
+              "HOLYBRO_AD_IO": {
+                "nearby_centers": 276,
+                "capsule_links_tested": {
+                  "UNKNOWN": 0,
+                  "FREE": 12,
+                  "BLOCKED": 0
+                },
+                "components_reached": [
+                  1
+                ],
+                "reachable_centers_in_graph": 620
+              }
+            },
+            "shared_components": []
+          }
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "query_sha256": "f2630da462e225f2ccd6b72c0c4d3a9479b515593e8b9842692e5be85c4ededd",
+    "native_receipt_sha256": "f554a900e91cb9378d5ab489163fc9b224c13e508f2ea7f962cb330ab399b1bc",
+    "count": 39,
+    "independent_of_local_bounds": 37,
+    "surface_delta_sample_max_abs_mm": 0.0023300019985460535,
+    "surface_delta_envelope_mm": [
+      -0.010665416717529297,
+      0.002993048634380102
+    ],
+    "comparison_half_step_max_mm": 0.01,
+    "false_free": [],
+    "false_blocked": [],
+    "service_delta_sample_max_abs_mm": 0.0,
+    "sha256": "5e05147d15b2e52841deb3f3e5de9223dafb449ab088dee6933dd4f86a5b8392",
+    "holdout_scenario_pairs": 111,
+    "holdout_model_native": {
+      "FREE_FREE": 21,
+      "BLOCKED_BLOCKED": 57,
+      "UNKNOWN_FREE": 12,
+      "UNKNOWN_BLOCKED": 21
+    },
+    "geometric_quantities": "Les écarts de surface mettent en regard la surface maillée échantillonnée et la frontière BRep. Les états comparent les mêmes gardes de capsule et sont distincts des mesures de volume terminal."
+  },
+  "performance": {
+    "native_first_pass": {
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/native-process.json",
+        "sha256": "ca92804edf4a468d1c5fd6db583b33a76be90c8f4823c255b6f0581e4371e5d0",
+        "bytes": 375
+      },
+      "outcome": "Erreur de sérialisation Float32 après les deux réexports et la partition, aucun reçu natif finalisé."
+    },
+    "native_final": {
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry-process.json",
+        "sha256": "3a44299c61ccb20ff899ff67eaec7847fb9bc27333bca0891949429dc6447e99",
+        "bytes": 692
+      },
+      "seconds": 110.72076320002088,
+      "peak_working_set_bytes": 1530253312,
+      "reexports_reused": 2
+    },
+    "solver": {
+      "baseline_replay_seconds": 12.148210000013933,
+      "corrected_seconds": 15.470179199997801,
+      "total_seconds": 28.240359499992337,
+      "peak_working_set_bytes": 557170688,
+      "peak_source": "Processus Python effectif, mesure Windows; le lanceur du venv est un processus distinct."
+    },
+    "limits": {
+      "solver_seconds": 720,
+      "solver_process_bytes": 4294967296,
+      "centres": 1500000,
+      "grid_storage_bytes": 268435456,
+      "segment_samples": 1025,
+      "native_seconds": 360,
+      "native_process_bytes": 4294967296,
+      "targeted_reexports": 2,
+      "native_diagnostic_passes": 2,
+      "native_query_limit": 64
+    }
+  },
+  "validation": {
+    "solver_unittest": {
+      "passed": 21,
+      "m0": 16,
+      "m0_bis": 5,
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/tests-solver.log",
+        "sha256": "22fcd77ff51f578e0a6db3737d69cde21e915200e580a6153e33fb043d344f8f",
+        "bytes": 3654
+      }
+    },
+    "freecad_unittest": {
+      "passed": 6,
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/tests-native.log",
+        "sha256": "392b15850ef99f717fb48d667641e5500480ef3b099a520f95b125c7256e2fdc",
+        "bytes": 1191
+      }
+    },
+    "p0b_regressions": {
+      "passed": 6,
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/p0b-smoke.json",
+        "sha256": "aff35e030ec6a5a94dbc5d9afbc7a2b7ef73ba529d423ae5d4feedc71756aa26",
+        "bytes": 5839
+      }
+    },
+    "t0": {
+      "schemas": 5,
+      "exit_code": 0,
+      "receipt": {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/t0-check.json",
+        "sha256": "3986b0fdaa81552e95f93a16828b40d9aab6da0b239de61b013ab8364740a0f0",
+        "bytes": 193
+      }
+    },
+    "independent_review": {
+      "verdict": "favorable",
+      "scope": "A / D.0 / niveau 1, relecture du reçu OCCT, recomptage des NPZ, maîtrise des faux FREE/BLOCKED, recalcul des minorants locaux et des composantes, vérification des empreintes et des six coupes.",
+      "countertests": "Tests indépendants FreeCAD et solveur sur cavité, seuils et intersection du terminal, obstacle mince dès le raccord C1 et contrôle du rayon.",
+      "native_reopen": "Reçu groupé relu. Les tests indépendants n’ouvrent aucun nouveau processus D.0."
+    }
+  },
+  "outputs": {
+    "native_queries": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/native-queries.json",
+      "sha256": "f2630da462e225f2ccd6b72c0c4d3a9479b515593e8b9842692e5be85c4ededd",
+      "bytes": 4879
+    },
+    "native_receipt": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/native-results.json",
+      "sha256": "f554a900e91cb9378d5ab489163fc9b224c13e508f2ea7f962cb330ab399b1bc",
+      "bytes": 150007
+    },
+    "partition": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/occupancy-bounds.npz",
+      "sha256": "8a451032192e187d3fbdfd310c1da3f66bd468bd1d1c6b0401f2c3182fdd817b",
+      "bytes": 9067
+    },
+    "partition_only_solver": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/solver/summary.json",
+      "sha256": "d6727fe2ec7ef3818880c5a7313b984c144b869a50ba76949a4f09ae5e99bbf2",
+      "bytes": 69170
+    },
+    "solver": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/summary.json",
+      "sha256": "4e0d35c8a051e7a30d3a0778716c5d945418f340a6c7ea43ec4422f506608f5d",
+      "bytes": 58558
+    },
+    "comparison": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/comparison.json",
+      "sha256": "5e05147d15b2e52841deb3f3e5de9223dafb449ab088dee6933dd4f86a5b8392",
+      "bytes": 136260
+    },
+    "grids": [
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/before/grid-1.npz",
+        "sha256": "34fefd29c0c0eadd5f7c0932771bcb30bdffaeceab80e185d49cfdc636d5df52",
+        "bytes": 971567
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/before/grid-0.5.npz",
+        "sha256": "e720af16d94352e50faf710b69918c22fac81df382a92271d74a796cd1e749f1",
+        "bytes": 7839703
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/grid-1.npz",
+        "sha256": "59dcdef8994a6bb6eb1ef7ff7b7335c41e4a2e907bdca49c1d6bb9d43eb988d5",
+        "bytes": 975329
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/grid-0.5.npz",
+        "sha256": "e8de16db051d31e469335aff56f27661f5f7f90b54b9d929cebae3caa5ed188e",
+        "bytes": 7857330
+      }
+    ],
+    "views": [
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/apres-coupe-xy.svg",
+        "sha256": "7c5056eeda8e3c219edf2bc3b2d7a1ffd8fa53f1f4e5099c9d0f743e90dcc30b",
+        "bytes": 27660
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/apres-coupe-xz.svg",
+        "sha256": "b6858e912d301f654481b4a7d942d086fe52cb9318d34e09ac093a10ac8303b9",
+        "bytes": 28489
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/apres-coupe-yz.svg",
+        "sha256": "b18de1797a5be0eed403f8894687d5986cd0d43709c47b8a0c0f06cb702831e8",
+        "bytes": 26274
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/avant-coupe-xy.svg",
+        "sha256": "07ee9cd0ca61361daa7733034f30e0ff93979e0f1373b95139b742d8e08e7786",
+        "bytes": 34368
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/avant-coupe-xz.svg",
+        "sha256": "71daf94a4b396a0b90c34968b713c778ceb272f2a0b20451e7ba7b47cc2e2100",
+        "bytes": 30370
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/avant-coupe-yz.svg",
+        "sha256": "a61676c0433115a6bc5e5093921c2622dbeb67fdbc0c8e575e9a898721d7024b",
+        "bytes": 26851
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/views/terminal-ad-io.svg",
+        "sha256": "6f9de20440f48a0ecae825b9529dca4ab2d7552ae521f63f5dd789092b393809",
+        "bytes": 3878
+      }
+    ],
+    "t0": [
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/run_request.json",
+        "sha256": "0cac18ee51f9ebf65864cecd0bf8c4f2d1f3e7bb7324c7c89c06e51921f1fe82",
+        "bytes": 2658
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/events.jsonl",
+        "sha256": "0e9ade6726101e954f63784ae7b6852fbcfc35c2d58f51ba1d43d053ece2a4ee",
+        "bytes": 838
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/t0_metrics.json",
+        "sha256": "7437bb4d095ca6a4b66de7ffe2b7457db3ce0e0b1d4ad4354fe868bef92f2c23",
+        "bytes": 3659
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/artifacts.json",
+        "sha256": "3d263640839e1687175761fbe3cb072bc978ac338bd11cc1a44b38d151e769af",
+        "bytes": 6175
+      },
+      {
+        "path": ".runtime/v4/m0-bis/20261204T202310Z/solver-local/t0_run_manifest.json",
+        "sha256": "a94d7acedd404cfb2d07a4ba5b6578c9baef59bf5302d89d8067fc3db4e0652e",
+        "bytes": 3531
+      }
+    ]
+  },
+  "commands": {
+    "recipe": "electromechanical_engine/v4/m0/README.md#m0-bis",
+    "stage": [
+      ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m0.run",
+      "stage",
+      ".runtime\\v4\\m0-bis\\20261204T202310Z\\solver-local"
+    ],
+    "native_executable": "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+    "native_staging_args": [
+      "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m0.run", "stage",
+      ".runtime/v4/m0-bis/20261204T202310Z/solver"
+    ],
+    "native_first_args": [
+      "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m0.native_probe",
+      ".runtime/v4/m0-bis/20261204T202310Z/solver/input",
+      ".runtime/v4/m0-bis/20261204T202310Z/native", "--m0-bis"
+    ],
+    "native_final_args": [
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m0.native_probe",
+      ".runtime/v4/m0-bis/20261204T202310Z/solver/input",
+      ".runtime/v4/m0-bis/20261204T202310Z/native-retry",
+      "--m0-bis",
+      "--queries",
+      ".runtime/v4/m0-bis/20261204T202310Z/native/native-queries.json",
+      "--reuse-exports",
+      ".runtime/v4/m0-bis/20261204T202310Z/native",
+      "b9df272ad30a4019c93295400e11e3a13e9fe25d31abf4698930ae9c81a9f119",
+      "acbbceed6f64e3736d9cdc1244798774957495cf6b00980b564c34631a9eca79"
+    ],
+    "native_environment": {
+      "QT_QPA_PLATFORM": "offscreen"
+    },
+    "evaluate_args": [
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m0.run",
+      "evaluate",
+      ".runtime/v4/m0-bis/20261204T202310Z/solver-local",
+      "--native",
+      ".runtime/v4/m0-bis/20261204T202310Z/native-retry",
+      "--native-sha256",
+      "f554a900e91cb9378d5ab489163fc9b224c13e508f2ea7f962cb330ab399b1bc"
+    ],
+    "t0_module": "electromechanical_engine.v4.m0.evidence",
+    "t0_args": [
+      ".runtime/v4/m0-bis/20261204T202310Z/solver-local",
+      "--native",
+      ".runtime/v4/m0-bis/20261204T202310Z/native-retry"
+    ]
+  },
+  "m1_interface": {
+    "module": "electromechanical_engine.v4.m0",
+    "calls": [
+      "load_problem",
+      "load_scene",
+      "load_reconciliation",
+      "Geometry",
+      "terminal_query",
+      "terminal_join_query",
+      "point_query",
+      "segment_query",
+      "arc_query",
+      "build_grid"
+    ],
+    "frame": "assembly_root",
+    "unit": "mm",
+    "unknown": "Dériver des requêtes locales à partir du cas public, les geler et les mesurer hors solveur. Garder UNKNOWN lorsque l'intervalle de garde ou la couverture reste insuffisant.",
+    "limits": [
+      "Deux zones de positions disjointes à chaque pas. Les connexions par capsule n’établissent pas les tangentes entre liens.",
+      "Tessellation nominale et écart échantillonné sans borne globale de fidélité. Parité Open3D expérimentale en dehors des preuves natives locales.",
+      "Partition BRep et mesures numériques sous les tolérances, versions et repère du lot. Gardes physiques du câble et des interfaces à valider."
+    ]
+  },
+  "not_executed": [
+    "Pas local de 0,25 mm écarté car l’incertitude résiduelle dominante est topologique et les deux amorces sont résolues par bornes natives.",
+    "Troisième passe D.0 écartée. La seconde a finalisé les mesures et la revue indépendante a vérifié la preuve; deux variantes de réexport au total.",
+    "Volume du virage suivant à mesurer sur une primitive M1 définie. Le contrôle de l’amorce droite couvre déjà la section de jonction.",
+    "A*, trajectoire complète, cas B, simulation SITL et qualification physique hors périmètre."
+  ],
+  "next_action": "Démarrer M1 sur A avec les deux poches, imposer les tangentes et la garde continue et étendre les bornes locales selon les incertitudes discriminantes."
+}

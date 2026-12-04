@@ -109,3 +109,87 @@ près des seuils. La comparaison OCCT teste localement cet écart sans
 certifier la tessellation ni la parité Open3D sur le domaine entier.
 Conserver `UNKNOWN` pour une décision qui dépend de ces zones et
 rapprocher localement le résultat d'une mesure BRep.
+
+<a id="m0-bis"></a>
+## Rejouer M0 bis et interroger les terminaux exacts
+
+Les commandes se lancent depuis la racine du dépôt. Le cas A, le venv, la
+fermeture D.0 et les limites de processus sont ceux de M0. Le lot M0 bis
+régénère les grilles avant et après correction dans un répertoire neuf.
+[Verdict, empreintes et budgets](../../../docs/verification/v4/m0-bis/handoff.json)
+
+```powershell
+$solver = '.runtime/v4/toolchains/venv-cp312/Scripts/python.exe'
+$freecad = 'C:/Program Files/FreeCAD 1.1/bin/python.exe'
+$module = 'electromechanical_engine.v4.m0'
+$tag = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
+$lot = ".runtime/v4/m0-bis/$tag"
+$run = "$lot/solver"
+$native = "$lot/native"
+
+& $solver -X utf8 -B -m "$module.run" stage $run
+$env:QT_QPA_PLATFORM = 'offscreen'
+& $freecad -X utf8 -B -m "$module.native_probe" "$run/input" $native --m0-bis
+$receiptSha = (Get-FileHash -LiteralPath "$native/native-results.json").Hash.ToLowerInvariant()
+& $solver -X utf8 -B -m "$module.run" evaluate $run --native $native --native-sha256 $receiptSha
+& $solver -X utf8 -B -m "$module.evidence" $run --native $native
+
+$env:CARTOGRAPHE_M0_BIS_RUN = $run
+$env:CARTOGRAPHE_M0_BIS_NATIVE = $native
+& $solver -X utf8 -B -m unittest -v "$module.test_geometry" "$module.test_reconciliation"
+& $freecad -X utf8 -B -m unittest -v "$module.test_native_occupancy" "$module.test_native_terminals"
+& $solver -X utf8 -B -m electromechanical_engine.v4.p0_b.geometry_smoke --output "$lot/p0b-smoke.json"
+```
+
+Vérifier le code retour de chaque commande. Un reçu finalisé peut être
+réutilisé par un répertoire solveur neuf du même lot. `--queries` permet de
+rejouer un gel de contre-mesure. Après une interruption de publication,
+`--reuse-exports <dossier> <sha256-0,05> <sha256-0,025>` permet de réutiliser
+les deux archives déjà produites. Le lancement surveillé borne FreeCAD à
+360 s et 4 Gio, et le solveur à 720 s et 4 Gio. Le pic mémoire du solveur
+est aussi relevé dans le processus Python effectif.
+
+```python
+from electromechanical_engine.v4.m0.reconciliation import load_reconciliation
+
+proof = load_reconciliation(problem, scene, native_dir / "native-results.json",
+                            expected_sha256=receipt_sha256)
+space = Geometry(problem, scene, reconciliation=proof)
+port = problem.ports[0]
+terminal = space.terminal_query(port.id, "nominal")
+continuation = space.terminal_join_query(port.id, "nominal", straight_mm=1)
+```
+
+`receipt_sha256` est l'empreinte du reçu natif finalisé et approuvé pour le
+lot. Le chargeur vérifie les empreintes des entrées, la scène et son gel,
+les poses, les axes, les dimensions, les scénarios, les gardes et les deux
+gabarits. Les distances sont en mm, les volumes en mm³. `terminal_query`
+rend `FREE`, `BLOCKED` ou `UNKNOWN`, les causes et les intervalles de
+garde entre volumes. La partition remplace l'autorité d'occupation de
+l'occurrence dont l'identité BRep concorde. Ses triangles restent utiles
+au diagnostic de surface. `native_solid_bounds_mm` porte l'intervalle de
+distance pour cette occurrence et `native_union_lower_mm` minore la distance
+à tous les solides dans les régions couvertes par les contre-mesures locales.
+Le bit 32 du masque indique une borne native insuffisante. L'option
+`center_causes=True` de `build_grid` ajoute le masque de causes des centres.
+
+Pour un arc, passer `center_mm`, `axis` et `sweep_rad` à
+`terminal_join_query`. Le raccord part de la face intérieure, dans le sens
+sortant du port, avec tangente commune et rayon au moins égal au rayon
+contractuel. Le parcours orienté vers le second port inverse ce sens. Le
+cylindre exact couvre la droite fixe et la capsule du raccord couvre dès sa
+première section, y compris le disque partagé. Le reste du parcours requiert
+ses propres vérifications continues. Un arc jugé trop serré par l'enveloppe
+conservatrice peut être contre-mesuré sur le volume balayé exact, avec les
+mêmes gardes et le même disque de jonction.
+
+Pour affiner une zone `UNKNOWN`, geler des points ou segments de recherche
+de groupe `local-clearance` avant la passe native, dans la limite de 64
+requêtes par gel. Pour chaque primitive, déduire la distance à celle-ci du
+minorant OCCT sur la primitive entière. Une cellule ou une primitive de
+recherche devient libre si la borne restante couvre sa taille, le rayon et
+la garde, avec contrôle du domaine et des gabarits. Les zones non couvertes
+conservent leurs états issus du modèle. La connexité à six voisins mesure
+les positions accessibles sans vérifier les changements de tangente entre
+les liens. Les coupes, les masques de causes et les comptages facilitent le
+choix des régions à contre-mesurer.

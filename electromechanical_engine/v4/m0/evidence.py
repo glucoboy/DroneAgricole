@@ -17,6 +17,7 @@ from electromechanical_engine.v4.m0.views import AXES, render
 
 WORKSPACE = Path(__file__).resolve().parents[3]
 RUNTIME = WORKSPACE / ".runtime/v4/m0"
+RUNTIME_BIS = WORKSPACE / ".runtime/v4/m0-bis"
 HANDOFF = WORKSPACE / "docs/verification/v4/p0-c-bis/handoff.json"
 VALIDATOR = WORKSPACE / ".runtime/v3-a-regressions/build-t0/cartographe-evidence.exe"
 SCHEMAS = WORKSPACE / "configs/visualization/schemas"
@@ -134,7 +135,36 @@ def schema_check(items):
             validator.validate(document)
 
 
-def finalize(run, inputs, validator):
+def reconciliation_refs(run, summary, native, views):
+    native = check_inside(native, run.parent)
+    receipt = check_inside(native / "native-results.json", native)
+    if digest(receipt) != summary["native_receipt_sha256"]:
+        raise ValueError("Reçu natif différent du calcul")
+    report = read(receipt)
+    refs = [("native-receipt", receipt, summary["native_receipt_sha256"]),
+            ("native-queries", native / "native-queries.json", report["query_sha256"])]
+    partition = report["occupancy"]["partition"]
+    if partition:
+        refs.append(("native-partition", native / partition["archive"], partition["archive_sha256"]))
+    for ident, path, expected in refs:
+        if digest(check_inside(path, native)) != expected:
+            raise ValueError(f"Entrée de réconciliation modifiée : {path}")
+    artifacts = []
+    for row in summary["before"]["grids"]:
+        name = f"before/grid-{row['resolution_mm']:g}.npz"
+        path = check_inside(run / name, run)
+        if digest(path) != row["sha256"] or path.stat().st_size != row["file_bytes"]:
+            raise ValueError(f"Grille avant correction modifiée : {path}")
+        artifacts.append(name)
+    problem = load_problem(run / "input/case-a.json", expected_sha256=summary["input_sha256"]["case-a.json"])
+    for dirname, stage, prefix in (("before", "Avant", "avant"), (".", "Après", "apres")):
+        with np.load(run / dirname / "grid-0.5.npz", allow_pickle=False) as grid:
+            views.update({f"{prefix}-{name}": svg for name, svg in render(problem, grid, stage=stage).items()})
+    return ([{"input_id": ident, "kind": "other", "reference": {"path": path.relative_to(WORKSPACE).as_posix()},
+              "checksums": {"sha256": expected}} for ident, path, expected in refs], artifacts)
+
+
+def finalize(run, inputs, validator, native=None):
     refs = input_references(inputs)
     problem = load_problem(check_inside(inputs / "case-a.json", inputs),
                            expected_sha256=refs[0]["checksums"]["sha256"])
@@ -147,6 +177,10 @@ def finalize(run, inputs, validator):
     measures, counts, views = prepare_metrics_and_views(run, problem, summary)
     comparison = summary.get("comparison")
     extra = []
+    if native is not None:
+        views.clear()
+        extra_refs, extra = reconciliation_refs(run, summary, native, views)
+        refs.extend(extra_refs)
     process_file = run / "solver-process.json"
     if process_file.is_file():
         process = read(check_inside(process_file, run))
@@ -166,14 +200,15 @@ def finalize(run, inputs, validator):
     started = summary["started_at_utc"]
     evaluated = summary["ended_at_utc"]
     finished = utc()
-    run_id = "m0_" + run.name.lower().replace("-", "_")
-    head = {"request_id": run_id + "_request", "simulation_id": SIMULATION_ID,
+    run_id = (("m0_bis_" + run.parent.name.lower()) if native else "m0_" + run.name.lower()).replace("-", "_")
+    simulation_id = SIMULATION_ID + "_bis" if native else SIMULATION_ID
+    head = {"request_id": run_id + "_request", "simulation_id": simulation_id,
             "variant_id": "d0_case_a", "inputs": refs,
             "parameters": {"case": problem.case_id, "frame": FRAME, "length_unit": "mm",
                            "resolutions_mm": [1, 0.5], "scenarios": [scenario.id for scenario in problem.scenarios],
                            "budget": summary["budgets"], "tolerances": summary["parameters"]}}
     request = {**head, "schema": "drone_agricole.run_request.v1", "requested_at_utc": started}
-    metrics = {"schema": "drone_agricole.metrics.v1", "run_id": run_id, "simulation_id": SIMULATION_ID,
+    metrics = {"schema": "drone_agricole.metrics.v1", "run_id": run_id, "simulation_id": simulation_id,
                "status": "complete", "summary": measures, "groups": {"voxel_counts": counts}}
     events = [
         event(run_id, 0, started, "campaign_started", "running", "Évaluation M0 sur le cas A vérifié"),
@@ -184,7 +219,7 @@ def finalize(run, inputs, validator):
                 "runner_id": "v4_m0_geometry", "domain": "electromechanical", "state": "completed",
                 "created_at_utc": started, "started_at_utc": started, "finished_at_utc": finished,
                 "files": FILES, "software": summary["environment"],
-                "compatibility": {"comparison_group": SIMULATION_ID, "result_contract_version": 1},
+                "compatibility": {"comparison_group": simulation_id, "result_contract_version": 1},
                 "metadata": {"conclusion": "préliminaire", "numeric_level": 1}}
     schema_check((("run_request", [request]), ("metrics", [metrics]), ("event", events),
                   ("run_manifest", [manifest])))
@@ -215,13 +250,14 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--inputs", type=Path, help="Répertoire des trois entrées M0 (par défaut run/input)")
     parser.add_argument("--validator", type=Path, default=VALIDATOR)
+    parser.add_argument("--native", type=Path, help="Reçu natif M0 bis du même lot")
     args = parser.parse_args()
-    root = RUNTIME.resolve(strict=True)
+    root = (RUNTIME_BIS if args.native else RUNTIME).resolve(strict=True)
     run = check_inside(args.run, root)
     if run == root or not run.is_dir():
         parser.error("Le dossier d'une exécution M0 est requis")
     inputs = check_inside(args.inputs or run / "input", root)
-    finalize(run, inputs, args.validator.resolve(strict=True))
+    finalize(run, inputs, args.validator.resolve(strict=True), args.native)
     print(run / CHECK)
 
 
