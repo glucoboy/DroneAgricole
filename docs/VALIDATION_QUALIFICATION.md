@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 3 décembre 2026 |
+| Dernière mise à jour | 4 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4778,6 +4778,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Recherche couplée et reconstruction `WireFlex`/`ArchCable` du cartographe D.0 | T-CARTO-V3-AIRY, réouvertures, mesures indépendantes OCCT et contrôles de provenance | [Résultat](#cartographe-v3-airy), [verdict](verification/v3/carto_final/final_verdict.json) | `V3_CARTO_PARTIAL_PROGRESS`, mutation CAO privée **Implémenté**. Dégagement P75 et service physique **À valider**. |
 | METH-001 | Référentiel du [moteur mécatronique V4](architecture/ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4), en soutien d'ORCH-CAO-MASSE-1 | P0-A : ascendance, règles, intégrité, liens et transmission | [Preuve P0-A](verification/v4/p0-a/handoff.json) | Contrôles documentaires. Moteur **Planifié**, faisabilité physique **À valider**. |
 | METH-001, MEC-ARC-001, CAB-CARTO-001 | Calcul externe et reconstruction du témoin AIRY_ETH sur clone D.0 | T-CARTO-V4-P0B : proximité, fermeture, sauvegarde, réouverture et vues | [Preuve P0-B](verification/v4/p0-b/handoff.json) | Boucle expérimentale **Implémenté** sur Windows amd64. Moteur **Planifié**, faisabilité physique **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Admission de cas statiques sur la fermeture D.0 du cartographe sans dock | T-CARTO-V4-P0C, criblage BRep, réouverture locale et sensibilité CAN1 | [Preuve P0-C](verification/v4/p0-c/handoff.json) | `BLOCKED_P0C`. Six liaisons examinées, zéro cas admis. Comparaison au témoin **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4895,6 +4896,33 @@ périmètre est celui d'une reconstruction témoin et la faisabilité physique
 reste **À valider**.
 [Environnement](verification/v4/p0-b/environment.json) ·
 [Transmission et empreintes](verification/v4/p0-b/handoff.json)
+
+<a id="cartographe-v4-p0c"></a>
+**Admission des cas V4 P0-C — 4 décembre 2026.** Le test `T-CARTO-V4-P0C`
+sur le cartographe sans dock donne `BLOCKED_P0C`. La copie privée D.0
+rouverte avec FreeCAD 1.1.3 et OCCT 7.8.1 sur Windows amd64 résout
+137 documents et 375 XLinks. Le contrôle a parcouru les 3 369 paires
+uniques entre les six câbles examinés et les autres solides terminaux
+visibles. Le filtre AABB en écarte 3 119, puis OCCT mesure les 250 restantes
+sans opération non concluante dans cette couverture. Les 150 empreintes
+de l'actif et les 150 de D.0 concordent avec leurs gels.
+
+| Liaison | Résultat et condition d'admission |
+|---|---|
+| F31 et F35 | Les câbles sont distants de 1,300 mm. Le contact F31/P75 est nominal à la tolérance de 1 µm, avec un volume commun nul. Le gabarit d'extraction CAN1 face à F35 laisse 1,922 mm de garde à 2,65 mm de course et recoupe 0,05176 mm³ à 5 mm. Les deux liaisons dépendent de la même manœuvre. La référence accouplée, la course et les tolérances de service restent **À valider**. |
+| F37_POS | L'intersection nominale P73 vaut 2,8373 × 10⁻⁸ mm³. Le centre du recouvrement se situe à 122,1 mm de la retenue F37_POS_AV. La réouverture reproduit la mesure avec trois réglages de tolérance booléenne entre 0 et 1 µm. La contrainte de dégagement locale, le fil exact et la réserve du QS8 restent **À valider**. |
+| F13A | La garde avec P75 vaut 0,060 mm. La copie historique GPIO présente un recouvrement du gabarit avec F13A et avec P75. La variante historique modifie le guide et une tangente terminale. Le rayon et la longueur utile du coaxial OEM restent inconnus. |
+| F40 et F41 | Le raccordement côté isolateur reste ouvert. Les mesures antérieures de D.0 situent les sorties CAO à 98,871 et 53,639 mm des proxies nominaux. Le cordon entier Waveshare d'environ 1,2 m laisse la gaine libre et la réserve de F41 indéterminées. |
+
+Le lot a atteint son plafond de six liaisons. Les natifs et les vues de
+référence restent réservés à R1. Les hypothèses de service et la localisation
+des contacts sont documentées pour préparer la décision suivante. Les
+témoins d'admission, les cas A/B et le gel de la comparaison restent
+**À valider**. La reprise commence par l'enveloppe réelle de la manœuvre CAN1
+et l'identification du faisceau F35, puis par la confirmation d'un second
+défaut statique indépendant avec ses ports, son rayon et sa réserve.
+[Transmission et empreintes](verification/v4/p0-c/handoff.json) ·
+[Contraintes et provenances](verification/v4/p0-c/constraints.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5687,6 +5715,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **4 décembre 2026** — Criblage de six liaisons réelles V4 P0-C et verdict d'admission bloqué. [Résultat](#cartographe-v4-p0c)
 
 - **3 décembre 2026** — Boucle CAO privée V4 P0-B avec proximité maillée, mutation témoin, mesures après réouverture et vues. [Résultat](#cartographe-v4-p0b)
 

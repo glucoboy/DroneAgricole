@@ -1,0 +1,160 @@
+{
+  "configuration": "prototype_cartographe",
+  "dock": false,
+  "status": "ADMISSION_NON_DEMONTREE",
+  "classes": ["IMPÉRATIVE", "MODIFIABLE", "HÉRITÉE", "INCONNUE"],
+  "authorities": {
+    "manifest": "hardware/mecanique/cartographe/manifest.json#/prototype_cartographe",
+    "bom": "hardware/mecanique/cartographe/nomenclature_prototype.json",
+    "logical_graph": "hardware/electronique/cartographe/cablage_global.json",
+    "refonte_physical_graph": "hardware/mecanique/cartographe/verification/refonte_faisceaux/graphe_physique.json",
+    "refonte_physical_mapping": "hardware/mecanique/cartographe/verification/refonte_faisceaux/inventaire.json",
+    "nominal_routes": "hardware/mecanique/cartographe/verification/routes_prototype.json",
+    "upper_ports": "hardware/mecanique/cartographe/verification/configuration_faisceau_haut_prototype.json",
+    "d0": "docs/verification/v3/d0/inherited_defects.json",
+    "go3a": "docs/verification/go3a/GO3A_INTERCONNECTION_MATRIX.csv",
+    "go3b": "docs/verification/v21_go3b/service_evidence.json",
+    "b2": "docs/verification/v21_b2/pairs.json",
+    "airy": "docs/verification/v3/carto_final/final_verdict.json",
+    "can1_service": "docs/verification/cartographe_action3_can1_service.json",
+    "can1_integrated": "docs/verification/cartographe_action3_can1_integre.json",
+    "gpio_service": "docs/verification/cartographe_action3_f24a.json"
+  },
+  "manufacturer_sources": {
+    "jbd_sp22s003": {
+      "url": "https://cdn-files.myshopline.com/file/store/1720492677212/JBD-SP22S003-Li-ion-A01-2.pdf",
+      "revision": "A01 du 19 avril 2022",
+      "locator": "p. 14 et 16",
+      "finding": "J2 HY2.0-4P en tableau et J3-UART en remarque. Repère et variante du lot à établir."
+    },
+    "waveshare_15817": {
+      "url": "https://www.waveshare.com/usb-to-rs232-485-ttl.htm?sku=15817",
+      "locator": "Package Content",
+      "finding": "USB Type A vers Type B fourni, environ 1,2 m. Gaine utile, tolérance, rayon et surmoulages sans dimensions applicables."
+    },
+    "holybro_jetson_pinout": {
+      "url": "https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-jetson-baseboard/ports-pinout",
+      "locator": "CAN1, CAN2 Ports et AD&IO port",
+      "finding": "CAN1 2 H, 3 L, 4 GND. AD&IO 2 FMU_CAP1 et 8 GND."
+    },
+    "holybro_jetson_overview": {
+      "url": "https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-jetson-baseboard/overview-and-specification",
+      "locator": "Interfaces CAN, AD&IO et USB",
+      "finding": "CAN JST-GH 4 et AD&IO JST-GH 8. Interface USB hôte Jetson sans choix du port pour F41."
+    },
+    "holybro_pm08_can": {
+      "url": "https://holybro.com/products/dronecan-pm08-power-module-14s-200a?variant=44052276641981",
+      "locator": "PM08-CAN Tinned Wires, SKU 15029, Power/CAN",
+      "finding": "Famille Molex CLIK-Mate 2 mm 6 positions. Assemblage du cordon, repère de sortie et réserve à établir."
+    },
+    "jst_gh": {
+      "url": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+      "locator": "GHR-04V-S et dimensions d'accouplement",
+      "finding": "4,15 × 6,25 × 5,7 mm pour la fiche candidate orientée. 4,25 − (7,3 − 5,7) = 2,65 mm entre enveloppes nominales. Course fonctionnelle et outil du lot à établir."
+    },
+    "littelfuse_midi": {
+      "url": "https://www.littelfuse.com/assetdocs/midi-498-datasheet?assetguid=5a3ddf39-419e-44c6-91bf-270e6a6d560b",
+      "revision": "012826-A",
+      "locator": "MIDI 498, page 1",
+      "finding": "Support et fixation M5. La référence du câble, la cosse effectivement montée et l'axe de sortie restent à définir."
+    },
+    "qs8_b9310": {
+      "url": "https://www.minicars.se/en/connector-qs8-anti-spark-8mm-pair",
+      "locator": "B9310, fiche du catalogue Minicars",
+      "finding": "Enveloppe 60,9 × 29,7 × 15,4 mm. Diamètre de fil accepté jusqu'à 8,8 mm selon le catalogue. Le fabricant et le plan de la demi-paire du lot ainsi que le MPN du fil installé restent à rapprocher."
+    },
+    "radiomaster_rp4td": {
+      "url": "https://radiomasterrc.com/products/rp4td-expresslrs-2-4ghz-diversity-receiver",
+      "locator": "Specifications et Package Includes",
+      "finding": "Deux antennes T 65 mm fournies. Le MPN du coaxial, sa longueur utile et son rayon restent inconnus."
+    }
+  },
+  "shared_constraints": {
+    "IMPÉRATIVE": [
+      "Préserver configuration, implantations, connectivité, ports, protections, composants OEM et fonction des retenues établies.",
+      "Conserver la connectivité et les poses en comparant avec la même fermeture XLink et le même domaine de liberté."
+    ],
+    "MODIFIABLE": [
+      "Pour un cas admis, modifier seulement le cheminement intérieur de la liaison et les choix de maintien déjà autorisés, sur une copie isolée."
+    ],
+    "HÉRITÉE": [
+      "Les parcours, stations et rayons de construction nominaux décrivent la baseline. Leur obligation fonctionnelle se justifie par occurrence."
+    ],
+    "INCONNUE": [
+      "Les six rayons physiques minimaux et longueurs utiles pour admission restent inconnus. Les valeurs d'axes et rayons mesurées concernent la CAO."
+    ]
+  },
+  "candidates": [
+    {
+      "id": "F40",
+      "logical": "W40",
+      "bom": "ELEC-F40",
+      "IMPÉRATIVE": "BMS UART brut vers Waveshare 15817 TTL, conserver TX/RX et retour de référence, séparation du domaine brut.",
+      "MODIFIABLE": "Aucune mutation admise tant que le port et les protections du lot restent indéterminés.",
+      "HÉRITÉE": "P62/P72/P64, enveloppe nominale et ancienne sortie vers isolateur.",
+      "INCONNUE": "J2/J3 côté JBD, terminaison et jonction physique, sorties d'isolateur et accès TTL, OD et rayon du faisceau, longueur et réserve.",
+      "decision": "Exclu. L'ancien contact avec P73 provient de variantes GO3B. La géométrie active ne démontre aucun défaut impératif.",
+      "source_ids": ["jbd_sp22s003", "waveshare_15817", "d0", "go3b"]
+    },
+    {
+      "id": "F41",
+      "logical": "W41",
+      "bom": "ELEC-F41",
+      "IMPÉRATIVE": "USB-B isolateur vers USB hôte Jetson. Maintenir le cordon OEM et son intégrité.",
+      "MODIFIABLE": "Le rangement du cordon entier pourra être étudié après identification des sorties.",
+      "HÉRITÉE": "Boucles et appuis P64, plateau inférieur, P73, P66. Sortie isolateur héritée.",
+      "INCONNUE": "Index hôte, orientation de prise, encombrement des surmoulages, OD, rayon et gaine libre, réserve et accès TTL/USB-B simultané.",
+      "decision": "Exclu. Les 1,2 m approximatifs du cordon complet et 1 180,942 mm d'axe CAO ont des périmètres différents. Réserve déductible inconnue.",
+      "source_ids": ["waveshare_15817", "holybro_jetson_overview", "d0", "go3b"]
+    },
+    {
+      "id": "F31",
+      "logical": "W31",
+      "bom": "ELEC-F31",
+      "IMPÉRATIVE": "PM08-CAN vers CAN1, H2/L3/GND4, contact 1 +5 V non câblé.",
+      "MODIFIABLE": "Corridor supérieur après établissement des retenues et de la manœuvre CAN1.",
+      "HÉRITÉE": "P64 et retenues hautes P75 à l'avant, à l'est et près de CAN1. Contact nominal sans volume face au P75.",
+      "INCONNUE": "Cordons/contacts du lot, torsade, OD, rayon, longueur/réserve et déplacement lié à l'extraction. Outil et course admissibles.",
+      "decision": "Non admis. La congestion de service est candidate et partage la même manœuvre CAN1 que F35.",
+      "source_ids": ["holybro_pm08_can", "holybro_jetson_pinout", "holybro_jetson_overview", "jst_gh", "d0", "can1_service", "can1_integrated"]
+    },
+    {
+      "id": "F35",
+      "logical": "W35",
+      "bom": "ELEC-F35",
+      "IMPÉRATIVE": "CA01 J508 GH2 vers AD&IO GH8, FMU_CAP1 pin 2 et GND pin 8, signal dédié à l'exposition.",
+      "MODIFIABLE": "Parcours intérieur entre poses fixes avec protection et dégagement CAN1 justifiés.",
+      "HÉRITÉE": "Guide est CA01, retenues de colonne et guide AD&IO. Tracé sud historique examiné sur une autre copie.",
+      "INCONNUE": "Gabarit de service effectif du lot CAN1, geste/outil, tolérances, retenue haute, OD et rayon F35 applicables, longueur de coupe et marge.",
+      "decision": "Piste prioritaire conditionnelle. Recouvrement à partir de 5 mm parmi les courses essayées avec le gabarit nominal. À 2,65 mm, garde de 1,922 mm. La course fonctionnelle est inconnue.",
+      "source_ids": ["holybro_jetson_pinout", "holybro_jetson_overview", "jst_gh", "d0", "can1_service", "go3b"]
+    },
+    {
+      "id": "F37_POS",
+      "logical": "W37.POS",
+      "bom": "ELEC-F37",
+      "IMPÉRATIVE": "Sortie B+ protégée du MIDI vers le demi-QS8 du pack, dans la configuration sans dock. La destination TE du graphe général concerne la variante à dock.",
+      "MODIFIABLE": "Parcours de la partie immobilisée, après délimitation de la zone mobilisée lors de la manœuvre du QS8.",
+      "HÉRITÉE": "P60, P76 et station P73 F37_POS_AV. Le recouvrement BRep nominal avec P73 vaut 2,8373e-8 mm³. Son centre est à 122,1 mm de cette station.",
+      "INCONNUE": "Interdiction fonctionnelle à l'endroit mesuré, révision des terminaisons, axe d'engagement, MPN du 8 AWG silicone, OD et rayon, coupe et réserve.",
+      "decision": "Non admis. Le défaut nominal est reproductible. Il reste à établir le dégagement requis et la partie statique admissible.",
+      "source_ids": ["littelfuse_midi", "qs8_b9310", "bom", "b2", "d0", "go3a", "refonte_physical_graph"]
+    },
+    {
+      "id": "F13A",
+      "logical": "W13.A",
+      "bom": "ELEC-F13",
+      "IMPÉRATIVE": "Coaxial OEM RP4TD U.FL A vers antenne A, conserver l'ensemble RF et ses terminaisons.",
+      "MODIFIABLE": "Parcours disponible dans la réserve OEM après identification du cordon et de ses axes. P75 reste fixe.",
+      "HÉRITÉE": "Appui P75 et maintien côté antenne. Garde BRep 0,060 mm avec P75 dans l'actif.",
+      "INCONNUE": "MPN du coaxial livré, OD, rayon, longueur utile et réserve, repères exacts U.FL et antenne, course de service GPIO.",
+      "decision": "Non admis. Le gabarit historique GPIO recoupe aussi P75. Déplacer F13A seul ne lève pas cette obstruction du scénario.",
+      "source_ids": ["radiomaster_rp4td", "b2", "go3a", "gpio_service"]
+    }
+  ],
+  "scope_exclusions": {
+    "F16": "Dynamique entre la perception isolée et la structure. Hors lot 1.",
+    "AIRY": "Éclatement OEM non caractérisé. Les six volumes historiques sont localisés au nœud d'éclatement.",
+    "P75": "Porteur utilisé comme obstacle ou témoin géométrique. Fonction des appuis à préserver."
+  }
+}
