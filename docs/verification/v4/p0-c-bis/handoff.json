@@ -1,0 +1,231 @@
+{
+  "schema": "v4.p0-c-bis.handoff/1",
+  "mission": "P0-C bis",
+  "status": "READY_P0C_BIS",
+  "base_commit": "33644ab384ea80045bbb1efb5bcea19ac2d4bb31",
+  "branch": "codex/v4-cartographer-redesign",
+  "priority": "ORCH-CAO-MASSE-1",
+  "level": 1,
+  "configuration": {
+    "id": "prototype_cartographe",
+    "dock": false
+  },
+  "source_history": {
+    "p0-a": {
+      "path": "docs/verification/v4/p0-a/handoff.json",
+      "sha256": "37ca184715cc0859cf549dfe7cdf6c8e6390a19514b657ea9bd732707a4ab3b4",
+      "bytes": 7299
+    },
+    "p0-b": {
+      "path": "docs/verification/v4/p0-b/handoff.json",
+      "sha256": "8883d1640e78f31c43759b0e2a50e79bc2220a64fc047ed09c18eb8265eaa49a",
+      "bytes": 19393
+    },
+    "p0-c": {
+      "path": "docs/verification/v4/p0-c/handoff.json",
+      "sha256": "da61f8e1b4379d588b2a67ade29da6a6c1c8b7f99f63df3c9416eed919620d8e",
+      "bytes": 16311
+    }
+  },
+  "environment": {
+    "path": "docs/verification/v4/p0-b/environment.json",
+    "sha256": "ee08cca655ada9c4c197bf826d492ac74e98990f7f0777de3fb71325760ac234",
+    "bytes": 17417
+  },
+  "screening": {
+    "links": 53,
+    "method": "Jointure automatique des routes, de la nomenclature, du graphe et des occurrences. Rapport longueur axe / corde à visée de criblage. Classement par opportunité observable, contraintes, portée et difficulté de preuve.",
+    "scope_observation": "Divergence isolée de F16 entre inventaire historique et registre D.0, câble dynamique exclu du lot.",
+    "receipt": {
+      "path": ".runtime/v4/evaluation/p0-c-bis-screen/screen-receipt.json",
+      "sha256": "0c4a1459832ee76fc63d9e67f337702f1416608b10caaa6de73f0beb4c1514a9",
+      "bytes": 2225
+    }
+  },
+  "case_a": {
+    "problem": {
+      "path": "docs/verification/v4/p0-c-bis/case-a.json",
+      "sha256": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+      "bytes": 11845
+    },
+    "freeze": {
+      "path": ".runtime/v4/evaluation/p0-c-bis/case-a/freeze.json",
+      "sha256": "cad6b5ef41615b83b127d89b0a83aec6839893877480b770e6d071b0bcdae0ae",
+      "bytes": 1778
+    },
+    "observed_gain_mm": 3.749999999999993,
+    "required_service_clearance_mm": 1,
+    "baseline": {
+      "axis_length_mm": 123.09038140767306,
+      "radius_mm": 5.0,
+      "minimum_obstacle_clearance_mm": 0.20000000000000287,
+      "scenarios": {
+        "nominal": {
+          "pass": false,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 1.522074239224561,
+              "pass": false
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 1.5220739334948485,
+              "pass": false
+            }
+          }
+        },
+        "sensibilite": {
+          "pass": false,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 0.05176323297337884,
+              "pass": false
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 0.05176257116682454,
+              "pass": false
+            }
+          }
+        },
+        "contraignant": {
+          "pass": false,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 1.522074239224561,
+              "pass": false
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 0.0,
+              "intersection_volume_mm3": 1.5220739334948485,
+              "pass": false
+            }
+          }
+        }
+      }
+    },
+    "witness": {
+      "axis_length_mm": 123.09038140767304,
+      "radius_mm": 5.0,
+      "minimum_obstacle_clearance_mm": 0.19999999999999574,
+      "scenarios": {
+        "nominal": {
+          "pass": true,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 3.749999999999993,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 4.099999999999994,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            }
+          }
+        },
+        "sensibilite": {
+          "pass": true,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 3.7921915456941306,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 4.139426601134245,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            }
+          }
+        },
+        "contraignant": {
+          "pass": true,
+          "service_volumes": {
+            "CAN1-52.85": {
+              "clearance_mm": 3.749999999999993,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            },
+            "CAN1-53.2": {
+              "clearance_mm": 4.099999999999994,
+              "intersection_volume_mm3": 0.0,
+              "pass": true
+            }
+          }
+        }
+      }
+    },
+    "extract": [
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/extract.json",
+        "sha256": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "bytes": 10727
+      },
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/solver-scene.npz",
+        "sha256": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "bytes": 19569868
+      }
+    ],
+    "witness_sha256": "98eaeb1ac85af68ff2bf7c6653e925ed6892587fbf8ca21ef0a7f2a53ff6b7d6",
+    "reopen_sha256": "58b8e459dd28657549f3fc94e83f6dc85c60c855fee77bfe60a61bedb5ccc6ac",
+    "t0": {
+      "path": ".runtime/v4/evaluation/p0-c-bis/case-a/t0-check.json",
+      "sha256": "aee2b05f69a2af126c24773209c9c6771cfb97de94911dd836da5f1a81e48212",
+      "bytes": 193
+    }
+  },
+  "evaluation": {
+    "seal": {
+      "path": ".runtime/v4/evaluation/p0-c-bis/seal.json",
+      "sha256": "28f28c4cf896ec9d69a11fb9ec7309ddc2f072a6576b9526bee7f9d5bbbae608",
+      "bytes": 298492
+    },
+    "sealed_files": 1166,
+    "case_b": {
+      "problem_sha256": "e996843f80314dda5e2b9f960ad28b02f03ba32de9c8af5d971aae081804ef7e",
+      "freeze_sha256": "7b3ecb43a5ec3b6fd8a3464b4141030f4f78671456b8b9d5ecbf19d9898717a1",
+      "witness_sha256": "48195f06bb99171c27131ab5fc1dc811a749ea77dafc0ed6fe4f3e1a7bbd131d",
+      "reopen_sha256": "1de8be5b33f61917d89f05c7c9b281eb0ed43ef14b518ba1da6c2caa6801896e",
+      "t0_check_sha256": "aee2b05f69a2af126c24773209c9c6771cfb97de94911dd836da5f1a81e48212",
+      "nominal": "pass",
+      "sensitivity": "pass",
+      "more_constrained": "fail",
+      "prior_revision": "Rejetée. Le domaine numérique coupait le profil au droit du port terminal. Nouvelle limite gelée et essai précédent conservé."
+    },
+    "access": "R1 accède au problème réservé, au témoin et aux variantes par le scellé. Séparation procédurale, complétée par lecture seule et contrôle SHA-256.",
+    "recipe": "electromechanical_engine/v4/p0_c_bis/README.md#evaluation-r1",
+    "solver_payload": [
+      "problem JSON",
+      "extract.json",
+      "solver-scene.npz"
+    ]
+  },
+  "validation": {
+    "native_per_case": {
+      "documents": 137,
+      "xlinks": 375,
+      "occurrence_paths": 2772,
+      "visible_solid_leaves": 565,
+      "pairs_target_against_obstacles": 564
+    },
+    "review": "Revue indépendante du gel, des profils terminaux et des booléens par sous-solide. Rejet vérifié d’une distance indéterminée.",
+    "protected_source": "150 fichiers actifs et 150 de D.0 réempreintés aux phases natives. Seul le fichier du câble cible diffère dans chaque copie. 25 preuves P0-C réempreintées.",
+    "views": "Deux vues VTK 1440 × 1012 par cas aux mêmes caméra, contexte local et échelle. Contrôle de lisibilité et d’empreintes.",
+    "recoveries": [
+      "Le recalcul des profils circulaires masqués peut tourner leur repère dans le plan. Vérification du cercle, de sa pose géométrique et du lien source.",
+      "Le hash BRep en mémoire passe par une sérialisation différente à la sauvegarde. Validation du natif par SHA du FCStd, vérification des points, du volume et de la géométrie rouverte.",
+      "Cadrage VTK repris sur un extrait local de la scène, sans modifier les mesures."
+    ],
+    "not_run": [
+      "M0, M1, M2 et R1 restent des jalons futurs.",
+      "Validation physique, essais matériels et contrôle FreeCAD interactif hors périmètre.",
+      "Aucune compilation de moteur natif. L’adaptateur Python a été compilé en mémoire et exécuté."
+    ]
+  },
+  "next_action": "M0 puis M1 sur les entrées A. R1 applique le même extracteur et le même solveur figé au cas B."
+}

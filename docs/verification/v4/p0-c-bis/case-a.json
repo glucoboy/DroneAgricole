@@ -1,0 +1,332 @@
+{
+  "schema": "v4.routing-problem/1",
+  "case_id": "A",
+  "configuration": {
+    "id": "prototype_cartographe",
+    "dock": false
+  },
+  "scene": {
+    "id": "D.0",
+    "entry": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+    "root_sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+    "closure": {
+      "path": "docs/verification/v3/d0/source_closure.json",
+      "sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c"
+    },
+    "frame": "assembly_root",
+    "length_unit": "mm",
+    "matrix_convention": "row-major_4x4_column_vector",
+    "obstacle_selection": "all_visible_solid_occurrences_except_target",
+    "domain_box_mm": {
+      "value": [
+        [
+          40,
+          -58,
+          98
+        ],
+        [
+          83,
+          -5,
+          152
+        ]
+      ],
+      "unit": "mm",
+      "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+      "justification": "Sous-volume de la baie couvrant les deux ports et laissant ouverts les passages de part et d’autre du gabarit",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "preferred_corridors": []
+  },
+  "cable": {
+    "id": "F35",
+    "occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35/Cable",
+    "definition": "hardware/mecanique/cartographe/pieces/commerce/W_F35_Prototype.FCStd#Cable",
+    "logical_id": "W35",
+    "bom_id": "ELEC-F35",
+    "physical_graph": {
+      "path": "hardware/mecanique/cartographe/verification/refonte_faisceaux/graphe_physique.json",
+      "sha256": "9480a152ba968bc8153dadd0edb7b7387cc72e1a9aadb12172f766636cf91080"
+    },
+    "ports": [
+      {
+        "id": "CA01_J508",
+        "position_mm": {
+          "value": [
+            65.0,
+            -16.0,
+            103.0
+          ],
+          "unit": "mm",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Extrémité de l’axe natif rouvert",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        },
+        "outward_axis": {
+          "value": [
+            0.42562826537937437,
+            -0.681005224606999,
+            0.595879571531124
+          ],
+          "unit": "1",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Tangente sortante de la CAO nominale",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        },
+        "terminal_straight_min_mm": {
+          "value": 5,
+          "unit": "mm",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Préserve un dégagement droit à la sortie, compatible avec les longueurs droites CAO",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        }
+      },
+      {
+        "id": "HOLYBRO_AD_IO",
+        "position_mm": {
+          "value": [
+            45.825,
+            -10.5,
+            135.5
+          ],
+          "unit": "mm",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Extrémité de l’axe natif rouvert",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        },
+        "outward_axis": {
+          "value": [
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "unit": "1",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Tangente sortante de la CAO nominale",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        },
+        "terminal_straight_min_mm": {
+          "value": 2.5,
+          "unit": "mm",
+          "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+          "justification": "Préserve un dégagement droit à la sortie, compatible avec les longueurs droites CAO",
+          "applicability": "Géométrie numérique statique, prototype sans dock"
+        }
+      }
+    ]
+  },
+  "constraints": {
+    "allowed_contacts": [],
+    "retentions": [],
+    "invariants": [
+      "Ports et axes CAO fixes",
+      "Connectivité et occurrences fixes",
+      "Câble natif continu, un solide valide",
+      "Équipements, protections et composants OEM intacts",
+      "Balayage rectiligne +Z du gabarit de service dans le périmètre F35"
+    ],
+    "length_bounds_mm": {
+      "value": null,
+      "unit": "mm",
+      "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3",
+      "justification": "Longueur d’axe informative. Longueur de coupe et réserve physique inconnues.",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "position_tolerance_mm": {
+      "value": 1e-05,
+      "unit": "mm",
+      "provenance": "inspect_route",
+      "justification": "Tolérance de raccord et de mesure",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "angle_tolerance_deg": {
+      "value": 0.1,
+      "unit": "deg",
+      "provenance": "inspect_route",
+      "justification": "Contrôle des tangentes aux ports et jonctions",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "distance_tolerance_mm": {
+      "value": 1e-06,
+      "unit": "mm",
+      "provenance": "inspect_pair",
+      "justification": "Tolérance numérique pour les distances BRep",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "volume_tolerance_mm3": {
+      "value": 1e-09,
+      "unit": "mm³",
+      "provenance": "P0-C et contrôle de distance concomitant",
+      "justification": "Supérieur au bruit d’arrondi et inférieur au recouvrement CAN1 mesuré",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    }
+  },
+  "cable_parameters": {
+    "outer_diameter_mm": {
+      "value": 2.4,
+      "unit": "mm",
+      "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+      "justification": "Profil circulaire du câble présent",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "minimum_bend_radius_mm": {
+      "value": 5,
+      "unit": "mm",
+      "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+      "justification": "Rayon analytique du parcours natif",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "obstacle_clearance_mm": {
+      "value": 0.1,
+      "unit": "mm",
+      "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+      "justification": "Marge strictement positive discriminante et inférieure à la garde locale de 0,200 mm historiquement observée sur la voie sud",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    }
+  },
+  "forbidden_volumes": {
+    "value": [
+      {
+        "id": "CAN1-52.85",
+        "origin_mm": [
+          50.775,
+          -17.625,
+          131.65233
+        ],
+        "size_seated_mm": [
+          4.15,
+          6.25,
+          5.7
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "CAN1-53.2",
+        "origin_mm": [
+          51.125,
+          -17.625,
+          131.65233
+        ],
+        "size_seated_mm": [
+          4.15,
+          6.25,
+          5.7
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "unit": "mm",
+    "provenance": "docs/verification/cartographe_action3_can1_service.json#/connector",
+    "justification": "Deux centrages historiques bornent la sensibilité de position. Intersection et garde mesurées pour F35.",
+    "applicability": "Géométrie numérique statique, prototype sans dock"
+  },
+  "scenarios": [
+    {
+      "id": "nominal",
+      "service_travel_mm": {
+        "value": 7,
+        "unit": "mm",
+        "provenance": "docs/verification/cartographe_action3_can1_service.json#/connector",
+        "justification": "Balayage numérique +Z du gabarit de service",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      },
+      "service_clearance_mm": {
+        "value": 1,
+        "unit": "mm",
+        "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+        "justification": "Garde positive mesurable, du même ordre que le rayon du profil, au-dessus de la tolérance OCC",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      }
+    },
+    {
+      "id": "sensibilite",
+      "service_travel_mm": {
+        "value": 5,
+        "unit": "mm",
+        "provenance": "docs/verification/cartographe_action3_can1_service.json#/connector",
+        "justification": "Balayage numérique +Z du gabarit de service",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      },
+      "service_clearance_mm": {
+        "value": 1,
+        "unit": "mm",
+        "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+        "justification": "Garde positive mesurable, du même ordre que le rayon du profil, au-dessus de la tolérance OCC",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      }
+    },
+    {
+      "id": "contraignant",
+      "service_travel_mm": {
+        "value": 10,
+        "unit": "mm",
+        "provenance": "docs/verification/cartographe_action3_can1_service.json#/connector",
+        "justification": "Balayage numérique +Z du gabarit de service",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      },
+      "service_clearance_mm": {
+        "value": 1,
+        "unit": "mm",
+        "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+        "justification": "Garde positive mesurable, du même ordre que le rayon du profil, au-dessus de la tolérance OCC",
+        "applicability": "Géométrie numérique statique, prototype sans dock"
+      }
+    }
+  ],
+  "objectives": {
+    "primary": "maximize_min_service_clearance",
+    "minimum_gain": {
+      "value": 1,
+      "unit": "mm",
+      "provenance": ".runtime/v4/evaluation/20261204-screen/measure.json#/routes/F35",
+      "justification": "Dégagement visible et mesurable aux deux centrages",
+      "applicability": "Géométrie numérique statique, prototype sans dock"
+    },
+    "secondary": [
+      "axis_length_mm",
+      "max_z_mm"
+    ]
+  },
+  "physical_sources": {
+    "authority": "docs/verification/v4/p0-c/constraints.json#/candidates/3",
+    "data": {
+      "outer_diameter": {
+        "classification": "INCONNUE",
+        "value": null,
+        "unit": "mm",
+        "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3"
+      },
+      "minimum_bend_radius": {
+        "classification": "INCONNUE",
+        "value": null,
+        "unit": "mm",
+        "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3"
+      },
+      "cut_length": {
+        "classification": "INCONNUE",
+        "value": null,
+        "unit": "mm",
+        "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3"
+      },
+      "required_service_travel": {
+        "classification": "INCONNUE",
+        "value": null,
+        "unit": "mm",
+        "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3"
+      },
+      "strain_relief": {
+        "classification": "INCONNUE",
+        "value": null,
+        "unit": null,
+        "provenance": "docs/verification/v4/p0-c/constraints.json#/candidates/3"
+      }
+    }
+  }
+}

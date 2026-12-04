@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-HLD` |
 | Nature | document vivant |
-| Dernière mise à jour | 3 décembre 2026 |
+| Dernière mise à jour | 4 décembre 2026 |
 | Statut | architecture système préliminaire ; capacités qualifiées indiquées explicitement |
 
 ## 1. Objet et périmètre
@@ -111,6 +111,12 @@ de la station et de l'embarqué restent celles d'[AGENTS.md](../../AGENTS.md).
 Le [périmètre logiciel](ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4) et
 la [validation par étapes](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0a)
 servent la complétude géométrique et massique, avec faisabilité physique **À valider**.
+
+La reprise P0-C bis établit un jalon de faisabilité géométrique sur la CAO
+du cartographe. Il permet d’évaluer la recherche spatiale avec des scénarios
+numériques bornés pendant que les interfaces physiques restent à instruire.
+Le protocole de conception et la qualification sur matériel gardent leurs
+critères propres. [Admission expérimentale](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0c-bis)
 
 **GO3A historique, 14 novembre 2026.** La cible H-01 conserve
 le prototype sans dock, les équipements de sa nomenclature et la chaîne de
@@ -1785,6 +1791,7 @@ la pièce jointe : `49872e3caadea148a8ecb2f1edd9953bdd95c1debe26b63b7edb21069aed
 
 | Date | Modification |
 |---|---|
+| 4 décembre 2026 | ORCH-CAO-MASSE-1. Jalon de faisabilité géométrique V4 sur les cas paramétriques du prototype (§1.1). |
 | 3 décembre 2026 | ORCH-CAO-MASSE-1 : arrêt de la stratégie de reconception V3 après la clôture AIRY et cadrage du moteur V4 avec exception Python ciblée (§1.1). |
 | 17 novembre 2026 | GO3B construit sur copies, contre-validation et décision NO_GO motivée. Reprise appui/diagnostic définie au §1.1. |
 | 18 novembre 2026 | V3-A borne la reprise F40/F41 à l’observation de la fermeture et aux dépendances d’opérations virtuelles (§1.1). |

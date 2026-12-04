@@ -4779,6 +4779,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001 | Référentiel du [moteur mécatronique V4](architecture/ARCHITECTURE_LOGICIELLE.md#moteur-mecatronique-v4), en soutien d'ORCH-CAO-MASSE-1 | P0-A : ascendance, règles, intégrité, liens et transmission | [Preuve P0-A](verification/v4/p0-a/handoff.json) | Contrôles documentaires. Moteur **Planifié**, faisabilité physique **À valider**. |
 | METH-001, MEC-ARC-001, CAB-CARTO-001 | Calcul externe et reconstruction du témoin AIRY_ETH sur clone D.0 | T-CARTO-V4-P0B : proximité, fermeture, sauvegarde, réouverture et vues | [Preuve P0-B](verification/v4/p0-b/handoff.json) | Boucle expérimentale **Implémenté** sur Windows amd64. Moteur **Planifié**, faisabilité physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Admission de cas statiques sur la fermeture D.0 du cartographe sans dock | T-CARTO-V4-P0C, criblage BRep, réouverture locale et sensibilité CAN1 | [Preuve P0-C](verification/v4/p0-c/handoff.json) | `BLOCKED_P0C`. Six liaisons examinées, zéro cas admis. Comparaison au témoin **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Scénarios paramétriques et reconstruction native sur copies de D.0 | T-CARTO-V4-P0C-BIS, ports, courbure analytique, gardes, XLinks et gains après réouverture | [Preuve P0-C bis](verification/v4/p0-c-bis/handoff.json) | Deux témoins admissibles dans leurs scénarios nominaux de niveau 1. Conception et qualification physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4923,6 +4924,43 @@ et l'identification du faisceau F35, puis par la confirmation d'un second
 défaut statique indépendant avec ses ports, son rayon et sa réserve.
 [Transmission et empreintes](verification/v4/p0-c/handoff.json) ·
 [Contraintes et provenances](verification/v4/p0-c/constraints.json)
+
+<a id="cartographe-v4-p0c-bis"></a>
+**Admission paramétrique V4 P0-C bis — 4 décembre 2026.** Le test
+`T-CARTO-V4-P0C-BIS` sur D.0, Windows amd64, distingue trois niveaux. Le
+niveau 1 établit la faisabilité algorithmique et géométrique dans un
+scénario numérique et suffit à ouvrir M0, M1, M2 et R1. Le niveau 2 exige
+les caractéristiques physiques applicables et le respect des fonctions
+établies pour décider la conception. Le niveau 3 qualifie sur matériel par
+le protocole applicable. Les niveaux 2 et 3 restent **À valider**. Le
+verdict `BLOCKED_P0C` porte sur le protocole d’admission d’origine.
+
+Le criblage calcule les longueurs et le rapport axe/corde pour l’inventaire
+des 53 parcours, réconcilié avec la nomenclature et les occurrences. Le
+rapport sert au classement. La décision considère aussi l’origine des
+ports, la nature du cordon, les contraintes fonctionnelles et la présence
+d’un espace de reconception. Le cas A exploite la sensibilité de F35 au
+volume CAN1. Le cas B évalue un objectif d’encombrement sur une autre
+liaison. Le classement détaillé est conservé dans le dossier réservé.
+
+Le témoin A libère, vis-à-vis de F35, les deux centrages du gabarit pour
+la course de 7 mm. La baseline présente 1,522 mm³ de recouvrement. Le
+témoin rouvert donne un volume commun nul et des gardes de 3,750 et
+4,100 mm. Aux courses de 5 et 10 mm, les deux centrages satisfont aussi
+le seuil de 1 mm. La garde minimale du câble face aux solides de la scène
+est de 0,200 mm pour 0,100 mm demandés. L’accès complet et le geste
+réel du connecteur, avec le cordon F31 en mouvement, restent **À valider**.
+
+Les deux témoins conservent les ports et axes numériques, la connectivité
+et les BRep des équipements. Chaque mesure couvre les 564 autres
+occurrences solides visibles, avec 375 XLinks et 2 772 chemins vérifiés.
+Le cas B passe le nominal et sa sensibilité, avec un échec au scénario
+de garde renforcée. La révision précédente du domaine qui coupait le
+profil au port demeure archivée. Les points témoins et les données
+détaillées du cas B sont scellés dans l’espace d’évaluation R1. La
+séparation est procédurale sur le poste partagé.
+[Transmission et empreintes](verification/v4/p0-c-bis/handoff.json) ·
+[Contrat et rejeu](../electromechanical_engine/v4/p0_c_bis/README.md)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5715,6 +5753,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **4 décembre 2026** — Admission géométrique de deux cas V4 paramétriques et gel des preuves réservées à R1. [Résultat](#cartographe-v4-p0c-bis)
 
 - **4 décembre 2026** — Criblage de six liaisons réelles V4 P0-C et verdict d'admission bloqué. [Résultat](#cartographe-v4-p0c)
 

@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 3 décembre 2026 |
+| Dernière mise à jour | 4 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -567,6 +567,13 @@ homogènes par lignes et empreintes des fichiers. Les tests distinguent
 distance aux triangles, occupation par solide et EDT de grille.
 [Recette P0-B](../../electromechanical_engine/v4/p0_b/README.md) ·
 [Résultats](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0b)
+
+P0-C bis fournit le contrat `v4.routing-problem/1` aux jalons M0 et M1.
+Le solveur reçoit la scène sans le solide du câble à reconstruire, les poses
+terminales, les obstacles, les paramètres numériques et les objectifs. La
+comparaison à la baseline et les témoins relèvent du côté évaluateur. Les
+deux cas partagent l’extracteur et le contrat. Le cas B est réservé à R1.
+[Contrat et recette de rejeu](../../electromechanical_engine/v4/p0_c_bis/README.md)
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -1564,6 +1571,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **4 décembre 2026** — Contrat paramétrique de routage V4 et séparation des entrées de développement et d’évaluation R1 (§2.7).
 
 - **3 décembre 2026** — Environnement Windows et échange minimal P0-B éprouvés sur un témoin natif. Le moteur de recherche V4 reste **Planifié** (§2.7).
 
