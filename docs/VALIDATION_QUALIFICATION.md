@@ -4780,6 +4780,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001, MEC-ARC-001, CAB-CARTO-001 | Calcul externe et reconstruction du témoin AIRY_ETH sur clone D.0 | T-CARTO-V4-P0B : proximité, fermeture, sauvegarde, réouverture et vues | [Preuve P0-B](verification/v4/p0-b/handoff.json) | Boucle expérimentale **Implémenté** sur Windows amd64. Moteur **Planifié**, faisabilité physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Admission de cas statiques sur la fermeture D.0 du cartographe sans dock | T-CARTO-V4-P0C, criblage BRep, réouverture locale et sensibilité CAN1 | [Preuve P0-C](verification/v4/p0-c/handoff.json) | `BLOCKED_P0C`. Six liaisons examinées, zéro cas admis. Comparaison au témoin **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Scénarios paramétriques et reconstruction native sur copies de D.0 | T-CARTO-V4-P0C-BIS, ports, courbure analytique, gardes, XLinks et gains après réouverture | [Preuve P0-C bis](verification/v4/p0-c-bis/handoff.json) | Deux témoins admissibles dans leurs scénarios nominaux de niveau 1. Conception et qualification physique **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Noyau V4 M0 pour l'espace navigable du cartographe D.0 | T-CARTO-V4-M0, points, segments, arcs, couverture native et monotonie des scénarios | [Preuve M0](verification/v4/m0/handoff.json) | `PARTIAL_M0`. Noyau **Implémenté** et résultat expérimental **préliminaire**. Garde du second terminal et couverture de l'intérieur maillé **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -4961,6 +4962,42 @@ détaillées du cas B sont scellés dans l’espace d’évaluation R1. La
 séparation est procédurale sur le poste partagé.
 [Transmission et empreintes](verification/v4/p0-c-bis/handoff.json) ·
 [Contrat et rejeu](../electromechanical_engine/v4/p0_c_bis/README.md)
+
+<a id="cartographe-v4-m0"></a>
+**Espace navigable V4 M0 — 4 décembre 2026.** Le test `T-CARTO-V4-M0` rend
+`PARTIAL_M0` au niveau 1 sur Windows amd64. La contre-mesure OCCT sur copie
+fermée de D.0 réconcilie 565 occurrences solides visibles, dont 23 maillages
+retenus. L'occurrence du câble cible et 541 occurrences suffisamment
+distantes du domaine des centres sont écartées. Les 37 requêtes ont été
+gelées avant comparaison et le plus grand écart absolu observé entre
+distances aux surfaces BRep et maillage échantillonné vaut 0,00233 mm.
+L'enveloppe des écarts sur ce jeu, avec la demi-distance entre échantillons
+et la garde numérique, va de −0,01067 à +0,00299 mm. Ces mesures n'établissent
+pas de borne d'écart sur le domaine entier.
+
+| Pas global | Centres | Temps de grille | Voxel entier nominal libre / bloqué / inconnu |
+|---|---:|---:|---:|
+| 1 mm | 123 066 | 1,28 s | 0 / 9 584 / 113 482 |
+| 0,5 mm | 984 528 | 1,83 s | 0 / 270 019 / 714 509 |
+
+Le pic de mémoire du solveur atteint 490 Mio. Les trois scénarios sont
+monotones pour la croissance du gabarit à géométrie identique. Le solide
+natif associé à `o21` est valide, mais le maillage est ouvert et
+non-manifold. Son proxy d'incertitude couvre le domaine, ce qui empêche
+de classer des cellules libres. Un pas local de 0,25 mm ne réduirait pas
+cette incertitude topologique.
+
+Les ports et leurs deux droites se requêtent aux coordonnées exactes du
+contrat. OCCT mesure 3,17970 mm entre l'axe du premier terminal et le solide
+le plus proche. Sur le second, la mesure vaut 1,24099 mm face au Holybro,
+pour 1,30000 mm exigé par la règle rayon plus garde. Les deux gabarits
+respectent la garde de service aux terminaux. Le contrôle terminal sur
+l'axe et celui réalisé sur le câble natif ont chacun leur géométrie de
+référence. La prochaine décision est de réconcilier la règle terminale
+avec l'interface native et de lever localement l'incertitude sur `o21`
+par une mesure BRep ou une tessellation contrôlée avant M1. La faisabilité
+d'un parcours complet et la qualification physique demeurent **À valider**.
+[Transmission, tests et coupes](verification/v4/m0/handoff.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5753,6 +5790,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **4 décembre 2026** — M0 sur le cas A, couverture et contre-mesure de 37 requêtes sur D.0, écart terminal et intérieur de maillage ouvert. [Résultat](#cartographe-v4-m0)
 
 - **4 décembre 2026** — Admission géométrique de deux cas V4 paramétriques et gel des preuves réservées à R1. [Résultat](#cartographe-v4-p0c-bis)
 

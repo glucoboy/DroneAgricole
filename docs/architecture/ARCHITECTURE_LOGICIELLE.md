@@ -575,6 +575,19 @@ comparaison à la baseline et les témoins relèvent du côté évaluateur. Les
 deux cas partagent l’extracteur et le contrat. Le cas B est réservé à R1.
 [Contrat et recette de rejeu](../../electromechanical_engine/v4/p0_c_bis/README.md)
 
+Le noyau de requêtes M0 est **Implémenté**. Il charge
+`v4.routing-problem/1` et `v4.routing-obstacles/1` et utilise Open3D CPU pour
+la proximité aux triangles et l'occupation des coques fermées désambiguïsées.
+Les autres composantes conservent une région d'incertitude. Les distances aux
+deux gabarits +Z et au domaine érodé sont calculées séparément. La subdivision
+couvre les segments et les arcs avec des bornes de déplacement. Les grilles
+stockent les distances et les états des centres et des voxels, et les ports
+restent interrogeables à leurs coordonnées contractuelles. M0 rend
+`PARTIAL_M0` sur le cas A. La recherche de chemin M1 reste **Planifiée** et
+dépend de la résolution des incertitudes observées en M0.
+[Interface et commandes](../../electromechanical_engine/v4/m0/README.md) ·
+[Résultat sur D.0](../VALIDATION_QUALIFICATION.md#cartographe-v4-m0)
+
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
 
@@ -1571,6 +1584,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **4 décembre 2026** — Noyau M0 de proximité, occupation et primitives continues, interface Python et grilles réutilisables (§2.7).
 
 - **4 décembre 2026** — Contrat paramétrique de routage V4 et séparation des entrées de développement et d’évaluation R1 (§2.7).
 
