@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 5 décembre 2026 |
+| Dernière mise à jour | 6 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4784,6 +4784,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Réconciliation V4 M0 bis sur D.0 | T-CARTO-V4-M0-BIS, partition BRep, cylindres terminaux, raccords C1, grilles et contre-mesure OCCT | [Preuve M0 bis](verification/v4/m0-bis/handoff.json) | `READY_M0_BIS` sur A. Accès locaux démontrés au niveau 1. Parcours complet et qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Routage V4 M1 sur D.0, cas A | T-CARTO-V4-M1, A*, congés tangents, couverture continue OCCT des solides et des gabarits | [Preuve M1](verification/v4/m1/handoff.json) | `READY_M1` au niveau 1 sur Windows amd64. Construction du câble et qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Matérialisation V4 M2 du parcours F35 calculé sur D.0 | T-CARTO-V4-M2, WireFlex/ArchCable, correspondance analytique, réouverture et contrôle des gardes | [Preuve M2](verification/v4/m2/handoff.json) | `READY_R1` au niveau 1 sur Windows amd64. Qualification physique **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Réception indépendante du routage individuel V4.1 gelé sur D.0 | T-CARTO-V4-R1, deux contrats scellés, recherche autonome et réouverture native | [Preuve R1](verification/v4/r1/handoff.json) | `INCONCLUSIVE_1`. F35 admis sur les trois scénarios numériques. F40 rejeté au contrôle de capacités. Généralisation **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5148,6 +5149,49 @@ transmission.
 Le montage, la longueur de coupe, la flexion, les retenues, la CEM et
 le geste de service restent **À valider**.
 [Transmission M2](verification/v4/m2/handoff.json)
+
+<a id="cartographe-v4-r1"></a>
+**Réception indépendante V4.1 R1 — 5–6 décembre 2026.** Le test
+`T-CARTO-V4-R1` conclut `INCONCLUSIVE_1` au niveau 1 sur D.0, prototype sans
+dock, Windows amd64. Le moteur M2 et le verrou P0-B ont été vérifiés par
+empreinte. A démarre avec un reçu terminal neuf, les seules données
+autorisées et aucune partition facultative. Le verdict A et les méthodes
+d'évaluation ont été scellés avant la vérification intégrale du scellé P0-C
+bis et la révélation de B.
+
+| Cas et objectif primaire | Baseline | Témoin | Candidat R1 |
+|---|---:|---:|---:|
+| A · F35 · garde nominale minimale CAN1 (mm) | 0 | 3,750 | 3,395 |
+| B · F40 · altitude maximale du solide (mm) | 61,400 | 58,947 | — |
+
+Le cas A reçoit `GO_1` dans le périmètre numérique testé. Le premier cycle
+retrouve la longueur et la garde du parcours M2. Le second retient une
+garde BRep supérieure de 1,496 mm à M2 et inférieure de 0,355 mm au témoin,
+avec un minorant de 3,3952166 mm. Le contrat fixe 1 mm de garde et aucune
+parité chiffrée avec le témoin. L'axe mesure 74,212 mm, pour 70,793 mm en
+M2 et 123,090 mm dans la baseline et le témoin. La garde aux solides est
+de 0,930 mm. Le contrôle natif retrouve le plan à 9,04 × 10⁻¹⁴ mm près
+et couvre 564 paires, dont 10 mesurées en BRep et 554 exclues par borne
+AABB. La contre-ouverture confirme la paire critique et les six mesures
+de service. La recherche prend 326 s murales pour 2 250 721 expansions et
+74 requêtes uniques sur deux lots. Les trois refus solides relevés au
+second cycle arrivent après la dernière recherche prévue.
+
+Le cas B reçoit `INCONCLUSIVE_1`. Le contrat F40 scellé déclenche le rejet
+de l'invariant BMS UART et appuis hérités. Le catalogue des objectifs
+secondaires ne prend pas en charge `minimum_obstacle_clearance_mm`.
+Le témoin P0-C bis démontre un abaissement de 2,453 mm pour un gain requis
+de 2 mm. Baseline et témoin gardent 0,300 mm face à P72 et passent les
+scénarios à 0,15 et 0,25 mm. Le scénario complémentaire à 0,35 mm échoue.
+Le rejet intervient avant A*, sans résultat de routage ni candidat R1
+sur cette liaison.
+
+La suite nécessite une décision distincte sur la compatibilité des
+contrats d'admission et de l'interface d'exécution. Une future réception
+aveugle utilisera une autre liaison réservée. Le routage collectif et les
+caractéristiques physiques, dont le montage, la flexion, les retenues, la
+CEM et le geste de service, restent **À valider**.
+[Transmission et preuves R1](verification/v4/r1/handoff.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5941,6 +5985,7 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 ## 16. Journal de modifications
 
+- **6 décembre 2026** — Réception indépendante R1 du moteur V4.1, parcours autonome F35 et rejet du contrat F40. [Résultat](#cartographe-v4-r1)
 - **5 décembre 2026** — Reconstruction native M2 de F35, gardes après réouverture et contre-mesure de service. [Résultat](#cartographe-v4-m2)
 - **5 décembre 2026** — Recherche de trajet M1 du cas A, contrôle des congés et des gardes sur les primitives. [Résultat](#cartographe-v4-m1)
 

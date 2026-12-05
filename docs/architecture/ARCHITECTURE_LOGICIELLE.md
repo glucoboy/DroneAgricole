@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 5 décembre 2026 |
+| Dernière mise à jour | 6 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -573,7 +573,8 @@ Le solveur reçoit la scène sans le solide du câble à reconstruire, les poses
 terminales, les obstacles, les paramètres numériques et les objectifs. La
 baseline numérique publique peut fixer un seuil de gain. Les géométries
 de référence et les témoins relèvent du côté évaluateur. Les
-deux cas partagent l’extracteur et le contrat. Le cas B est réservé à R1.
+deux cas partagent l’extracteur et le format du contrat. Le cas B a été
+réservé jusqu’au scellement du résultat A dans R1.
 [Contrat et recette de rejeu](../../electromechanical_engine/v4/p0_c_bis/README.md)
 
 Le noyau de requêtes M0 est **Implémenté**. Il charge
@@ -651,8 +652,17 @@ disponibles. L’objectif d’altitude utilise le solide avec ses faces
 terminales. La boucle de recherche conserve les mesures par primitive et
 réapplique les refus au graphe dans le budget M1. Les profils et la
 résolution restent ceux de M1. Un essai analytique vérifie cette
-rétroaction. Le rejeu complet de A et B relève de R1.
+rétroaction.
 [Interface et commandes](../../electromechanical_engine/v4/m1/README.md)
+
+R1 a reproduit la chaîne autonome de F35 et confirmé son candidat après
+réouverture native. Sur F40, la vérification des capacités rejette le
+libellé d'invariant relatif à la liaison BMS UART et aux appuis hérités.
+Le catalogue accepte l'altitude maximale du solide comme objectif
+primaire. Il lui manque la garde minimale aux obstacles comme métrique
+secondaire. La compatibilité des contrats P0-C bis avec l'interface
+d'exécution est **À valider** pour généraliser le routage individuel.
+[Résultat R1](../VALIDATION_QUALIFICATION.md#cartographe-v4-r1)
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -1651,6 +1661,7 @@ rend `FINAL_NO_GO`.
 
 ## Journal de modifications
 
+- **6 décembre 2026** — Limites d'admission des contrats observées en réception indépendante R1 (§2.7).
 - **5 décembre 2026** — Matérialisation native, contrôle après réouverture et comparaison avec le plan M1 (§2.7).
 - **5 décembre 2026** — A* spatial M1, congés analytiques, lots OCCT de primitives et transmission du plan de routage (§2.7).
 
