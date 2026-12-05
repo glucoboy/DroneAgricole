@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 4 décembre 2026 |
+| Dernière mise à jour | 5 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4782,6 +4782,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Scénarios paramétriques et reconstruction native sur copies de D.0 | T-CARTO-V4-P0C-BIS, ports, courbure analytique, gardes, XLinks et gains après réouverture | [Preuve P0-C bis](verification/v4/p0-c-bis/handoff.json) | Deux témoins admissibles dans leurs scénarios nominaux de niveau 1. Conception et qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Noyau V4 M0 pour l'espace navigable du cartographe D.0 | T-CARTO-V4-M0, points, segments, arcs, couverture native et monotonie des scénarios | [Preuve M0](verification/v4/m0/handoff.json) | `PARTIAL_M0`. Noyau **Implémenté** et résultat expérimental **préliminaire**. Garde du second terminal et couverture de l'intérieur maillé **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Réconciliation V4 M0 bis sur D.0 | T-CARTO-V4-M0-BIS, partition BRep, cylindres terminaux, raccords C1, grilles et contre-mesure OCCT | [Preuve M0 bis](verification/v4/m0-bis/handoff.json) | `READY_M0_BIS` sur A. Accès locaux démontrés au niveau 1. Parcours complet et qualification physique **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Routage V4 M1 sur D.0, cas A | T-CARTO-V4-M1, A*, congés tangents, couverture continue OCCT des solides et des gabarits | [Preuve M1](verification/v4/m1/handoff.json) | `READY_M1` au niveau 1 sur Windows amd64. Construction du câble et qualification physique **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5046,6 +5047,56 @@ FreeCAD, les régressions P0-B et la finalisation T0 passent. La revue
 indépendante ouvre l'expérimentation M1 dans ce périmètre. La traversée
 avec rayons et tangentes, ainsi que l'admission physique, restent **À valider**.
 [Transmission, limites et recettes](verification/v4/m0-bis/handoff.json)
+
+<a id="cartographe-v4-m1"></a>
+**Routage adaptatif V4 M1 — 5 décembre 2026.** Le test `T-CARTO-V4-M1`
+examine le seul cas A de D.0, prototype sans dock, Windows amd64. Les
+deux poches du graphe strict restent disjointes à 0,5 mm, y compris
+avec 26 voisins dans la relecture indépendante. Le seuil interne initial
+de 160 000 expansions interrompt la recherche avant la connexion des ports.
+Les centres proches des deux amorces appartiennent à la même composante
+du masque optimiste. Une reprise bornée à un million d'expansions par
+profil relie les ports. Les premiers raccourcis manquent de longueur
+pour les congés. Le réglage local reprend les squelettes déjà calculés
+et ajuste les intersections des droites. Le rayon et les ports restent
+ceux du contrat.
+
+Le parcours retenu entre CA01 J508 et AD&IO comporte 11 primitives, dont
+deux cylindres à faces planes et quatre arcs de rayon 5 mm. Les axes et
+tangentes terminales, les droites minimales de 5 et 2,5 mm et la continuité
+C1 sont vérifiés. L'axe mesure 70,793 mm et son altitude maximale est
+143,461 mm. La baseline publique donne un axe de 123,090 mm et une garde
+de service nulle aux deux centrages. Le minorant de garde continue aux
+solides est de 0,509660 mm pour un seuil de 0,1 mm. Les gabarits sont
+contrôlés séparément avec un seuil de 1 mm chacun.
+
+| Course de service | CAN1-52.85, minorant (mm) | CAN1-53.2, minorant (mm) | Primitives libres |
+|---|---:|---:|---:|
+| Nominal, 7 mm | 1,899594 | 2,239409 | 11/11 |
+| Sensibilité, 5 mm | 1,899678 | 2,239409 | 11/11 |
+| Contraignant, 10 mm | 1,899594 | 2,239409 | 11/11 |
+
+Le premier lot mesure 38 primitives et établit quatre parcours
+admissibles. La seconde passe vise 2,399595 mm aux deux gabarits. Ses
+34 contre-mesures supplémentaires rejettent quatre alternatives sur les
+gardes aux solides ou aux gabarits. La meilleure garde mesurée reste
+celle du premier lot. Les deux passes résolvent 37 états de primitive
+indéterminés du modèle sans contradiction libre–bloqué. Le calcul et les
+lots prennent 235,6 s hors recherche des squelettes, dont 94,2 et 88,9 s
+pour OCCT. Le solveur culmine à 754 Mio et les deux processus FreeCAD à
+1 347 Mio au plus. Les copies D.0 et les sources sont contrôlées par
+empreinte.
+
+Les 33 régressions M0 bis et 17 tests M1 réussissent. La revue indépendante
+confirme notamment la continuité, les rayons, les gardes sur les
+primitives et l'intégrité de la fermeture. Les cinq contrats T0 passent.
+Le plan pour le Wire, la revue et les vues du cartographe sont référencés
+par empreinte dans la [transmission M1](verification/v4/m1/handoff.json).
+
+La conclusion porte sur la faisabilité numérique. La création du volume
+de câble natif, son recalcul et sa vérification après réouverture relèvent
+de M2. La longueur de coupe, le rayon physique et le geste de service
+restent **À valider**.
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5838,6 +5889,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 
 ## 16. Journal de modifications
+
+- **5 décembre 2026** — Recherche de trajet M1 du cas A, contrôle des congés et des gardes sur les primitives. [Résultat](#cartographe-v4-m1)
 
 - **4 décembre 2026** — M0 bis sur D.0, gardes des cylindres terminaux, partition du cadre et deux voisinages libres vérifiés. [Résultat](#cartographe-v4-m0-bis)
 

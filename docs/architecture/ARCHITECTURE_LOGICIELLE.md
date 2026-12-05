@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 4 décembre 2026 |
+| Dernière mise à jour | 5 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -553,10 +553,10 @@ de boîtes a manqué la nouvelle interférence exacte.
 [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 
 <a id="moteur-mecatronique-v4"></a>
-### 2.7 Moteur de conception mécatronique V4 — Planifié
+### 2.7 Moteur de conception mécatronique V4
 
-Le solveur hors ligne prendra les données du cartographe par interfaces et
-repères explicites. Sa généricité couvre les variantes utiles au prototype
+Le solveur hors ligne prend les données du cartographe par interfaces et
+repères explicites. Son périmètre couvre les variantes utiles au prototype
 sans dock d'ORCH-CAO-MASSE-1. Les hypothèses physiques restent sourcées et
 **À valider**. P0-B a éprouvé les deux processus sous Windows amd64. Le
 calcul externe utilise CPython 3.12.13 et Open3D CPU 0.20.0 dans un venv
@@ -571,7 +571,8 @@ distance aux triangles, occupation par solide et EDT de grille.
 P0-C bis fournit le contrat `v4.routing-problem/1` aux jalons M0 et M1.
 Le solveur reçoit la scène sans le solide du câble à reconstruire, les poses
 terminales, les obstacles, les paramètres numériques et les objectifs. La
-comparaison à la baseline et les témoins relèvent du côté évaluateur. Les
+baseline numérique publique peut fixer un seuil de gain. Les géométries
+de référence et les témoins relèvent du côté évaluateur. Les
 deux cas partagent l’extracteur et le contrat. Le cas B est réservé à R1.
 [Contrat et recette de rejeu](../../electromechanical_engine/v4/p0_c_bis/README.md)
 
@@ -603,12 +604,34 @@ commence à la section intérieure avec tangente commune. `terminal_join_query`
 applique le contrôle continu de la capsule depuis cette section et vérifie
 le rayon minimal des arcs. Le segment droit terminal et le début du raccord
 partagent le disque de section. Les primitives suivantes gardent leurs propres
-contrôles. Le verdict `READY_M0_BIS` ouvre la recherche M1 **Planifiée** sur
-le cas A. Le graphe de positions et les poches locales validées servent à
-l'expérimentation. La traversée complète et les marges physiques restent
-**À valider**.
+contrôles. Le verdict `READY_M0_BIS` ouvre la recherche M1 sur le cas A.
 [Interface de réconciliation](../../electromechanical_engine/v4/m0/README.md#m0-bis) ·
 [Validation de M0 bis](../VALIDATION_QUALIFICATION.md#cartographe-v4-m0-bis)
+
+M1 est **Implémenté** pour A. Un A* de positions à 26 voisins explore les
+centres à 0,5 mm et se raccorde aux ports par des liens hors grille. Le coût
+en mm est la longueur pondérée par des pénalités positives de proximité et
+d'incertitude. La distance euclidienne borne le coût restant dans le graphe.
+La connexité à cette résolution et les refus du modèle maillé
+restent des diagnostics de recherche. Les raccourcis, la reprise
+des retraits et le réglage local produisent des intersections de droites
+pour un Wire à congés constants. Le contrôle analytique vérifie les
+tangentes, les longueurs droites, le domaine et l'absence
+d'auto-interférence du balayage.
+
+Le processus FreeCAD séparé mesure les axes des primitives entières, y
+compris les arcs, avec classification de la matière et bornes des
+occurrences exclues. Les cylindres plans des ports réemploient leur reçu
+M0 bis. Le cache des lots relie scène, contrat, gel et primitive. Les
+preuves natives restent distinctes des états de proposition. Les
+minorants locaux peuvent couvrir un voisinage par décroissance
+1-Lipschitz. Les gardes des gabarits restent propres à chaque scénario.
+Les états indéterminés et les refus de capsule restent attribués à leurs
+intervalles. Le plan transmet le trajet et ses preuves par primitive.
+La reconstruction sur copie, la fraîcheur et la garde du câble natif
+sauvegardé relèvent de M2 **Planifié**.
+[Recette M1](../../electromechanical_engine/v4/m1/README.md) ·
+[Résultat M1](../VALIDATION_QUALIFICATION.md#cartographe-v4-m1)
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -624,8 +647,8 @@ identifie un coût de calcul qui le justifie.
 [`V3Search`](../../convergence_manager/src/V3Search.cpp) et `cartographe_reroute`
 restent les références historiques de la recherche par déplacements de nœuds
 et criblage de boîtes sur D.0. Leur domaine AIRY et leur score sont propres à
-cette campagne. Le cœur de recherche V4 sera conçu à partir des besoins des
-cas d'essai. Leur séparation et les preuves attendues sont cadrées dans
+cette campagne. La recherche V4 déroule ses jalons sur les cas d'essai.
+Leur séparation et les preuves attendues sont cadrées dans
 [DOC-VAL](../VALIDATION_QUALIFICATION.md#cartographe-v4-p0a).
 
 ## 3. Contexte et déploiement
@@ -1606,6 +1629,8 @@ pose. La réception du banc reste conditionnelle et le contrôle de H-01
 rend `FINAL_NO_GO`.
 
 ## Journal de modifications
+
+- **5 décembre 2026** — A* spatial M1, congés analytiques, lots OCCT de primitives et transmission du plan de routage (§2.7).
 
 - **4 décembre 2026** — M0 bis, occupation de matière bornée par le BRep, cylindre terminal exact et raccord tangent avec preuve locale (§2.7).
 

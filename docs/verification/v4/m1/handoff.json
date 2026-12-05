@@ -1,0 +1,681 @@
+{
+  "schema": "v4.mission-handoff/1",
+  "mission": "M1 révisé",
+  "status": "READY_M1",
+  "base_commit": "d22de88fd9715291e1255d459ccc332069c71f1b",
+  "branch": "codex/v4-cartographer-redesign",
+  "verification_id": "T-CARTO-V4-M1",
+  "configuration": {
+    "prototype": "prototype_cartographe",
+    "dock": false,
+    "scene": "D.0",
+    "case": "A",
+    "level": 1,
+    "frame": "assembly_root",
+    "unit": "mm"
+  },
+  "input_refs": {
+    "handoffs": [
+      {
+        "path": "docs/verification/v4/p0-a/handoff.json",
+        "sha256": "37ca184715cc0859cf549dfe7cdf6c8e6390a19514b657ea9bd732707a4ab3b4",
+        "bytes": 7299
+      },
+      {
+        "path": "docs/verification/v4/p0-b/handoff.json",
+        "sha256": "8883d1640e78f31c43759b0e2a50e79bc2220a64fc047ed09c18eb8265eaa49a",
+        "bytes": 19393
+      },
+      {
+        "path": "docs/verification/v4/p0-c-bis/handoff.json",
+        "sha256": "1c4a32281358fda1bf816a4ae2e488410c169042b577cdd92fa8dae309adae4f",
+        "bytes": 8815
+      },
+      {
+        "path": "docs/verification/v4/m0/handoff.json",
+        "sha256": "7346b0b38d3696f4b3f63858a44dfcf388d4373966719fec34a5b6b2a168039a",
+        "bytes": 20736
+      },
+      {
+        "path": "docs/verification/v4/m0-bis/handoff.json",
+        "sha256": "7d38f3bc560fefdec32b0881bd2edf634e1ef2fa8923dcfae3146b9340182325",
+        "bytes": 56285
+      }
+    ],
+    "solver_payload": [
+      {
+        "path": "docs/verification/v4/p0-c-bis/case-a.json",
+        "sha256": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "bytes": 11845
+      },
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/extract.json",
+        "sha256": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "bytes": 10727
+      },
+      {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/solver-scene.npz",
+        "sha256": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "bytes": 19569868
+      }
+    ],
+    "d0_closure": {
+      "path": "docs/verification/v3/d0/source_closure.json",
+      "sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c"
+    },
+    "initial_native_receipt": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/native-results.json",
+      "sha256": "f554a900e91cb9378d5ab489163fc9b224c13e508f2ea7f962cb330ab399b1bc",
+      "bytes": 150007
+    },
+    "initial_native_queries": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/native-queries.json",
+      "sha256": "f2630da462e225f2ccd6b72c0c4d3a9479b515593e8b9842692e5be85c4ededd",
+      "bytes": 4879
+    },
+    "initial_partition": {
+      "path": ".runtime/v4/m0-bis/20261204T202310Z/native-retry/occupancy-bounds.npz",
+      "sha256": "8a451032192e187d3fbdfd310c1da3f66bd468bd1d1c6b0401f2c3182fdd817b",
+      "bytes": 9067
+    },
+    "public_baseline": "docs/verification/v4/p0-c-bis/handoff.json#/case_a/baseline"
+  },
+  "environment_ref": {
+    "path": "docs/verification/v4/p0-b/environment.json",
+    "sha256": "ee08cca655ada9c4c197bf826d492ac74e98990f7f0777de3fb71325760ac234",
+    "bytes": 17417
+  },
+  "commands": {
+    "initial_and_graph": {
+      "argv": [
+        ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.run"
+      ],
+      "outputs": [
+        ".runtime/v4/m1/run-20261205-m1",
+        ".runtime/v4/m1/run-20261205-m1-adapt"
+      ],
+      "frozen_algorithm_refs": [
+        ".runtime/v4/m1/run-20261205-m1/protocol.json",
+        ".runtime/v4/m1/run-20261205-m1-adapt/protocol.json"
+      ]
+    },
+    "solve_and_measure": [
+      ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m1.run",
+      ".runtime/v4/m1/run-20261205-m1-proof",
+      "--skeletons-from",
+      ".runtime/v4/m1/run-20261205-m1-adapt"
+    ],
+    "native_batches": [
+      [
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.native",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\input",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\queries-1.json",
+        "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\native-1"
+      ],
+      [
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.native",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\input",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\queries-2.json",
+        "93e0ef53fdb375afa80fe2cfca53a285ec49dbe27af3ca773a3afd7790cffe92",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\m1\\run-20261205-m1-proof\\native-2"
+      ]
+    ],
+    "render": [
+      "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m1.views",
+      ".runtime/v4/m1/run-20261205-m1-proof"
+    ],
+    "render_refusal": [
+      "C:/Program Files/FreeCAD 1.1/bin/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m1.views",
+      ".runtime/v4/m1/run-20261205-m1-proof",
+      "--trial",
+      "2",
+      "1"
+    ],
+    "t0": [
+      ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "electromechanical_engine.v4.m1.evidence",
+      ".runtime/v4/m1/run-20261205-m1-proof"
+    ],
+    "independent_review": [
+      ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      ".runtime/v4/m1/review-20261205T120631370Z/independent_route.py",
+      ".runtime/v4/m1/run-20261205-m1-proof"
+    ],
+    "replay_readme": "electromechanical_engine/v4/m1/README.md"
+  },
+  "measurements": {
+    "initial_graph_trial": {
+      "status": "INCONCLUSIVE_M1",
+      "stop": "cycle_budget",
+      "cycles": 4,
+      "elapsed_s": 81.20665020006709,
+      "expansions": 2560000,
+      "unique_queries": 0,
+      "solver_peak_working_set_bytes": 801161216
+    },
+    "bounded_graph_restart": {
+      "status": "INCONCLUSIVE_M1",
+      "stop": "cycle_budget",
+      "cycles": 4,
+      "elapsed_s": 127.07726200006437,
+      "expansions": 4413123,
+      "unique_queries": 0,
+      "solver_peak_working_set_bytes": 800194560
+    },
+    "adaptation": "Arrêt interne à 160 000 expansions malgré un masque optimiste connexe près des deux amorces. Reprise unique à 1 000 000 d’expansions par profil, puis correction des retraits des congés sur les squelettes calculés. Aucun lot OCCT consommé durant ces passes de graphe.",
+    "strict_free": {
+      "resolution_mm": 0.5,
+      "free_voxels": 2771,
+      "free_centers": 3875,
+      "shared_components": 0,
+      "neighbor_diagnostics": [
+        6,
+        18,
+        26
+      ]
+    },
+    "cycles": [
+      {
+        "cycle": 1,
+        "service_target_mm": 1.0,
+        "profiles": [
+          {
+            "profile": 0,
+            "expansions": 252679,
+            "states": 267465,
+            "cost": 69.78178920068257,
+            "seconds": 2.5713899000547826
+          },
+          {
+            "profile": 1,
+            "expansions": 282381,
+            "states": 299234,
+            "cost": 73.23971663752673,
+            "seconds": 2.900471100001596
+          },
+          {
+            "profile": 2,
+            "expansions": 305663,
+            "states": 326803,
+            "cost": 76.17013097544445,
+            "seconds": 3.187624300015159
+          },
+          {
+            "profile": 3,
+            "expansions": 251412,
+            "states": 267319,
+            "cost": 68.76309313456281,
+            "seconds": 2.581574199954048
+          }
+        ],
+        "filleted_candidates": 12,
+        "measured_candidates": 4,
+        "admissible_candidates": 4,
+        "nominal_primitive_refusals": 0,
+        "cache_hits": 0,
+        "solver_seconds": 25.969372599967755,
+        "native_seconds": 94.15076709992718,
+        "native_queries": 38,
+        "native_peak_rss_bytes": 1411870720,
+        "native_feedback_locations": 0
+      },
+      {
+        "cycle": 2,
+        "service_target_mm": 2.3995947215650553,
+        "profiles": [
+          {
+            "profile": 0,
+            "expansions": 257431,
+            "states": 272531,
+            "cost": 70.38702869596906,
+            "seconds": 2.624578099930659
+          },
+          {
+            "profile": 1,
+            "expansions": 284603,
+            "states": 301837,
+            "cost": 73.52208066334785,
+            "seconds": 2.9019727000268176
+          },
+          {
+            "profile": 2,
+            "expansions": 304835,
+            "states": 326361,
+            "cost": 76.18343403812104,
+            "seconds": 3.16315629996825
+          },
+          {
+            "profile": 3,
+            "expansions": 253859,
+            "states": 270227,
+            "cost": 69.12618577772193,
+            "seconds": 2.619466800009832
+          }
+        ],
+        "filleted_candidates": 6,
+        "measured_candidates": 4,
+        "admissible_candidates": 0,
+        "nominal_primitive_refusals": 7,
+        "cache_hits": 4,
+        "solver_seconds": 25.744369800086133,
+        "native_seconds": 88.94741579995025,
+        "native_queries": 34,
+        "native_peak_rss_bytes": 1411219456,
+        "native_feedback_locations": 5
+      }
+    ],
+    "distinct_fit_polygons": 1166,
+    "native_measurements": 72,
+    "native_unresolved_queries": 0,
+    "reused_profile_expansions": 2192863,
+    "model_native_transitions": [
+      {
+        "cycle": 1,
+        "artifact": ".runtime/v4/m1/run-20261205-m1-proof/cycle-1.json",
+        "sha256": "bf4e999760e28de50d6758c7de8385c524f1572952c14db583c9d76a0bd9b59f",
+        "transitions": {
+          "FREE->FREE": 16,
+          "UNKNOWN->FREE": 30
+        },
+        "conflicts": []
+      },
+      {
+        "cycle": 2,
+        "artifact": ".runtime/v4/m1/run-20261205-m1-proof/cycle-2.json",
+        "sha256": "5a545497f67d1108201ba90b2de57a3cce87f4080a843fc9f1546a1e15bb803e",
+        "transitions": {
+          "FREE->FREE": 32,
+          "UNKNOWN->FREE": 7,
+          "BLOCKED->BLOCKED": 7
+        },
+        "conflicts": []
+      }
+    ],
+    "elapsed_after_graph_s": 235.5602298999438,
+    "solver_peak_working_set_bytes": 790781952,
+    "objective": "maximize_min_service_clearance",
+    "axis_length_mm": 70.79289398483297,
+    "public_baseline_axis_length_mm": 123.09038140767306,
+    "max_z_mm": 143.46096399008368,
+    "effective_terminal_straights_mm": [
+      6.130265335799045,
+      2.9609639890836945
+    ],
+    "bend_radius_mm": 5.000000001,
+    "primitive_counts": {
+      "plan": 11,
+      "terminal": 2,
+      "segment": 5,
+      "arc": 4
+    },
+    "swept_domain_lower_mm": 4.036301434033835,
+    "scenarios": {
+      "nominal": {
+        "state": "FREE",
+        "solid_lower_mm": 0.5096603758949705,
+        "solid_required_mm": 0.1,
+        "service_lower_mm": {
+          "CAN1-52.85": 1.899594721565055,
+          "CAN1-53.2": 2.2394094443677997
+        },
+        "service_required_mm": 1.0,
+        "unresolved": 0
+      },
+      "sensibilite": {
+        "state": "FREE",
+        "solid_lower_mm": 0.5096603758949705,
+        "solid_required_mm": 0.1,
+        "service_lower_mm": {
+          "CAN1-52.85": 1.8996788775154927,
+          "CAN1-53.2": 2.2394094443677997
+        },
+        "service_required_mm": 1.0,
+        "unresolved": 0
+      },
+      "contraignant": {
+        "state": "FREE",
+        "solid_lower_mm": 0.5096603758949705,
+        "solid_required_mm": 0.1,
+        "service_lower_mm": {
+          "CAN1-52.85": 1.899594721565055,
+          "CAN1-53.2": 2.2394094443677997
+        },
+        "service_required_mm": 1.0,
+        "unresolved": 0
+      }
+    },
+    "stop": "bounded_optimization"
+  },
+  "checks": {
+    "m0_bis_regressions": {
+      "solver": 21,
+      "native": 6,
+      "p0_b": 6
+    },
+    "m1_tests": {
+      "solver": 10,
+      "native": 7
+    },
+    "python_compile": {
+      "passed_modules": 11
+    },
+    "t0": {
+      "passed_contracts": 5,
+      "exit_code": 0
+    },
+    "independent_review": {
+      "verdict": "favorable",
+      "max_c1_residual": 4.670282840061651e-15,
+      "max_arc_reconstruction_error_mm": 2.765467515717228e-13
+    },
+    "source_integrity": {
+      "d0_and_two_read_only_copies": "150 fichiers par fermeture, empreintes vérifiées",
+      "evaluation_access": "Trois entrées publiques A. Données de référence géométriques et B réservés.",
+      "generated_runtime_ignored_by_git": true
+    },
+    "views": "Vue 3D et trois coupes du parcours retenu et du premier candidat refusé visuellement contrôlées.",
+    "not_executed": [
+      "Construction ou réouverture d’un câble candidat M2",
+      "Évaluation réservée R1",
+      "Essais physiques"
+    ]
+  },
+  "artifacts": {
+    "plan": {
+      "path": ".runtime/v4/m1/run-20261205-m1-proof/route.json",
+      "sha256": "e4747e3261581cf12bee2b1d31f689524075641f8f93947bc7f8184e6952d795",
+      "bytes": 96111
+    },
+    "protocol": {
+      "path": ".runtime/v4/m1/run-20261205-m1-proof/protocol.json",
+      "sha256": "751ecb98cd09ff6214131d4fcf2940068cd43499f9c9b512a3e355b8f883b982",
+      "bytes": 4896
+    },
+    "summary": {
+      "path": ".runtime/v4/m1/run-20261205-m1-proof/summary.json",
+      "sha256": "94779f5916b487920a350049fa2bca64100ad25196404a16bcb0f8bdeeba54cb",
+      "bytes": 2888
+    },
+    "strict_free": {
+      "path": ".runtime/v4/m1/run-20261205-m1-proof/strict-free.json",
+      "sha256": "2d8a2c2d7922c15e05c92d7a019bcea11c783e223a36e3f009baba3f7298fdec",
+      "bytes": 3537
+    },
+    "cycle_logs": [
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/cycle-1.json",
+        "sha256": "bf4e999760e28de50d6758c7de8385c524f1572952c14db583c9d76a0bd9b59f",
+        "bytes": 479420
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/cycle-2.json",
+        "sha256": "5a545497f67d1108201ba90b2de57a3cce87f4080a843fc9f1546a1e15bb803e",
+        "bytes": 314132
+      }
+    ],
+    "native_lots": [
+      {
+        "freeze": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/queries-1.json",
+          "sha256": "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+          "bytes": 14495
+        },
+        "receipt": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/native-1/native-results.json",
+          "sha256": "78fc094cf2946535eda6eebf99ba0432fbeae677c5c9ed090d91688ef90075ad",
+          "bytes": 130405
+        },
+        "log": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/native-1.log",
+          "sha256": "7777f9595c8114978d43d5f736fa2898ee145b002319068cfad8da1f2e9f00ce",
+          "bytes": 344
+        }
+      },
+      {
+        "freeze": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/queries-2.json",
+          "sha256": "93e0ef53fdb375afa80fe2cfca53a285ec49dbe27af3ca773a3afd7790cffe92",
+          "bytes": 12933
+        },
+        "receipt": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/native-2/native-results.json",
+          "sha256": "a90fedaff9cf340059bbb4c0537167e421515f480a96be87cccad6e664ffd3e8",
+          "bytes": 116982
+        },
+        "log": {
+          "path": ".runtime/v4/m1/run-20261205-m1-proof/native-2.log",
+          "sha256": "f6d29846be2b72e1090beaec58d91956b62391a0fa9ccc1c4c20a528b274f49e",
+          "bytes": 344
+        }
+      }
+    ],
+    "graph_trials": [
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1/protocol.json",
+        "sha256": "7c2911ca4a1be9dd01c5e414f831cd6f79244d02a67387c178f28fbcd8f58b78",
+        "bytes": 3936
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1/summary.json",
+        "sha256": "de070b6b11ee610c760eac270ace858d8d48bab4b7761cb3576d7566a59c5456",
+        "bytes": 553
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/protocol.json",
+        "sha256": "d2083b8e170ea31d44a287aeb1fec8f594702119e79b4cdbc4d766a4e38a2fea",
+        "bytes": 3937
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/summary.json",
+        "sha256": "342f7a4906e1955ff2494aea3efc44fdb4a3419eadc4f1f8c4e4f7aef327ae88",
+        "bytes": 561
+      }
+    ],
+    "computed_skeletons": [
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/proposals-1.json",
+        "sha256": "fb4cf4922a0fee87f8cde9971b3b11f84a9dbf595bec538b0d1c32b09134a4ae",
+        "bytes": 38187
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/proposals-2.json",
+        "sha256": "9184b90f6b9986994efd4c2d4caefa174058fac34155983950774da581081790",
+        "bytes": 38368
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/proposals-3.json",
+        "sha256": "4cde8e5aac767cf9013912bc10d948b1db7980100b770ce858cf03a48e2b8d9f",
+        "bytes": 38543
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-adapt/proposals-4.json",
+        "sha256": "7aeb46bae3639257bdfd89730021acc0e22a9b1d4e584417b22b94e0aff6d3d5",
+        "bytes": 38652
+      }
+    ],
+    "views": [
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/route-3d.png",
+        "sha256": "fa2a45f3950d071e99ca14d04ed7db23a77e51282eb40fec38a2647fe82888f7",
+        "bytes": 597308
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/route-cuts.png",
+        "sha256": "7507dfaa32b03318512d6431dcf3b0472579cff1f0a5a9f5e69eb531dc49c41b",
+        "bytes": 117231
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/essai-2-1-3d.png",
+        "sha256": "c60a33442e144a1aaa209f0fab47fd7ff86351d01817435b7a3db8cf10f6df21",
+        "bytes": 595021
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/essai-2-1-cuts.png",
+        "sha256": "1081927dcc7ae8fd187aa0c1ac99a99c709567f4d364126b6de7a3bf8cf1fb00",
+        "bytes": 125254
+      }
+    ],
+    "exploratory_skeleton_view": {
+      "path": ".runtime/v4/m1/run-20261205-m1-adapt/route-3d.png",
+      "sha256": "a211418a7f3d1c82b2e89e2baaec3236af9c01ce1e5eac0ca6c40b03d8558a61",
+      "bytes": 626614
+    },
+    "independent": [
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/independent-route.json",
+        "sha256": "e24c94478cba002c1e7a69c8b09791086cd22b9bd76894aebc31d19126d17b21",
+        "bytes": 3344
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/closure-sha256.json",
+        "sha256": "401fe307ef07b531eecb3c6beeae6799bd6fbe613f24ab4a09dab95eace57b40",
+        "bytes": 499
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/references-sha256.json",
+        "sha256": "cba3a10d0e0574b26d630afd8e8748496d229ab0df147360dba5380aa7b65118",
+        "bytes": 2469
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/connectivity.json",
+        "sha256": "115d2ea62842ea7cb2bc35fc4cf47acd80b19792620bc20488fcc45e807d4762",
+        "bytes": 2483
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/model-native-transitions.json",
+        "sha256": "9fc47288dd7d2395b39b926ddab9240edd5d332a3a6b1f22d9cf3d613caf67d8",
+        "bytes": 602
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/independent_route.py",
+        "sha256": "751393c62d539ceae92f89eef931f537bcea151ff51f0f9b4b07b47739741471",
+        "bytes": 19689
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/review.json",
+        "sha256": "d0f2baa01ecc8142a42d27515fb5ce1eb4aa3058ffe632107d748153ab11b1fa",
+        "bytes": 4551
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/t0-recheck.log",
+        "sha256": "f3645caf0eb3c6274bdc74861ba0782fa666c4e39e51340cc04ac303429c09d2",
+        "bytes": 10
+      }
+    ],
+    "test_receipts": [
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/tests-solver.log",
+        "sha256": "e3db02355213a6e9491abf67c4cfe1c55ab321131c1ff36e507ef35b60ad6799",
+        "bytes": 3654
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/tests-native.log",
+        "sha256": "bd4028794c2cba5742adec0362b2f26139e3f67c74f6810bcf7c016161f0233c",
+        "bytes": 1191
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/p0b-smoke.json",
+        "sha256": "c789db3a6bbde57f0db11ea37c2dfb0dd3506158930bb026761e877c7b7f2c8e",
+        "bytes": 5841
+      },
+      {
+        "path": ".runtime/v4/m1/tests-solver-m1.log",
+        "sha256": "7bc402e32226698332007e1a43abfba5aca828e278396c2acf97c7617df0d477",
+        "bytes": 1666
+      },
+      {
+        "path": ".runtime/v4/m1/tests-native-m1.log",
+        "sha256": "d49d9ee47d39cd6ad071ff12c1992c0e89918491f218a59b44c1f529844ec537",
+        "bytes": 1106
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/m1-tests-solver.log",
+        "sha256": "7bc402e32226698332007e1a43abfba5aca828e278396c2acf97c7617df0d477",
+        "bytes": 1666
+      },
+      {
+        "path": ".runtime/v4/m1/review-20261205T120631370Z/m1-tests-native.log",
+        "sha256": "177d063340690bc4dcc70cb0fef2737ea123124d5b8913f5421212e94e088df5",
+        "bytes": 1106
+      }
+    ],
+    "t0": [
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/run_request.json",
+        "sha256": "d6dec00d91e94ae152ab7a0d889b4f32a869f2eecbbaf1c2340e892504ae0a9e",
+        "bytes": 2237
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/t0_run_manifest.json",
+        "sha256": "e77f654492ebd5530232c810c492ab98518bdd0efc3c1a52c2eeda055089fdf5",
+        "bytes": 3146
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/t0_metrics.json",
+        "sha256": "af2cd3cde36661e423b58ec2c17d6ef32d4fa6c4b858a7708faa23f7b072f0a7",
+        "bytes": 1869
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/artifacts.json",
+        "sha256": "c294e8b6fa6dec9e4861cd900e685331889e3174ca58caffd37e9cb350f4d1f2",
+        "bytes": 6094
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/events.jsonl",
+        "sha256": "6f85902764f81e1e1584f487873c38963355aa911c1fd558f5d8637bb6431d83",
+        "bytes": 1149
+      },
+      {
+        "path": ".runtime/v4/m1/run-20261205-m1-proof/t0-check.json",
+        "sha256": "6a0df78265c336949eca46f150a9b58689018dc1dc183da586aea89d525e8975",
+        "bytes": 193
+      }
+    ]
+  },
+  "blockers": [],
+  "limits": [
+    "Faisabilité géométrique de niveau 1 sur A et D.0, Windows amd64. La garde des capsules intérieures est conservative.",
+    "Garde de service maximale parmi les parcours admissibles mesurés. L’exhaustivité et l’optimum continu restent inconnus.",
+    "Reprise locale sur les squelettes calculés. Les coûts A* initiaux ne sont pas recalculés dans ces deux passes.",
+    "Longueur de coupe, rayon physique, montage et geste de service À valider."
+  ],
+  "next_action": "Sur autorisation du jalon M2, construire le Wire à congés constants sur copie D.0 et contrôler le câble sauvegardé puis rouvert avec ce plan et ses trois scénarios."
+}
