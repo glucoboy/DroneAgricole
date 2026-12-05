@@ -127,7 +127,7 @@ def measure_terminals(problem, obstacles, excluded_bounds, start):
         for scenario in problem["scenarios"]:
             key = scenario["id"]
             solid_margin = scenario.get("obstacle_clearance_mm", {"value": base_margin})["value"]
-            service_margin = value(scenario, "service_clearance_mm")
+            service_margin = value(scenario, "service_clearance_mm") if service_parts[key] else 0.
             states = {"domain": domain_state,
                       "solid": clearance_state(cylinder_solids, solid_margin, volume_tolerance)}
             services = {}

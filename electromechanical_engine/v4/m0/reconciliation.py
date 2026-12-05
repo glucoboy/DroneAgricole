@@ -227,6 +227,7 @@ def load_reconciliation(problem, scene, path, *, expected_sha256):
             and evidence["inventory"]["reference_mapping_verified"] is True
             and evidence["distance_tolerance_mm"] == problem.distance_tolerance_mm,
             path, "identité du reçu natif incompatible")
-    return Reconciliation(problem, scene, load_occupancy(scene, path, evidence["occupancy"]),
+    occupancy = evidence.get("occupancy")
+    return Reconciliation(problem, scene, load_occupancy(scene, path, occupancy) if occupancy else None,
                           load_terminals(problem, evidence["terminals"], path), expected_sha256,
                           load_local_clearances(problem, path, evidence))

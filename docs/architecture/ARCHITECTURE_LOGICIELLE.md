@@ -628,10 +628,31 @@ minorants locaux peuvent couvrir un voisinage par décroissance
 1-Lipschitz. Les gardes des gabarits restent propres à chaque scénario.
 Les états indéterminés et les refus de capsule restent attribués à leurs
 intervalles. Le plan transmet le trajet et ses preuves par primitive.
-La reconstruction sur copie, la fraîcheur et la garde du câble natif
-sauvegardé relèvent de M2 **Planifié**.
 [Recette M1](../../electromechanical_engine/v4/m1/README.md) ·
 [Résultat M1](../VALIDATION_QUALIFICATION.md#cartographe-v4-m1)
+
+M2 est **Implémenté** pour la matérialisation du plan A sur une copie de
+D.0. Le WireFlex consomme les intersections M1 dans son repère local et
+conserve le rayon de construction. Le recalcul ArchCable vide le cache
+avant sauvegarde. Un autre processus contrôle le FCStd rouvert, les
+profils terminaux, les occurrences, le balayage et la correspondance
+analytique continue par blocs de droites et d’arcs. L’altitude de l’axe
+et l’altitude du solide balayé sont des métriques distinctes.
+[Recette M2](../../electromechanical_engine/v4/m2/README.md) ·
+[Résultat M2](../VALIDATION_QUALIFICATION.md#cartographe-v4-m2)
+
+L’interface `v4.routing-execution/1` lie par empreintes le contrat, l’index
+des occurrences, les maillages, la baseline et la fermeture D.0. Les
+terminaux s’obtiennent à partir des ports du contrat, avec une partition
+facultative identifiée par occurrence et BRep. Les zones sans preuve
+restent indéterminées. Le solveur prend en charge les problèmes statiques
+avec ou sans volume de service et valide les objectifs selon les données
+disponibles. L’objectif d’altitude utilise le solide avec ses faces
+terminales. La boucle de recherche conserve les mesures par primitive et
+réapplique les refus au graphe dans le budget M1. Les profils et la
+résolution restent ceux de M1. Un essai analytique vérifie cette
+rétroaction. Le rejeu complet de A et B relève de R1.
+[Interface et commandes](../../electromechanical_engine/v4/m1/README.md)
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -1630,6 +1651,7 @@ rend `FINAL_NO_GO`.
 
 ## Journal de modifications
 
+- **5 décembre 2026** — Matérialisation native, contrôle après réouverture et comparaison avec le plan M1 (§2.7).
 - **5 décembre 2026** — A* spatial M1, congés analytiques, lots OCCT de primitives et transmission du plan de routage (§2.7).
 
 - **4 décembre 2026** — M0 bis, occupation de matière bornée par le BRep, cylindre terminal exact et raccord tangent avec preuve locale (§2.7).

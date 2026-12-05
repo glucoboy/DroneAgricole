@@ -79,14 +79,16 @@ def cut_triangles(triangles, normal, level, coords):
     return stacked[two][valid[two]].reshape(-1, 2, 2)
 
 
-def legend_items(paths, critical):
+def legend_items(paths, critical, boxes):
     names = {"FREE": "Garde continue établie", "UNKNOWN": "Exploratoire ou indéterminé",
              "BLOCKED": "Capsule refusée"}
-    return [Line2D([], [], color=COLORS[s], lw=3, label=names[s]) for s in COLORS
+    items = [Line2D([], [], color=COLORS[s], lw=3, label=names[s]) for s in COLORS
             if any(state == s for _, state, _ in paths)] + [
                 Line2D([], [], color="#24364a", marker="o", lw=1.5, label="Ports et axes sortants"),
-                Patch(facecolor=CRITICAL, alpha=.34, label="Obstacles mesurés" if critical else "Obstacles du cartographe"),
-                Patch(facecolor=SERVICE, alpha=.25, label="Gabarits CAN1, nominal")]
+                Patch(facecolor=CRITICAL, alpha=.34, label="Obstacles mesurés" if critical else "Obstacles du cartographe")]
+    if boxes:
+        items.append(Patch(facecolor=SERVICE, alpha=.25, label="Gabarits de service"))
+    return items
 
 
 def render(run, trial=None):
@@ -98,7 +100,10 @@ def render(run, trial=None):
         plan["route"] = read_json(run / f"cycle-{cycle}.json")["selected"][candidate - 1]
         prefix = f"essai-{cycle}-{candidate}"
         title = f"cycle {cycle}, candidat {candidate}"
-    problem = load_problem(run / "input/case-a.json", expected_sha256=plan["inputs_sha256"]["problem"])
+    source = run / "input/problem.json"
+    if not source.is_file():
+        source = run / "input/case-a.json"
+    problem = load_problem(source, expected_sha256=plan["inputs_sha256"]["problem"])
     scene = load_scene(problem, run / "input/extract.json", run / "input/solver-scene.npz",
                        expected_extract_sha256=plan["inputs_sha256"]["extract"])
     if scene.archive_sha256 != plan["inputs_sha256"]["archive"]:
@@ -140,9 +145,9 @@ def render(run, trial=None):
     ax.set(xlim=bounds[:, 0], ylim=bounds[:, 1], zlim=bounds[:, 2], xlabel="X (mm)", ylabel="Y (mm)", zlabel="Z (mm)")
     ax.set_box_aspect(bounds[1] - bounds[0], zoom=.86)
     ax.view_init(elev=24, azim=-59)
-    fig.suptitle(f"D.0 · Cas A — {title} dans la baie du cartographe", color=colors["title"], fontweight="bold")
-    ax.legend(handles=legend_items(paths, critical), loc="upper left", frameon=False, fontsize=9)
-    subtitle = "P1  CA01_J508    ·    P2  HOLYBRO_AD_IO"
+    fig.suptitle(f"D.0 · Cas {problem.case_id} — {title}", color=colors["title"], fontweight="bold")
+    ax.legend(handles=legend_items(paths, critical, boxes), loc="upper left", frameon=False, fontsize=9)
+    subtitle = "    ·    ".join(f"P{i}  {port.id}" for i, port in enumerate(problem.ports, 1))
     if critical:
         subtitle += "    ·    Occurrences proches  " + ", ".join(ident for ident, _, active in meshes if active)
     fig.text(.07, .025, subtitle, color=colors["axis"], fontsize=9)
@@ -180,7 +185,7 @@ def render(run, trial=None):
         ax.set_aspect("equal", adjustable="box")
         ax.grid(lw=.4, alpha=.20)
     fig.suptitle("D.0 · Coupes au voisinage de la garde minimale", color=colors["title"], fontweight="bold")
-    fig.legend(handles=legend_items(paths, critical) + [
+    fig.legend(handles=legend_items(paths, critical, boxes) + [
         Line2D([], [], color="#516474", ls="--", marker="o", label="Axe projeté et traversées du plan")],
         loc="outside lower center", ncols=5, frameon=False, fontsize=8)
     fig.savefig(run / f"{prefix}-cuts.png", dpi=150)

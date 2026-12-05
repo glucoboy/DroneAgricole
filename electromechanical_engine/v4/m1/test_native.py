@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from . import native
+from .fillets import evaluate, sweep_bounds_mm, tangent
 
 
 Part = native.native.Part
@@ -114,6 +115,33 @@ class Freeze(unittest.TestCase):
                       [query("point", (1, 1, 1), ident=str(i)) for i in range(65)]):
             with self.subTest(specs=len(specs)), self.assertRaises(ValueError):
                 self.parse(specs)
+
+
+class SweptEnvelope(unittest.TestCase):
+    def check_native_envelope(self, spec, primitive, expected_axis_z, expected_solid_z):
+        curve, _ = native.make_primitive(spec, TOL)
+        start = Vector(evaluate(primitive, 0))
+        profile = Part.Wire([Part.makeCircle(1.2, start, Vector(tangent(primitive, 0)))])
+        swept = Part.Wire([curve]).makePipeShell([profile], True, False, 2)
+        self.assertTrue(swept.isValid() and len(swept.Solids) == 1)
+        self.assertAlmostEqual(sweep_bounds_mm(primitive, 0)[1][2], expected_axis_z, places=8)
+        self.assertAlmostEqual(sweep_bounds_mm(primitive, 1.2)[1][2], expected_solid_z, places=8)
+        self.assertAlmostEqual(curve.optimalBoundingBox(False, False).ZMax, expected_axis_z, places=6)
+        self.assertAlmostEqual(swept.optimalBoundingBox(False, False).ZMax, expected_solid_z, places=6)
+
+    def test_oblique_segment_includes_flat_faces(self):
+        spec = query("segment", (0, 0, 0), (3, 0, 4))
+        self.check_native_envelope(spec, {**spec, "length_mm": 5.}, 4., 4.72)
+
+    def test_tilted_arc_has_interior_altitude_extremum(self):
+        sweep = 2 * math.pi / 3
+        axis = [0., -math.sqrt(.5), math.sqrt(.5)]
+        primitive = {"kind": "arc", "a_mm": [5., 0., 0.], "b_mm": [0., 0., 0.],
+                     "center_mm": [0., 0., 0.], "u_mm": [5., 0., 0.], "axis": axis,
+                     "radius_mm": 5., "sweep_rad": sweep, "length_mm": 5. * sweep}
+        primitive["b_mm"] = evaluate(primitive, 1).tolist()
+        spec = query("arc", primitive["a_mm"], primitive["b_mm"], evaluate(primitive, .5))
+        self.check_native_envelope(spec, primitive, 5. / math.sqrt(2), 5. / math.sqrt(2) + 1.2)
 
 
 if __name__ == "__main__":

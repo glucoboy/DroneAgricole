@@ -11,6 +11,7 @@ from ..m0.evidence import VALIDATOR, artifact_row, event, input_references, metr
 from ..m0.inputs import read_json, require, sha256
 from ..m0.run import WORKSPACE, write_json
 from ..p0_b.t0_evidence import FILES
+from . import authority
 
 
 def publish(run, validator):
@@ -19,14 +20,28 @@ def publish(run, validator):
     plan = read_json(run / "route.json")
     require(plan["status"] == summary["status"] and plan["inputs_sha256"] == protocol["inputs_sha256"],
             run, "calcul et plan différents")
-    refs = input_references(run / "input")
+    if protocol.get("explicit_authority", False):
+        manifest_path = run / "input" / "authority.json"
+        manifest = authority.load(manifest_path, protocol["authority_sha256"])
+        refs = [{"input_id": "execution_authority", "kind": "other",
+                 "reference": {"path": manifest_path.relative_to(WORKSPACE).as_posix()},
+                 "checksums": {"sha256": protocol["authority_sha256"]}}]
+        for role, name in authority.INPUTS.items():
+            path = authority.check_ref(manifest["inputs"][role], run / "input" / name)
+            refs.append({"input_id": role, "kind": "other",
+                         "reference": {"path": path.relative_to(WORKSPACE).as_posix()},
+                         "checksums": {"sha256": manifest["inputs"][role]["sha256"]}})
+    else:
+        refs = input_references(run / "input")
     initial = run / "initial-proof" / "native-results.json"
     native = read_json(initial, protocol["initial_receipt_sha256"])
+    native_refs = {"initial_native": initial, "initial_native_freeze": initial.with_name("native-queries.json")}
+    if (native.get("occupancy") or {}).get("partition"):
+        native_refs["initial_occupancy"] = initial.with_name(native["occupancy"]["partition"]["archive"])
     refs.extend({
         "input_id": ident, "kind": "other", "reference": {"path": path.relative_to(WORKSPACE).as_posix()},
         "checksums": {"sha256": sha256(path)}
-    } for ident, path in (("initial_native", initial), ("initial_native_freeze", initial.with_name("native-queries.json")),
-                          ("initial_occupancy", initial.with_name(native["occupancy"]["partition"]["archive"]))))
+    } for ident, path in native_refs.items())
     for lot in summary["lots"]:
         for role in ("freeze", "receipt"):
             proof = lot[role]
@@ -37,7 +52,8 @@ def publish(run, validator):
     started = summary["started_utc"]
     finished = utc()
     simulation_id = "cartographe_v4_m1"
-    head = {"request_id": run_id + "_request", "simulation_id": simulation_id, "variant_id": "d0_case_a",
+    head = {"request_id": run_id + "_request", "simulation_id": simulation_id,
+            "variant_id": run_id if protocol.get("explicit_authority", False) else "d0_case_a",
             "inputs": refs, "parameters": {
                 "frame": "assembly_root", "length_unit": "mm", "level": 1,
                 "protocol_sha256": sha256(run / "protocol.json"), "resolution_mm": protocol["resolution_mm"]}}
@@ -57,7 +73,7 @@ def publish(run, validator):
     metrics = {"schema": "drone_agricole.metrics.v1", "run_id": run_id, "simulation_id": simulation_id,
                "status": "complete", "summary": measured, "groups": {
                    "geometric_result": {"status": summary["status"], "stop": summary["stop"]}}}
-    events = [event(run_id, 0, started, "campaign_started", "running", "Protocole M1 et entrées A figés")]
+    events = [event(run_id, 0, started, "campaign_started", "running", "Protocole et entrées de routage figés")]
     for n in range(1, summary["cycles"] + 1):
         cycle = read_json(run / f"cycle-{n}.json")
         entry = event(run_id, n, cycle["ended_utc"] if "ended_utc" in cycle else finished,
@@ -106,7 +122,7 @@ def main():
     parser.add_argument("--validator", type=Path, default=VALIDATOR)
     args = parser.parse_args()
     run = args.run.resolve(strict=True)
-    require(run.is_relative_to(WORKSPACE / ".runtime/v4/m1"), run, "répertoire M1 attendu")
+    require(run.is_relative_to(authority.RUNTIME), run, "répertoire local V4 attendu")
     publish(run, args.validator)
 
 

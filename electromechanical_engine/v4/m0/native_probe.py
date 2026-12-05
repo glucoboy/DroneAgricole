@@ -248,8 +248,8 @@ def measure(queries, scenarios, obstacles, excluded_bounds, tolerance, start):
         services = {}
         for scenario, boxes in scenarios.items():
             volumes = {name: distances(query, endpoints, parts, tolerance) for name, parts in boxes.items()}
-            services[scenario] = {"surface_mm": min(v["surface_mm"] for v in volumes.values()),
-                                  "set_mm": min(v["set_mm"] for v in volumes.values()),
+            services[scenario] = {"surface_mm": min((v["surface_mm"] for v in volumes.values()), default=None),
+                                  "set_mm": min((v["set_mm"] for v in volumes.values()), default=None),
                                   "inside": any(v["inside"] for v in volumes.values()), "volumes": volumes}
         outside_bound = min((box_gap(limits, box) for box in excluded_bounds), default=math.inf)
         measurements.append({"id": spec["id"], "solid_surface_mm": solid["surface_mm"],

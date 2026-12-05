@@ -9,7 +9,8 @@ import sys
 from time import perf_counter
 
 from electromechanical_engine.v4.m0 import native_probe as probe
-from electromechanical_engine.v4.m0.inputs import digest as sha256_digest, read_hashed_json
+from electromechanical_engine.v4.m0.inputs import digest as sha256_digest, load_problem, read_hashed_json
+from . import authority, contracts
 
 
 native = probe.native
@@ -168,27 +169,50 @@ def measure(queries, obstacles, excluded, services, tolerance, start):
     return observations
 
 
-def run(inputs, frozen, expected_digest, output, manifest_path=AUTHORITY):
-    start = perf_counter()
-    manifest, manifest_digest = read_hashed_json(manifest_path)
-    paths, hashes = authorized_inputs(inputs, manifest)
+def source_inputs(inputs, manifest_path, expected_authority):
+    if expected_authority is None:
+        manifest, manifest_digest = read_hashed_json(manifest_path)
+        paths, hashes = authorized_inputs(inputs, manifest)
+        closure_digest = manifest["input_refs"]["d0_closure"]["sha256"]
+        partition = None
+    else:
+        manifest = authority.load(manifest_path, expected_authority)
+        manifest_digest = expected_authority
+        refs = manifest["inputs"]
+        paths = {key: authority.check_ref(row, inputs / authority.INPUTS[key]) for key, row in refs.items()}
+        hashes = {key: refs[key]["sha256"] for key in INPUT_ROLES}
+        closure_digest = refs["closure"]["sha256"]
+        partition = manifest["partition_obstacle"]
+    return paths, hashes, closure_digest, manifest_digest, partition
+
+
+def verify_scene(paths, hashes, closure_digest):
+    load_problem(paths["problem"], expected_sha256=hashes["problem"])
     problem, _ = read_hashed_json(paths["problem"], hashes["problem"])
     extracted, _ = read_hashed_json(paths["extract"], hashes["extract"])
     problem_scene = problem["scene"]
     receipt, closure, closure_hashes = reference.sealed_source()
+    hashes.setdefault("root", closure_hashes[reference.ENTRY])
     require(problem["schema"] == "v4.routing-problem/1" and problem_scene["frame"] == "assembly_root"
             and problem_scene["length_unit"] == "mm"
             and problem_scene["matrix_convention"] == "row-major_4x4_column_vector"
             and problem_scene["entry"] == reference.ENTRY
             and problem_scene["root_sha256"] == hashes["root"] == closure_hashes[reference.ENTRY]
-            and problem_scene["closure"]["sha256"] == manifest["input_refs"]["d0_closure"]["sha256"]
+            and problem_scene["closure"]["sha256"] == closure_digest
             and probe.exchange.checked_reference(problem_scene["closure"]) == reference.D0 / "source_closure.json"
             and extracted["mesh_sha256"] == hashes["archive"], "Identité de scène D.0 différente")
-    require(not problem["constraints"]["allowed_contacts"] and not problem["constraints"]["retentions"],
-            "Contacts autorisés ou rétentions non pris en charge")
+    contracts.capabilities(problem)
     tolerance = probe.value(problem["constraints"], "distance_tolerance_mm")
     require(type(tolerance) in (float, int) and math.isfinite(tolerance) and tolerance > 0,
             "Tolérance de distance invalide")
+    return problem, extracted, receipt, closure, closure_hashes, tolerance
+
+
+def run(inputs, frozen, expected_digest, output, manifest_path=AUTHORITY, expected_authority=None):
+    start = perf_counter()
+    paths, hashes, closure_digest, manifest_digest, _ = source_inputs(inputs, manifest_path, expected_authority)
+    problem, extracted, receipt, closure, closure_hashes, tolerance = verify_scene(paths, hashes, closure_digest)
+    problem_scene = problem["scene"]
     domain = probe.value(problem_scene, "domain_box_mm")
     queries, digest = parse_freeze(frozen, expected_digest, hashes, domain)
     output.mkdir()
@@ -236,19 +260,97 @@ def run(inputs, frozen, expected_digest, output, manifest_path=AUTHORITY):
     print(path, probe.sha256(path), flush=True)
 
 
+def prepare_terminals(inputs, output, manifest_path, expected_authority):
+    """Mesure les terminaux et leurs prolongements depuis le contrat."""
+    from ..m0.native_terminals import measure_terminals
+
+    start = perf_counter()
+    paths, hashes, closure_digest, manifest_digest, partition = source_inputs(inputs, manifest_path, expected_authority)
+    problem, extracted, receipt, closure, closure_hashes, tolerance = verify_scene(paths, hashes, closure_digest)
+    queries = []
+    for index, port in enumerate(problem["cable"]["ports"], 1):
+        direction = probe.value(port, "outward_axis")
+        a = probe.point_offset(probe.value(port, "position_mm"), direction,
+                               probe.value(port, "terminal_straight_min_mm"))
+        queries.append({"id": f"port-{index}-continuation", "group": "ports",
+                        "a_mm": a, "b_mm": probe.point_offset(a, direction, 1.)})
+    output.mkdir()
+    gel = output / "native-queries.json"
+    probe.publish(gel, {"schema": "v4.m0-native-queries/1", "frame": "assembly_root", "length_unit": "mm",
+                        "inputs_sha256": hashes, "queries": queries})
+    query_sha256 = probe.sha256(gel)
+    before = probe.workspace_hashes(closure_hashes)
+    root = output / "copy"
+    probe.exchange.stage(reference.SEALED, root, closure_hashes)
+    try:
+        _, opened, links, records, shapes, _ = reference.open_assembly(root, receipt, closure, closure_hashes)
+        rows, excluded, inventory = probe.verify_inventory(problem, extracted, paths["archive"],
+                                                            records, shapes, links)
+        obstacles = [solid for occurrence in rows for solid in probe.partition(occurrence, shapes[occurrence])]
+        require(obstacles and all(item.shape.isValid() for item in obstacles), "Matière BRep invalide")
+        excluded_bounds = [records[key]["bounds_mm"] for key in excluded]
+        terminals = measure_terminals(problem, obstacles, excluded_bounds, start)
+        measurements = probe.measure(queries, probe.service_boxes(problem), obstacles, excluded_bounds,
+                                     tolerance, start)
+        occupancy = None
+        if partition:
+            from ..m0.native_occupancy import measure_occupancy
+
+            occurrence = partition["occurrence"]
+            row = rows.get(occurrence)
+            domain = probe.value(problem["scene"], "domain_box_mm")
+            radius_and_margin = inventory["required_axis_solid_clearance_mm"]
+            require(row is not None and row["brep_sha256"] == partition["brep_sha256"]
+                    and probe.box_gap(brep_bounds(shapes[occurrence]), domain) <= radius_and_margin + tolerance,
+                    "Partition sans identité BRep ou influence dans le domaine")
+            occupancy = measure_occupancy(problem, row, shapes[occurrence], paths["archive"], output, start, queries)
+    finally:
+        reference.close_all()
+    require(probe.workspace_hashes(closure_hashes) == before
+            and reference.closure_hashes(root, closure_hashes) == closure_hashes,
+            "Source active, scellé D.0 ou copie modifiés")
+    require(probe.sha256(manifest_path) == manifest_digest and probe.sha256(gel) == query_sha256
+            and all(probe.sha256(paths[key]) == hashes[key] for key in INPUT_ROLES),
+            "Autorité, requêtes ou entrées modifiées pendant les mesures terminales")
+    probe.budget(start)
+    result = output / "native-results.json"
+    probe.publish(result, {"schema": "v4.m0-native-results/1", "inputs_sha256": hashes,
+                          "authority_sha256": manifest_digest, "query_sha256": query_sha256,
+                          "finalized": True, "inventory": inventory, "distance_tolerance_mm": tolerance,
+                          "terminals": terminals, "occupancy": occupancy, "measurements": measurements,
+                          "environment": {"python": sys.version.split()[0], "FreeCAD": native.App.Version(),
+                                          "OCCT": native.Part.OCC_VERSION}, "pid": os.getpid(),
+                          "protected_active_files": len(before), "closed_copy_files": len(closure_hashes),
+                          "closed_native_documents": len(opened), "elapsed_s": perf_counter() - start,
+                          "peak_working_set_bytes": probe.peak_working_set()})
+    print(result, probe.sha256(result), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
-    parser.add_argument("queries", type=Path)
-    parser.add_argument("query_sha256")
+    parser.add_argument("queries", type=Path, nargs="?")
+    parser.add_argument("query_sha256", nargs="?")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--authority", type=Path)
+    parser.add_argument("--authority-sha256")
+    parser.add_argument("--prepare-terminals", action="store_true")
     args = parser.parse_args()
-    inputs, queries, output = (reference.guard.inside(RUNTIME, path.absolute())
-                               for path in (args.inputs, args.queries, args.output))
-    require(inputs.is_dir() and queries.is_file() and not output.exists()
+    require(bool(args.authority) == bool(args.authority_sha256), "Autorité et SHA-256 requis ensemble")
+    runtime = authority.RUNTIME if args.authority else RUNTIME
+    inputs, output = (reference.guard.inside(runtime, path.absolute()) for path in (args.inputs, args.output))
+    require(inputs.is_dir() and not output.exists()
             and os.environ.get("QT_QPA_PLATFORM") == "offscreen",
             "Entrées M1, sortie neuve et QT_QPA_PLATFORM=offscreen requis")
-    run(inputs, queries, args.query_sha256, output)
+    manifest = args.authority.resolve(strict=True) if args.authority else AUTHORITY
+    if args.prepare_terminals:
+        require(args.authority and not args.queries and not args.query_sha256,
+                "Préparation terminale avec une autorité et sans requêtes de routage")
+        prepare_terminals(inputs, output, manifest, args.authority_sha256)
+    else:
+        require(args.queries and args.query_sha256, "Gel de requêtes et SHA-256 requis")
+        queries = reference.guard.inside(runtime, args.queries.absolute())
+        run(inputs, queries, args.query_sha256, output, manifest, args.authority_sha256)
 
 
 if __name__ == "__main__":

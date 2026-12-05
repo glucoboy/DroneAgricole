@@ -1,4 +1,4 @@
-"""Recherche progressive M1 et contre-mesures sur le payload public du cas A."""
+"""Recherche progressive et contre-mesures pour un contrat statique D.0."""
 
 import argparse
 from collections import Counter
@@ -20,6 +20,7 @@ from ..m0.inputs import load_problem, load_scene, read_json, require, sha256
 from ..m0.reconciliation import load_reconciliation
 from ..m0.run import ENVIRONMENT, WORKSPACE, allowed_inputs, environment, stage, write_json
 from ..p0_b.geometry_smoke import peak_working_set_bytes
+from . import authority, contracts
 from .fillets import FilletError, domain_clearance_mm, evaluate, fillet, self_clearance, sweep_bounds_mm
 from .proofs import Proofs, interval, query, query_key
 from .refine import polish, repair
@@ -39,15 +40,6 @@ RESOLUTION = .5
 # Poids sans unité, relâchement du modèle de proposition en mm, longueur
 # supplémentaire minimale de l'ancrage dans le graphe en mm.
 PROFILES = ((.6, .05, 2.), (2.5, .15, 3.), (6., .3, 4.), (1.2, .4, 1.))
-SUPPORTED_INVARIANTS = [
-    "Ports et axes CAO fixes",
-    "Connectivité et occurrences fixes",
-    "Câble natif continu, un solide valide",
-    "Équipements, protections et composants OEM intacts",
-    "Balayage rectiligne +Z du gabarit de service dans le périmètre F35",
-]
-
-
 def reference(path):
     return {"path": path.relative_to(WORKSPACE).as_posix(), "sha256": sha256(path), "bytes": path.stat().st_size}
 
@@ -60,43 +52,14 @@ def check_ref(row):
     return path
 
 
-def contract(data, public):
-    rules = data["constraints"]
-    supported = {"invariants", "allowed_contacts", "retentions", "length_bounds_mm", "position_tolerance_mm",
-                 "angle_tolerance_deg", "distance_tolerance_mm", "volume_tolerance_mm3"}
-    require(set(rules) == supported and not rules["allowed_contacts"] and not rules["retentions"]
-            and rules["length_bounds_mm"]["value"] is None and rules["invariants"] == SUPPORTED_INVARIANTS,
-            "constraints", "contrainte non prise en charge par M1")
-    require(not data["scene"]["preferred_corridors"], "scene", "corridors prédéfinis non pris en charge")
-    objectives = data["objectives"]
-    primary = objectives["primary"]
-    require(primary in {"maximize_min_service_clearance", "minimize_axis_length", "minimize_max_z"}
-            and set(objectives["secondary"]) <= {"axis_length_mm", "max_z_mm"}
-            and set(objectives) == {"primary", "secondary", "minimum_gain"},
-            "objectives", "objectif non pris en charge par M1")
-    gain = objectives["minimum_gain"]["value"]
-    require(objectives["minimum_gain"]["unit"] == "mm" and type(gain) in (float, int)
-            and np.isfinite(gain) and gain >= 0, "objectives", "gain minimal invalide")
-    nominal = public["scenarios"]["nominal"]
-    if primary == "maximize_min_service_clearance":
-        floor = min(row["clearance_mm"] for row in nominal["service_volumes"].values()) + gain
-    elif primary == "minimize_axis_length":
-        floor = public["axis_length_mm"] - gain
-    else:
-        require("max_z_mm" in public, "objectives", "altitude de baseline requise pour le gain contractuel")
-        floor = public["max_z_mm"] - gain
-    return primary, floor
-
-
-def load_run(folder):
-    authority = read_json(AUTHORITY)
-    require(authority["status"] == "READY_M0_BIS" and tuple(authority["input_refs"]["solver_payload"]) == allowed_inputs(),
+def legacy_inputs(folder):
+    manifest = read_json(AUTHORITY)
+    require(manifest["status"] == "READY_M0_BIS" and tuple(manifest["input_refs"]["solver_payload"]) == allowed_inputs(),
             AUTHORITY, "transmission M0 bis incompatible")
-    receipt = authority["outputs"]["native_receipt"]
-    saved = [authority["outputs"][key] for key in ("native_receipt", "native_queries", "partition")]
+    receipt = manifest["outputs"]["native_receipt"]
+    saved = [manifest["outputs"][key] for key in ("native_receipt", "native_queries", "partition")]
     sources = [check_ref(row) for row in saved]
-    check_ref(authority["input_refs"]["environment"])
-    host = environment()
+    check_ref(manifest["input_refs"]["environment"])
     stage(folder)
     staged = folder / "initial-proof"
     staged.mkdir()
@@ -104,15 +67,74 @@ def load_run(folder):
         require(path.parent == sources[0].parent, path, "preuves M0 bis provenant de dossiers différents")
         shutil.copyfile(path, staged / path.name)
         require(sha256(staged / path.name) == ref["sha256"], path, "copie M0 bis différente")
-    paths = folder / "input"
-    problem = load_problem(paths / "case-a.json")
-    scene = load_scene(problem, paths / "extract.json", paths / "solver-scene.npz")
-    recon = load_reconciliation(problem, scene, staged / sources[0].name, expected_sha256=receipt["sha256"])
+    paths = dict(zip(("problem", "extract", "archive"),
+                     (folder / "input" / name for name in ("case-a.json", "extract.json", "solver-scene.npz")),
+                     strict=True))
+    return paths, read_json(PUBLIC)["case_a"]["baseline"], receipt["sha256"]
+
+
+def verify_baseline(baseline, raw, problem, scene, where):
+    require(baseline.get("finalized") is True and baseline.get("occurrence") == problem.target
+            and baseline.get("root_sha256", problem.root_sha256) == problem.root_sha256
+            and isinstance(baseline.get("inventory"), dict), where,
+            "reçu natif de baseline finalisé, occurrence et scène identifiables requis")
+    inventory = baseline["inventory"]
+    row = inventory.get(problem.target, {})
+    require(row.get("visible") is True and row.get("definition") == raw["cable"]["definition"], where,
+            "définition native de baseline différente")
+    for mesh in scene.meshes:
+        row = inventory.get(mesh.occurrence, {})
+        require(row.get("visible") is True and row.get("definition") == mesh.definition
+                and row.get("brep_sha256") == mesh.brep_sha256
+                and np.array_equal(row.get("matrix"), mesh.world_matrix.ravel()),
+                where, f"obstacle de la baseline incompatible avec la scène : {mesh.occurrence}")
+
+
+def load_run(folder, native, manifest_path=None, manifest_digest=None):
+    host = environment()
+    initial_process = None
+    native_flags = []
+    initial = folder / "initial-proof" / "native-results.json"
+    if manifest_path is None:
+        paths, baseline, initial_digest = legacy_inputs(folder)
+        manifest_digest = sha256(AUTHORITY)
+    else:
+        manifest = authority.load(manifest_path, manifest_digest)
+        authority.stage(folder, manifest_path, manifest)
+        paths = {role: folder / "input" / name for role, name in authority.INPUTS.items()}
+        baseline = read_json(paths["baseline"])
+        copied_manifest = folder / "input" / "authority.json"
+        require(sha256(copied_manifest) == manifest_digest, manifest_path, "copie de l’autorité différente")
+        native_flags = ["--authority", str(copied_manifest), "--authority-sha256", manifest_digest]
+        initial_digest = manifest["initial_proof"]["receipt"]["sha256"] if manifest["initial_proof"] else None
+    raw = read_json(paths["problem"])
+    problem = load_problem(paths["problem"])
+    scene = load_scene(problem, paths["extract"], paths["archive"])
+    primary, floor, secondary = contracts.objective(raw, baseline)
+    if manifest_path is not None:
+        closure = raw["scene"]["closure"]
+        require(closure["sha256"] == sha256(paths["closure"]), paths["closure"], "fermeture différente du contrat")
+        graph = raw["cable"]["physical_graph"]
+        graph_path = WORKSPACE / graph["path"]
+        require(graph_path.resolve() == graph_path and graph_path.is_relative_to(WORKSPACE)
+                and sha256(graph_path) == graph["sha256"], graph_path, "graphe physique différent du contrat")
+        verify_baseline(baseline, raw, problem, scene, paths["baseline"])
+        if initial_digest is None:
+            command = [str(native), "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m1.native",
+                       str(folder / "input"), str(initial.parent), "--prepare-terminals", *native_flags]
+            start = perf_counter()
+            peak = native_process(command, folder / "initial-proof.log")
+            initial_digest = sha256(initial)
+            report = read_json(initial, initial_digest)
+            require(report["authority_sha256"] == manifest_digest and report["elapsed_s"] <= NATIVE_SECONDS
+                    and report["peak_working_set_bytes"] <= 4 * GIB, initial, "reçu natif terminal incompatible")
+            initial_process = {"command": command, "pid": report["pid"], "seconds_wall": perf_counter() - start,
+                               "peak_working_set_bytes": max(peak, report["peak_working_set_bytes"])}
+    recon = load_reconciliation(problem, scene, initial, expected_sha256=initial_digest)
     identity = {"problem": problem.source_sha256, "extract": scene.extract_sha256,
                 "archive": scene.archive_sha256, "root": problem.root_sha256}
-    baseline = read_json(PUBLIC)["case_a"]["baseline"]
-    primary, floor = contract(read_json(paths / "case-a.json"), baseline)
-    return problem, scene, recon, identity, primary, floor, baseline, host
+    return (problem, scene, recon, identity, primary, floor, secondary, baseline, host,
+            manifest_digest, native_flags, initial_process)
 
 
 def model_results(space, primitives, nominal):
@@ -165,17 +187,29 @@ def fit(space, points, nominal, target, used, rejected, feedback):
         rejected["self_clearance_unknown"] += 1
         return None
     samples = sample_route(primitives, .2)
-    centers = np.concatenate(samples[1:-1])
+    centers = np.concatenate(samples[1:-1] or samples)
     slack = model_points(space, centers, nominal, target).min(axis=0)
     feedback_penalty = max((np.exp(-np.sum((centers - point)**2, axis=1) / 2.).max() for point in feedback),
                            default=0.)
     return {"id": key, "wire_points_mm": points, "primitives": primitives,
             "axis_length_mm": sum(p["length_mm"] for p in primitives),
-            "max_z_mm": float(max(sweep_bounds_mm(p, 0)[1][2] for p in primitives)),
+            **altitudes(primitives, space.problem.cable_radius_mm),
             "domain_clearance_mm": domain, "self_clearance": self_result,
             "feedback_penalty_mm": float(feedback_penalty),
-            "model_solid_slack_mm_sampled": float(slack[0]), "model_service_slack_mm_sampled": float(slack[1]),
-            "service_target_mm": target}
+            "model_solid_slack_mm_sampled": float(slack[0]),
+            "model_service_slack_mm_sampled": float(slack[1]) if space.problem.service_boxes else None,
+            "service_target_mm": target if space.problem.service_boxes else None}
+
+
+def altitudes(primitives, radius):
+    return {f"max_{name}_z_mm": float(max(sweep_bounds_mm(p, r)[1][2] for p in primitives))
+            for name, r in (("axis", 0.), ("solid", radius))}
+
+
+def model_clearance(row):
+    solid = row["model_solid_slack_mm_sampled"]
+    service = row["model_service_slack_mm_sampled"]
+    return solid if service is None else min(solid, service)
 
 
 def search_cycle(space, arrays, nominal, primary, target, feedback, used, cycle, deadline, memory_limit,
@@ -185,12 +219,10 @@ def search_cycle(space, arrays, nominal, primary, target, feedback, used, cycle,
     rejections = Counter()
     def objective(row):
         return {"maximize_min_service_clearance": row["model_service_slack_mm_sampled"],
-                "minimize_axis_length": -row["axis_length_mm"], "minimize_max_z": -row["max_z_mm"]}[primary]
+                "minimize_axis_length": -row["axis_length_mm"], "minimize_max_z": -row["max_solid_z_mm"]}[primary]
 
     def score(row):
-        solid = row["model_solid_slack_mm_sampled"]
-        service = row["model_service_slack_mm_sampled"]
-        return min(solid, service, .25) - row["feedback_penalty_mm"] + .015 * objective(row)
+        return min(model_clearance(row), .25) - row["feedback_penalty_mm"] + .015 * objective(row)
 
     for i, (weight, optimism, extension_min) in enumerate(PROFILES):
         if perf_counter() >= deadline or peak_working_set_bytes() > memory_limit:
@@ -245,24 +277,15 @@ def search_cycle(space, arrays, nominal, primary, target, feedback, used, cycle,
         routes.extend(sorted(winners.values(), key=score, reverse=True)[:3])
 
     def rank(row):
-        solid = row["model_solid_slack_mm_sampled"]
-        service = row["model_service_slack_mm_sampled"]
-        return max(0., -min(solid, service)) + row["feedback_penalty_mm"], -score(row), row["axis_length_mm"]
+        return max(0., -model_clearance(row)) + row["feedback_penalty_mm"], -score(row), row["axis_length_mm"]
 
     return sorted(routes, key=rank), paths, dict(rejections)
 
 
-def native_batch(folder, native, index, specs, proofs):
-    frozen = folder / f"queries-{index}.json"
-    write_json(frozen, {"schema": "v4.m1-native-queries/1", "frame": "assembly_root", "length_unit": "mm",
-                        "inputs_sha256": proofs.identity, "queries": specs})
-    output = folder / f"native-{index}"
-    digest = sha256(frozen)
-    command = [str(native), "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m1.native",
-               str(folder / "input"), str(frozen), digest, str(output)]
+def native_process(command, log_path):
     start = perf_counter()
     peak = 0
-    with (folder / f"native-{index}.log").open("xb") as log, subprocess.Popen(
+    with log_path.open("xb") as log, subprocess.Popen(
             command, stdout=log, stderr=subprocess.STDOUT,
             env={**os.environ, "QT_QPA_PLATFORM": "offscreen"}) as process:
         monitored = psutil.Process(process.pid)
@@ -273,12 +296,25 @@ def native_batch(folder, native, index, specs, proofs):
                 pass
             if peak > 4 * GIB or perf_counter() - start > NATIVE_SECONDS:
                 process.kill()
-                raise RuntimeError(f"Budget du lot OCCT {index} dépassé")
+                raise RuntimeError(f"Budget OCCT dépassé : {log_path}")
             try:
                 process.wait(timeout=.25)
             except subprocess.TimeoutExpired:
                 continue
-        require(process.returncode == 0, output, f"processus OCCT terminé avec code {process.returncode}")
+        require(process.returncode == 0, log_path, f"processus OCCT terminé avec code {process.returncode}")
+    return peak
+
+
+def native_batch(folder, native, index, specs, proofs, native_flags=()):
+    frozen = folder / f"queries-{index}.json"
+    write_json(frozen, {"schema": "v4.m1-native-queries/1", "frame": "assembly_root", "length_unit": "mm",
+                        "inputs_sha256": proofs.identity, "queries": specs})
+    output = folder / f"native-{index}"
+    digest = sha256(frozen)
+    command = [str(native), "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m1.native",
+               str(folder / "input"), str(frozen), digest, str(output), *native_flags]
+    start = perf_counter()
+    peak = native_process(command, folder / f"native-{index}.log")
     receipt = output / "native-results.json"
     digest_receipt = sha256(receipt)
     report = proofs.add(frozen, digest, receipt, digest_receipt)
@@ -329,7 +365,7 @@ def assess(space, route, proofs, queries, primary, floor):
                          "service_clearance_bounds_mm": services, "service_states": service_state, "proof": proof})
         if primary == "minimize_axis_length" and route["axis_length_mm"] > floor:
             objective_met = False
-        elif primary == "minimize_max_z" and route["max_z_mm"] > floor:
+        elif primary == "minimize_max_z" and route["max_solid_z_mm"] > floor:
             objective_met = False
         else:
             objective_met = True
@@ -337,7 +373,8 @@ def assess(space, route, proofs, queries, primary, floor):
         scenarios[scenario.id] = {
             "state": "FREE" if objective_met and all(row["state"] == "FREE" for row in rows)
             else "BLOCKED" if not objective_met or any(row["state"] == "BLOCKED" for row in rows) else "UNKNOWN",
-            "solid_required_mm": solid_req, "service_required_mm": service_req, "primitives": rows,
+            "solid_required_mm": solid_req,
+            "service_required_mm": service_req if problem.service_boxes else None, "primitives": rows,
             "solid_lower_mm": min(row["obstacle_clearance_bounds_mm"][0] for row in rows) if complete else None,
             "service_lower_mm": {box.id: min(row["service_clearance_bounds_mm"][box.id][0] for row in rows)
                                  for box in problem.service_boxes} if complete else {},
@@ -345,12 +382,13 @@ def assess(space, route, proofs, queries, primary, floor):
     return scenarios, feedback
 
 
-def run(folder, native, skeletons_from=None):
+def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_digest=None, check_inputs=False):
     started = datetime.now(timezone.utc).isoformat()
     begun = perf_counter()
-    problem, scene, recon, identity, primary, floor, baseline, host = load_run(folder)
+    (problem, scene, recon, identity, primary, floor, secondary, baseline, host, authority_digest,
+     native_flags, initial_process) = load_run(folder, native, manifest_path, manifest_digest)
     nominal = problem.scenario("nominal")
-    proofs = Proofs(identity, problem, sha256(AUTHORITY))
+    proofs = Proofs(identity, problem, authority_digest)
     memory_limit = min(4 * GIB, psutil.virtual_memory().available // 2)
     target = max(nominal.service_clearance_mm, floor) if primary == "maximize_min_service_clearance" else nominal.service_clearance_mm
     initial_target = target
@@ -361,19 +399,37 @@ def run(folder, native, skeletons_from=None):
                 skeletons_from, "identité des squelettes antérieurs différente")
         sources = [reference(skeletons_from / f"proposals-{i}.json") for i in range(1, CYCLES + 1)]
     protocol = {"schema": "v4.m1-protocol/1", "inputs_sha256": identity, "host": host,
+                "case_id": problem.case_id, "target": problem.target, "authority_sha256": authority_digest,
+                "explicit_authority": manifest_path is not None, "initial_native_process": initial_process,
                 "initial_receipt_sha256": recon.receipt_sha256, "max_cycles": CYCLES,
                 "solver_seconds_per_cycle": SOLVER_SECONDS, "solver_memory_bytes": memory_limit,
                 "max_expansions_per_profile": MAX_EXPANSIONS, "native_seconds": NATIVE_SECONDS,
                 "native_memory_bytes": 4 * GIB, "max_queries_per_lot": MAX_QUERIES, "resolution_mm": RESOLUTION,
-                "profiles": PROFILES, "coefficient_per_cycle": .45, "initial_service_target_mm": target,
-                "objective": primary, "objective_floor": floor, "public_baseline": baseline,
+                "profiles": PROFILES, "coefficient_per_cycle": .45,
+                "initial_service_target_mm": target if problem.service_boxes else None,
+                "objective": primary, "objective_floor": floor, "secondary_metrics": secondary,
+                "public_baseline": baseline if manifest_path is None else None,
+                "baseline_reference": reference(folder / "input" / "baseline.json") if manifest_path else None,
                 "skeleton_sources": sources,
                 "algorithm_files": [reference(Path(__file__).with_name(name)) for name in
-                                    ("run.py", "search.py", "fillets.py", "proofs.py", "native.py", "refine.py")],
-                "criteria": {"scope": "D.0, cas A, géométrie de niveau 1",
+                                    ("run.py", "search.py", "fillets.py", "proofs.py", "native.py", "refine.py",
+                                     "authority.py", "contracts.py")] +
+                                   [reference(Path(__file__).resolve().parents[1] / "m0" / name) for name in
+                                    ("inputs.py", "geometry.py", "grid.py", "reconciliation.py",
+                                     "native_probe.py", "native_terminals.py", "native_occupancy.py")],
+                "criteria": {"scope": "D.0, géométrie statique de niveau 1",
                              "complete": "C1, Rmin, domaine, auto-interférence, bornes natives continues et terminaux",
                              "optimization": "une passe supplémentaire à garde relevée de 0,5 mm si le budget le permet"}}
     write_json(folder / "protocol.json", protocol)
+    if check_inputs:
+        terminals = [recon.terminals[p.id, nominal.id] for p in problem.ports]
+        checked = {"status": "INPUTS_VALIDATED", "authority_sha256": authority_digest, "inputs_sha256": identity,
+                   "objective": primary, "floor_mm": floor, "terminal_states": [row.state for row in terminals],
+                   "proof_sha256": recon.receipt_sha256, "has_partition": recon.occupancy is not None,
+                   "initial_native_process": initial_process, "elapsed_s": perf_counter() - begun}
+        write_json(folder / "input-check.json", checked)
+        print(checked["status"], folder, flush=True)
+        return
     feedback = []
     used = set()
     cycles = []
@@ -404,7 +460,7 @@ def run(folder, native, skeletons_from=None):
         if first_skeleton is None:
             first_skeleton = next((p["skeleton_mm"] for p in paths if p["skeleton_mm"] is not None), None)
         summary = {"cycle": cycle + 1, "paths": paths, "fillet_rejections": rejections, "grid": stats,
-                   "filleted_candidates": len(routes), "service_target_mm": target,
+                   "filleted_candidates": len(routes), "service_target_mm": target if problem.service_boxes else None,
                    "feedback_points_in": len(feedback), "selected": []}
         specs = {}
         selected = []
@@ -430,7 +486,7 @@ def run(folder, native, skeletons_from=None):
                    {**summary, "selected": [route for route, _ in selected]})
         if specs:
             try:
-                lots.append(native_batch(folder, native, cycle + 1, list(specs.values()), proofs))
+                lots.append(native_batch(folder, native, cycle + 1, list(specs.values()), proofs, native_flags))
             except (OSError, RuntimeError, ValueError) as error:
                 summary["native_error"] = str(error)
                 stop = "native_incident"
@@ -443,9 +499,9 @@ def run(folder, native, skeletons_from=None):
             summary["selected"].append(route)
             result = results[nominal.id]
             if result["state"] == "FREE":
-                value = min(result["service_lower_mm"].values(), default=0.)
-                rank = {"maximize_min_service_clearance": value, "minimize_axis_length": -route["axis_length_mm"],
-                        "minimize_max_z": -route["max_z_mm"]}[primary]
+                metric, sign = contracts.PRIMARY[primary]
+                value = min(result["service_lower_mm"].values()) if sign > 0 else route[metric]
+                rank = (sign * value, *(-route[key] for key in secondary))
                 if admissible is None or rank > admissible[0]:
                     admissible = (rank, route)
             failures = sum(row["state"] == "BLOCKED" for row in result["primitives"])
@@ -471,7 +527,7 @@ def run(folder, native, skeletons_from=None):
             if primary != "maximize_min_service_clearance" or cycle + 1 == CYCLES:
                 stop = "complete"
                 break
-            target = admissible[0] + .5
+            target = admissible[0][0] + .5
     chosen = admissible or best
     route = chosen[1] if chosen else None
     status = ("CANDIDATE_M1" if admissible else "BLOCKED_M1" if stop == "native_incident" else
@@ -480,7 +536,8 @@ def run(folder, native, skeletons_from=None):
         "schema": "v4.m1-route/1", "frame": "assembly_root", "length_unit": "mm",
         "matrix_convention": "row-major_4x4_column_vector", "inputs_sha256": identity, "status": status,
         "ports": [asdict(p) for p in problem.ports], "bend_radius_mm": problem.minimum_bend_radius_mm + 1e-9,
-        "cable_diameter_mm": 2 * problem.cable_radius_mm, "scenario": nominal.id, "service_floor_mm": initial_target,
+        "cable_diameter_mm": 2 * problem.cable_radius_mm, "scenario": nominal.id,
+        "service_floor_mm": initial_target if problem.service_boxes else None,
         "route": route, "exploratory_skeleton_mm": first_skeleton if route is None else None,
         "construction": "Intersections de droites pour Wire à congé constant. Contrôle du natif sauvegardé en M2.",
         "limits": ["Niveau 1 numérique", "Capsules conservatives hors terminaux à faces planes",
@@ -504,14 +561,21 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--native", type=Path, default=Path(read_json(ENVIRONMENT)["native"]["executable"]))
     parser.add_argument("--skeletons-from", type=Path, help="Reprendre les squelettes calculés par une exécution M1")
+    parser.add_argument("--authority", type=Path, help="Entrées explicites pour un problème statique D.0")
+    parser.add_argument("--authority-sha256")
+    parser.add_argument("--check-inputs", action="store_true", help="Valider les entrées et les reçus sans recherche")
     args = parser.parse_args()
     folder = args.output.absolute()
-    require(folder.resolve() == folder and folder.is_relative_to(ROOT) and folder != ROOT and not folder.exists(),
-            folder, "nouveau répertoire M1 attendu")
+    require(bool(args.authority) == bool(args.authority_sha256), "authority", "autorité et SHA-256 requis ensemble")
+    runtime = authority.RUNTIME if args.authority else ROOT
+    require(folder.resolve() == folder and folder.is_relative_to(runtime) and folder != runtime and not folder.exists(),
+            folder, "nouveau répertoire local V4 attendu")
     require(args.native.is_file(), args.native, "interpréteur FreeCAD manquant")
     source = args.skeletons_from.resolve(strict=True) if args.skeletons_from else None
     require(source is None or source.is_relative_to(ROOT), source, "source de squelettes hors du périmètre M1")
-    run(folder, args.native.absolute(), source)
+    manifest_path = args.authority.resolve(strict=True) if args.authority else None
+    run(folder, args.native.absolute(), source, manifest_path=manifest_path,
+        manifest_digest=args.authority_sha256, check_inputs=args.check_inputs)
 
 
 if __name__ == "__main__":

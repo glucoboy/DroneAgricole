@@ -131,6 +131,15 @@ def unique_ids(values, where):
         result.add(value)
 
 
+def service_quantity(row, key, has_service, where):
+    if not has_service:
+        value = quantity(row, key, "mm", where) if key in row else None
+        require(value is None or (type(value) in (float, int) and value == 0),
+                f"{where}.{key}", "paramètre de service sans gabarit")
+        return 0.
+    return scalar(quantity(row, key, "mm", where), f"{where}.{key}")
+
+
 @dataclass(frozen=True)
 class Port:
     id: str
@@ -254,8 +263,8 @@ def load_problem(path, *, expected_sha256=None):
             obstacle_margin = scalar(quantity(row, "obstacle_clearance_mm", "mm", where),
                                      f"{where}.obstacle_clearance_mm")
         scenarios.append(Scenario(identifier(field(row, "id", where), where), obstacle_margin,
-                                  scalar(quantity(row, "service_travel_mm", "mm", where), where),
-                                  scalar(quantity(row, "service_clearance_mm", "mm", where), where)))
+                                  service_quantity(row, "service_travel_mm", service_boxes, where),
+                                  service_quantity(row, "service_clearance_mm", service_boxes, where)))
     unique_ids((scenario.id for scenario in scenarios), "scenarios")
     sources = field(field(data, "physical_sources", "problem"), "data", "physical_sources")
     require(isinstance(sources, dict), "physical_sources.data", "objet attendu")
