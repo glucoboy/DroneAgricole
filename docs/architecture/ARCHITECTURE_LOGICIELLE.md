@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 6 décembre 2026 |
+| Dernière mise à jour | 14 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -663,6 +663,36 @@ primaire. Il lui manque la garde minimale aux obstacles comme métrique
 secondaire. La compatibilité des contrats P0-C bis avec l'interface
 d'exécution est **À valider** pour généraliser le routage individuel.
 [Résultat R1](../VALIDATION_QUALIFICATION.md#cartographe-v4-r1)
+
+R1 bis rend la normalisation des contrats et la réception native **Implémenté**
+au niveau 1 sur D.0. Le contrat source et son SHA-256 restent l'autorité.
+La trace versionnée donne, pour chaque clause, la sémantique, la preuve et
+le contrôle responsable. La liaison UART brute conserve ses identités,
+ses conducteurs et sa séparation USB. Les appuis P62, P72 et P64 sont
+hérités dans le scénario de niveau 1. Leurs solides restent soumis au contrôle
+des obstacles. Une retenue impérative ou une clause indéterminée bloque
+l'admission.
+
+Le catalogue des métriques partage les noms, alias, unités et sens entre
+le chargeur, le classement et la comparaison native. Parmi les candidats
+admissibles, l'objectif primaire précède les secondaires dans l'ordre du
+contrat. Le classement maximise le minorant continu de garde aux solides
+et minimise l'altitude maximale du solide pour `minimize_max_z`. La garde
+aux volumes de service est disponible uniquement pour les contrats qui
+donnent ces volumes. La proposition de chemin conserve sa fonction de coût.
+
+Le reçu de baseline remesuré lie le contrat, l'extraction, le NPZ et la
+fermeture à l'occurrence, à sa définition, à sa pose et à l'inventaire D.0.
+La projection destinée au solveur conserve les métriques et les preuves
+d'identité. Le processus FreeCAD de réception réévalue le plan autorisé
+par empreinte et le construit selon les opérations M2. La réouverture dans
+un PID distinct contrôle les paires, les profils et les métadonnées
+persistées. [Validation R1 bis](../VALIDATION_QUALIFICATION.md#cartographe-v4-r1-bis)
+
+L'admission du contrat précède l'allocation de la grille. À 0,5 mm, le
+domaine F40 demande 2 784 000 centres et déclenche le plafond de
+1 500 000 centres avant la recherche. La prise en charge de ce domaine et
+la généralisation à une troisième liaison restent **À valider**.
 
 C++17 reste possible pour le noyau et sera privilégié si le profilage
 identifie un coût de calcul qui le justifie.
@@ -1661,6 +1691,7 @@ rend `FINAL_NO_GO`.
 
 ## Journal de modifications
 
+- **14 décembre 2026** — Normalisation traçable des invariants, catalogue des métriques et réception paramétrable sur D.0 (§2.7).
 - **6 décembre 2026** — Limites d'admission des contrats observées en réception indépendante R1 (§2.7).
 - **5 décembre 2026** — Matérialisation native, contrôle après réouverture et comparaison avec le plan M1 (§2.7).
 - **5 décembre 2026** — A* spatial M1, congés analytiques, lots OCCT de primitives et transmission du plan de routage (§2.7).

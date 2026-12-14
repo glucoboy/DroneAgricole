@@ -20,10 +20,16 @@ def gui_members(archive):
     return {gui, *references, "thumbnails/Thumbnail.png"}
 
 
-def repair(run, protocol_sha):
-    p0.require(run.parent == ROOT and sha256(run / "protocol.json") == protocol_sha, "Gel M2 différent")
+def repair(run, protocol_sha, *, reception=False):
+    if reception:
+        from .reception import checked_protocol
+
+        plan_sha = checked_protocol(run, protocol_sha)["route_sha256"]
+    else:
+        p0.require(run.parent == ROOT and sha256(run / "protocol.json") == protocol_sha, "Gel M2 différent")
+        plan_sha = PLAN_SHA
     receipt = read_json(run / "build.json")
-    p0.require(receipt["plan_sha256"] == PLAN_SHA and receipt["protocol_sha256"] == protocol_sha
+    p0.require(receipt["plan_sha256"] == plan_sha and receipt["protocol_sha256"] == protocol_sha
                and receipt["finalized"], "Premier reçu natif différent")
     _, _, original = p0.reference.sealed_source()
     initial = run / "candidate"
@@ -38,19 +44,20 @@ def repair(run, protocol_sha):
         presentation = gui_members(source)
         p0.require(presentation <= set(source.namelist()), "Présentation de référence incomplète")
         restored = presentation.difference(built.namelist())
-        p0.require(bool(restored), "Présentation déjà complète")
+        p0.require(reception or bool(restored), "Présentation déjà complète")
         p0.require(all(source.read(name) == built.read(name) for name in presentation - restored),
                    "Présentation conservée différente de la référence")
         path = target / file
         if not target.exists():
             p0.stage(initial, target, expected)
-            temporary = path.with_suffix(".tmp")
-            with ZipFile(temporary, "x") as output:
-                for entry in built.infolist():
-                    output.writestr(copy(entry), built.read(entry))
-                for name in sorted(restored):
-                    output.writestr(copy(source.getinfo(name)), source.read(name))
-            temporary.replace(path)
+            if restored:
+                temporary = path.with_suffix(".tmp")
+                with ZipFile(temporary, "x") as output:
+                    for entry in built.infolist():
+                        output.writestr(copy(entry), built.read(entry))
+                    for name in sorted(restored):
+                        output.writestr(copy(source.getinfo(name)), source.read(name))
+                temporary.replace(path)
         with ZipFile(path) as output:
             p0.require(gui_members(output) == presentation
                        and set(output.namelist()) == set(built.namelist()) | presentation

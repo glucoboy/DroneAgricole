@@ -124,6 +124,20 @@ def verify_proofs(plan, problem, terminal, terminal_sha, authority_sha, lots):
                  for row in result["primitives"]), 1e-12, box.id)
 
 
+def tolerances(raw, problem):
+    return {"position_mm": problem.position_tolerance_mm,
+            "angular_deg": raw["constraints"]["angle_tolerance_deg"]["value"],
+            "distance_mm": problem.distance_tolerance_mm,
+            "intersection_mm3": problem.volume_tolerance_mm3,
+            "comparison_length_mm": problem.position_tolerance_mm,
+            "comparison_angle_deg": degrees(2 * asin(problem.distance_tolerance_mm / (
+                2 * problem.minimum_bend_radius_mm))),
+            "native_radius_comparison_mm": problem.distance_tolerance_mm,
+            "native_endpoint_roundtrip_mm": 1e-8,
+            "sweep_volume_relative": 1e-6,
+            "reopen_volume_mm3": 1e-7}
+
+
 def prepare(run):
     require(run.parent == ROOT and not run.exists(), run, "dossier M2 neuf attendu")
     handoff = read_json(HANDOFF)
@@ -168,17 +182,7 @@ def prepare(run):
             for name, path in sources.items()},
         "budgets": {"maximum_builds": 3, "maximum_corrections": 2, "maximum_route_revisions": 1,
                     "native_seconds": NATIVE_SECONDS, "native_peak_working_set_bytes": NATIVE_BYTES},
-        "tolerances": {"position_mm": problem.position_tolerance_mm,
-                       "angular_deg": read_json(sources["case-a.json"])["constraints"]["angle_tolerance_deg"]["value"],
-                       "distance_mm": problem.distance_tolerance_mm,
-                       "intersection_mm3": problem.volume_tolerance_mm3,
-                       "comparison_length_mm": problem.position_tolerance_mm,
-                       "comparison_angle_deg": degrees(2 * asin(problem.distance_tolerance_mm / (
-                           2 * problem.minimum_bend_radius_mm))),
-                       "native_radius_comparison_mm": problem.distance_tolerance_mm,
-                       "native_endpoint_roundtrip_mm": 1e-8,
-                       "sweep_volume_relative": 1e-6,
-                       "reopen_volume_mm3": 1e-7},
+        "tolerances": tolerances(read_json(sources["case-a.json"]), problem),
         "criteria": {"curve": "lignes et cercles orientés, couverture analytique symétrique complète",
                      "comparison_angle": "corde de la tolérance de distance au rayon minimal du contrat",
                      "reopen_volume": "contrôle de fraîcheur P0-C bis, comparé avant/après sauvegarde",

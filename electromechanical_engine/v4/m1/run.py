@@ -21,6 +21,7 @@ from ..m0.reconciliation import load_reconciliation
 from ..m0.run import ENVIRONMENT, WORKSPACE, allowed_inputs, environment, stage, write_json
 from ..p0_b.geometry_smoke import peak_working_set_bytes
 from . import authority, contracts
+from . import baseline as baseline_receipt
 from .fillets import FilletError, domain_clearance_mm, evaluate, fillet, self_clearance, sweep_bounds_mm
 from .proofs import Proofs, interval, query, query_key
 from .refine import polish, repair
@@ -73,23 +74,6 @@ def legacy_inputs(folder):
     return paths, read_json(PUBLIC)["case_a"]["baseline"], receipt["sha256"]
 
 
-def verify_baseline(baseline, raw, problem, scene, where):
-    require(baseline.get("finalized") is True and baseline.get("occurrence") == problem.target
-            and baseline.get("root_sha256", problem.root_sha256) == problem.root_sha256
-            and isinstance(baseline.get("inventory"), dict), where,
-            "reçu natif de baseline finalisé, occurrence et scène identifiables requis")
-    inventory = baseline["inventory"]
-    row = inventory.get(problem.target, {})
-    require(row.get("visible") is True and row.get("definition") == raw["cable"]["definition"], where,
-            "définition native de baseline différente")
-    for mesh in scene.meshes:
-        row = inventory.get(mesh.occurrence, {})
-        require(row.get("visible") is True and row.get("definition") == mesh.definition
-                and row.get("brep_sha256") == mesh.brep_sha256
-                and np.array_equal(row.get("matrix"), mesh.world_matrix.ravel()),
-                where, f"obstacle de la baseline incompatible avec la scène : {mesh.occurrence}")
-
-
 def load_run(folder, native, manifest_path=None, manifest_digest=None):
     host = environment()
     initial_process = None
@@ -107,9 +91,10 @@ def load_run(folder, native, manifest_path=None, manifest_digest=None):
         require(sha256(copied_manifest) == manifest_digest, manifest_path, "copie de l’autorité différente")
         native_flags = ["--authority", str(copied_manifest), "--authority-sha256", manifest_digest]
         initial_digest = manifest["initial_proof"]["receipt"]["sha256"] if manifest["initial_proof"] else None
-    raw = read_json(paths["problem"])
     problem = load_problem(paths["problem"])
+    raw = read_json(paths["problem"], problem.source_sha256)
     scene = load_scene(problem, paths["extract"], paths["archive"])
+    normalized = contracts.normalization(raw, problem.source_sha256, WORKSPACE)
     primary, floor, secondary = contracts.objective(raw, baseline)
     if manifest_path is not None:
         closure = raw["scene"]["closure"]
@@ -118,7 +103,8 @@ def load_run(folder, native, manifest_path=None, manifest_digest=None):
         graph_path = WORKSPACE / graph["path"]
         require(graph_path.resolve() == graph_path and graph_path.is_relative_to(WORKSPACE)
                 and sha256(graph_path) == graph["sha256"], graph_path, "graphe physique différent du contrat")
-        verify_baseline(baseline, raw, problem, scene, paths["baseline"])
+        baseline_receipt.verify(baseline, raw, problem, scene, paths["closure"], paths["baseline"],
+                                required=folder.is_relative_to(authority.RUNTIME / "r1-bis"))
         if initial_digest is None:
             command = [str(native), "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m1.native",
                        str(folder / "input"), str(initial.parent), "--prepare-terminals", *native_flags]
@@ -133,7 +119,7 @@ def load_run(folder, native, manifest_path=None, manifest_digest=None):
     recon = load_reconciliation(problem, scene, initial, expected_sha256=initial_digest)
     identity = {"problem": problem.source_sha256, "extract": scene.extract_sha256,
                 "archive": scene.archive_sha256, "root": problem.root_sha256}
-    return (problem, scene, recon, identity, primary, floor, secondary, baseline, host,
+    return (problem, scene, recon, identity, primary, floor, secondary, baseline, normalized, host,
             manifest_digest, native_flags, initial_process)
 
 
@@ -385,7 +371,7 @@ def assess(space, route, proofs, queries, primary, floor):
 def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_digest=None, check_inputs=False):
     started = datetime.now(timezone.utc).isoformat()
     begun = perf_counter()
-    (problem, scene, recon, identity, primary, floor, secondary, baseline, host, authority_digest,
+    (problem, scene, recon, identity, primary, floor, secondary, baseline, normalized, host, authority_digest,
      native_flags, initial_process) = load_run(folder, native, manifest_path, manifest_digest)
     nominal = problem.scenario("nominal")
     proofs = Proofs(identity, problem, authority_digest)
@@ -408,12 +394,13 @@ def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_dig
                 "profiles": PROFILES, "coefficient_per_cycle": .45,
                 "initial_service_target_mm": target if problem.service_boxes else None,
                 "objective": primary, "objective_floor": floor, "secondary_metrics": secondary,
+                "normalized_contract": normalized,
                 "public_baseline": baseline if manifest_path is None else None,
                 "baseline_reference": reference(folder / "input" / "baseline.json") if manifest_path else None,
                 "skeleton_sources": sources,
                 "algorithm_files": [reference(Path(__file__).with_name(name)) for name in
                                     ("run.py", "search.py", "fillets.py", "proofs.py", "native.py", "refine.py",
-                                     "authority.py", "contracts.py")] +
+                                     "authority.py", "baseline.py", "contracts.py")] +
                                    [reference(Path(__file__).resolve().parents[1] / "m0" / name) for name in
                                     ("inputs.py", "geometry.py", "grid.py", "reconciliation.py",
                                      "native_probe.py", "native_terminals.py", "native_occupancy.py")],
@@ -423,11 +410,14 @@ def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_dig
     write_json(folder / "protocol.json", protocol)
     if check_inputs:
         terminals = [recon.terminals[p.id, nominal.id] for p in problem.ports]
-        checked = {"status": "INPUTS_VALIDATED", "authority_sha256": authority_digest, "inputs_sha256": identity,
+        terminals_free = all(row.state == "FREE" for row in terminals)
+        checked = {"status": "INPUTS_VALIDATED" if terminals_free else "TERMINALS_NOT_ADMITTED",
+                   "authority_sha256": authority_digest, "inputs_sha256": identity,
                    "objective": primary, "floor_mm": floor, "terminal_states": [row.state for row in terminals],
                    "proof_sha256": recon.receipt_sha256, "has_partition": recon.occupancy is not None,
                    "initial_native_process": initial_process, "elapsed_s": perf_counter() - begun}
         write_json(folder / "input-check.json", checked)
+        require(terminals_free, folder, "des terminaux nominaux restent bloqués ou indéterminés")
         print(checked["status"], folder, flush=True)
         return
     feedback = []
@@ -498,10 +488,10 @@ def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_dig
             feedback.extend(refused)
             summary["selected"].append(route)
             result = results[nominal.id]
-            if result["state"] == "FREE":
-                metric, sign = contracts.PRIMARY[primary]
-                value = min(result["service_lower_mm"].values()) if sign > 0 else route[metric]
-                rank = (sign * value, *(-route[key] for key in secondary))
+            ranking = contracts.candidate_rank(route, result, primary, secondary)
+            if ranking is not None:
+                route["ranking"] = ranking
+                rank = ranking["signed"]
                 if admissible is None or rank > admissible[0]:
                     admissible = (rank, route)
             failures = sum(row["state"] == "BLOCKED" for row in result["primitives"])

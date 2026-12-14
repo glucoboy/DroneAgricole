@@ -34,7 +34,7 @@ def require_fresh_signatures(axis_before, axis_after, solid_before, solid_after)
             "L’axe ou le solide natif est périmé")
 
 
-def build(run, problem, opened, records, objects, hashes, plan, tolerances):
+def build(run, problem, opened, records, objects, hashes, plan, tolerances, *, plan_sha=PLAN_SHA):
     root = run / "candidate"
     file, document, cable, wire, matrix = p0.cable_objects(problem, opened, records, objects)
     path = reference.guard.inside(root, root / file)
@@ -69,25 +69,34 @@ def build(run, problem, opened, records, objects, hashes, plan, tolerances):
     after = reference.closure_hashes(root, hashes)
     require({key for key, value in after.items() if value != hashes[key]} == {file}, "Écriture hors câble")
     return {"file": file, "occurrence": problem["cable"]["occurrence"], "sha256": after[file],
-            "files_sha256": after, "native_rebuild": rebuilt, "plan_sha256": PLAN_SHA,
+            "files_sha256": after, "native_rebuild": rebuilt, "plan_sha256": plan_sha,
             "source_wire_matrix": list(matrix.A), "max_point_roundtrip_error_mm": max(errors),
             "wire_radius_requested_mm": radius, "wire_radius_stored_mm": realised,
             "wire_radius_representation_delta_mm": realised - radius,
             "local_solid_before_sha256": solid_before, "local_solid_after_sha256": solid_after}
 
 
-def run_phase(phase, run, protocol_sha):
-    require(run.parent == ROOT and run.is_dir(), "Dossier de travail M2 requis")
+def run_phase(phase, run, protocol_sha, *, reception=False):
     output = run / f"{phase}.json"
     require(not output.exists(), f"Reçu déjà écrit : {output}")
     started = perf_counter()
-    protocol = read_json(run / "protocol.json", protocol_sha)
-    require(protocol["schema"] == "v4.m2-protocol/1", "Schéma de protocole incompatible")
-    for name, row in protocol["input_files"].items():
-        path = reference.guard.inside(run / "input", run / "input" / name)
-        require(sha256(path) == row["sha256"], f"Entrée altérée : {name}")
-    plan = read_json(run / "input/route.json", PLAN_SHA)
-    problem = read_json(run / "input/case-a.json")
+    if reception:
+        from .reception import checked_protocol
+
+        protocol = checked_protocol(run, protocol_sha)
+        contract_path = run / "input/problem.json"
+        plan_sha = protocol["route_sha256"]
+    else:
+        require(run.parent == ROOT and run.is_dir(), "Dossier de travail M2 requis")
+        protocol = read_json(run / "protocol.json", protocol_sha)
+        require(protocol["schema"] == "v4.m2-protocol/1", "Schéma de protocole incompatible")
+        for name, row in protocol["input_files"].items():
+            path = reference.guard.inside(run / "input", run / "input" / name)
+            require(sha256(path) == row["sha256"], f"Entrée altérée : {name}")
+        contract_path = run / "input/case-a.json"
+        plan_sha = PLAN_SHA
+    plan = read_json(run / "input/route.json", plan_sha)
+    problem = read_json(contract_path)
     receipt, closure, hashes = reference.sealed_source()
     require(problem["scene"]["entry"] == reference.ENTRY
             and problem["scene"]["root_sha256"] == hashes[reference.ENTRY]
@@ -102,7 +111,7 @@ def run_phase(phase, run, protocol_sha):
         saved = read_json(run / "build.json")
         file = problem["cable"]["definition"].split("#")[0]
         expected = saved["files_sha256"]
-        require(saved["protocol_sha256"] == protocol_sha and saved["plan_sha256"] == PLAN_SHA
+        require(saved["protocol_sha256"] == protocol_sha and saved["plan_sha256"] == plan_sha
                 and saved["finalized"] and saved["pid"] != os.getpid()
                 and expected.keys() == hashes.keys() and saved["file"] == file
                 and {key for key, value in expected.items() if value != hashes[key]} == {file}
@@ -129,11 +138,13 @@ def run_phase(phase, run, protocol_sha):
         require((len(opened), len(links), len(records), len(shapes)) == (137, 375, 2772, 565),
                 "Périmètre D.0 différent")
         if phase == "build":
-            report = build(run, problem, opened, records, objects, hashes, plan, protocol["tolerances"])
+            report = build(run, problem, opened, records, objects, hashes, plan, protocol["tolerances"],
+                           plan_sha=plan_sha)
         else:
             from .measure import measure
 
-            report = measure(run, root, phase, problem, opened, links, records, shapes, objects, plan, protocol)
+            report = measure(run, root, phase, problem, opened, links, records, shapes, objects, plan, protocol,
+                             contract_path=contract_path, plan_sha=plan_sha)
     finally:
         reference.close_all()
     require(protected_hashes(hashes) == before, "Sources CAO altérées")

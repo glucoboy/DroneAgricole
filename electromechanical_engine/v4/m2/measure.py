@@ -190,7 +190,7 @@ def compare_persisted_metadata(old, new, cable, wire, clones, document_objects, 
     return [f"{name}.{key}" for name, key in sorted(changed)], attachments
 
 
-def check_reopen(run, root, problem, report, cable, wire, matrix, plan, tolerance):
+def check_reopen(run, root, problem, report, cable, wire, matrix, plan, tolerance, *, plan_sha=PLAN_SHA):
     baseline = read_json(run / "baseline.json")
     built = read_json(run / "build.json")
     require(os.getpid() not in {baseline["pid"], built["pid"]}
@@ -226,7 +226,7 @@ def check_reopen(run, root, problem, report, cable, wire, matrix, plan, toleranc
             and fresh["cache_cleared"] and fresh["recompute_return"] and fresh["status"] == "pass"
             and abs(volume_delta) <= tolerance["reopen_volume_mm3"],
             "Fraîcheur de l’axe et du solide rouverts non établie")
-    report["freshness"] = {"pass": True, "plan_sha256": PLAN_SHA, "point_error_mm": point_error,
+    report["freshness"] = {"pass": True, "plan_sha256": plan_sha, "point_error_mm": point_error,
                            "signed_reopened_volume_delta_mm3": volume_delta,
                            "radius_property_mm": wire.FilletRadius.Value,
                            "saved_cable_sha256": saved["sha256"], "immutable_brep_members": immutable,
@@ -323,10 +323,15 @@ def observe(problem, contract, limits, opened, links, records, shapes, objects):
     return report, cable, wire, matrix
 
 
-def measure(run, root, phase, problem, opened, links, records, shapes, objects, plan, protocol):
+def measure(run, root, phase, problem, opened, links, records, shapes, objects, plan, protocol,
+            *, contract_path=None, plan_sha=PLAN_SHA):
     limits = protocol["tolerances"]
-    contract = load_problem(run / "input/case-a.json")
+    contract = load_problem(contract_path or run / "input/case-a.json")
     report, cable, wire, matrix = observe(problem, contract, limits, opened, links, records, shapes, objects)
+    if protocol.get("invariants"):
+        from ..m1.contracts import verify_native_invariants
+
+        report["invariants"] = verify_native_invariants(protocol["invariants"], cable, wire)
     if phase == "reopen":
         extra_checks = {"injective_sweep": report["self_clearance"]["state"] == "FREE",
                         "analytic_solid_bounds": report["analytic_sweep_aabb_max_error_mm"] <= limits["position_mm"],
@@ -336,7 +341,8 @@ def measure(run, root, phase, problem, opened, links, records, shapes, objects, 
         obstacles, scenarios = report["obstacles"], report["scenarios"]
         for scenario in scenarios.values():
             scenario["pass"] &= all(extra_checks.values())
-        baseline = check_reopen(run, root, problem, report, cable, wire, matrix, plan, limits)
+        baseline = check_reopen(run, root, problem, report, cable, wire, matrix, plan, limits, plan_sha=plan_sha)
+        require(baseline.get("invariants") == report.get("invariants"), "Identité fonctionnelle native modifiée")
         report["correspondence"] = curves.compare(report["primitives"], plan["route"]["primitives"],
                                                   limits, contract.minimum_bend_radius_mm)
         comparison = objective(problem, baseline, report)

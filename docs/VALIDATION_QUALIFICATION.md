@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 6 décembre 2026 |
+| Dernière mise à jour | 14 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4785,6 +4785,7 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Routage V4 M1 sur D.0, cas A | T-CARTO-V4-M1, A*, congés tangents, couverture continue OCCT des solides et des gabarits | [Preuve M1](verification/v4/m1/handoff.json) | `READY_M1` au niveau 1 sur Windows amd64. Construction du câble et qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Matérialisation V4 M2 du parcours F35 calculé sur D.0 | T-CARTO-V4-M2, WireFlex/ArchCable, correspondance analytique, réouverture et contrôle des gardes | [Preuve M2](verification/v4/m2/handoff.json) | `READY_R1` au niveau 1 sur Windows amd64. Qualification physique **À valider**. |
 | METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Réception indépendante du routage individuel V4.1 gelé sur D.0 | T-CARTO-V4-R1, deux contrats scellés, recherche autonome et réouverture native | [Preuve R1](verification/v4/r1/handoff.json) | `INCONCLUSIVE_1`. F35 admis sur les trois scénarios numériques. F40 rejeté au contrôle de capacités. Généralisation **À valider**. |
+| METH-001, MEC-ARC-001, MEC-INT-001, CAB-CARTO-001 | Admission et réception sur le moteur V4.1 corrigé et gelé | T-CARTO-V4-R1-BIS, normalisation des invariants, baseline identifiée, classement continu et contrôle natif | [Preuve R1 bis](verification/v4/r1-bis/handoff.json) | `INCONCLUSIVE_1`. F35 conforme sur le natif rouvert. F40 admis puis bloqué par le plafond de grille avant A*. Généralisation **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001, METH-001 · G3A-01 à G3A-08 | Portefeuille GO3A V2.1, sources XLink/L2, recherche L1, comparaison L3 et préflight C | T-CARTO-V21-GO3A-PORTFOLIO | [Résultat](#cartographe-go3a-revise), [contrats et preuves](verification/v21_go3a_candidates.json) | Préflight **Implémenté** sur trois demandes. Construction, mesures des candidats et réception **À valider**. |
 | CAB-CARTO-001, MEC-INT-001 · G3A-01 à G3A-08 | Inventaire et catalogue L1, plan cavité/broche L2, rapprochement GO3A/GO3B et observation FreeCAD des occurrences | T-CARTO-V21-CONNECTORS | [Résultat](#preuve-connectique-v21), [preuve](verification/v21_connector_tests.json) | `V21_CONNECTORS_CONDITIONAL` sur Windows `amd64`. Réception réelle **À valider**. |
 | CAB-CARTO-001, MEC-ARC-001, MEC-INT-001 · G3A-01 et G3A-08 | Résolution d’occurrences, fermeture isolée, calcul BRep par lots et validation L4 | T-CARTO-V21-XLINK | [Résultat](#preuve-xlink-v21), [preuve](verification/v21_xlink_coverage.json) | `V21_XLINK_CONDITIONAL` sur Windows `amd64`. Réception du montage **À valider**. |
@@ -5192,6 +5193,60 @@ aveugle utilisera une autre liaison réservée. Le routage collectif et les
 caractéristiques physiques, dont le montage, la flexion, les retenues, la
 CEM et le geste de service, restent **À valider**.
 [Transmission et preuves R1](verification/v4/r1/handoff.json)
+
+<a id="cartographe-v4-r1-bis"></a>
+**Normalisation et réception V4.1 R1 bis — 6–14 décembre 2026.** Le test
+`T-CARTO-V4-R1-BIS` conclut `INCONCLUSIVE_1` au niveau 1 sur D.0
+sans dock sous Windows amd64. A et B franchissent l'admission sur autorités
+hashées, avec terminaux nominaux libres. Les baselines remesurées retrouvent
+les métriques et états de scénario historiques. Le rapprochement porte sur
+150 fichiers, 137 documents, 375 XLinks et 2 772 chemins. Les signatures
+des fichiers et les poses relient les deux résultats à leurs occurrences
+dans la même fermeture. Les 565 solides visibles donnent 564 paires par
+liaison. Le scellé P0-C bis, les reçus historiques et les sources sont
+vérifiés par empreinte.
+
+Le gel R1 bis couvre les sources, dépendances, paramètres, critères et
+commandes. La revue indépendante confirme la conservation d'A*, de la
+grille, de la géométrie de proposition et du cintrage. A et B partent
+chacun d'une copie de D.0 avec deux terminaux mesurés et une initialisation
+sans partition ni squelette.
+
+Sur A, deux cycles produisent huit propositions mesurées dont sept
+admissibles. La recherche prend 324,4 s pour 2 250 721 expansions et
+74 requêtes résolues en deux lots. Le pic mémoire solveur atteint
+769 130 496 octets. Le rang vérifié indépendamment retient le minorant
+nominal CAN1 de 3,3952166 mm. Le second cycle exploite les mesures
+positives et passe de 2 771 à 39 271 voxels libres. La recherche
+s'arrête après les trois refus relevés au second cycle.
+
+Le candidat A correspond au plan R1 recalculé. Après réouverture, l'axe
+mesure 74,212 mm, l'altitude maximale du solide 145,470 mm, la garde aux
+solides 0,930 mm et la garde nominale minimale CAN1 3,395 mm. La baseline
+mesure respectivement 123,090 mm, 144,200 mm, 0,200 mm et 0 mm. Le témoin
+atteint 3,750 mm de garde CAN1. Les deux centrages passent pour les
+courses 5, 7 et 10 mm. La contre-ouverture confirme la paire critique,
+les six mesures de service et les exclusions AABB. Sur 564 paires,
+10 passent par OCCT et 554 sont exclues par borne. Une seule définition
+est modifiée dans la copie d'assemblage.
+
+Sur B, la baseline mesure 61,4000001 mm en altitude maximale de solide et
+le contrat impose un gain de 2 mm. Le témoin à 58,9471680 mm confirme la
+faisabilité de ce seuil. La construction de la grille s'arrête avant A*.
+Le domaine figé à 0,5 mm requiert 116 × 120 × 200 centres, soit 2 784 000,
+pour un plafond de 1 500 000. Le volume estimé des tableaux respecte le
+plafond de 256 Mio. B compte zéro expansion, zéro lot de recherche et zéro
+candidat. La démonstration porte sur une limite de capacité d'initialisation.
+Baseline et témoin rouverts gardent 0,300 mm. Ils passent les scénarios
+à 0,15 et 0,25 mm et échouent au scénario complémentaire à 0,35 mm.
+C reste fermé par le préalable A/B. Une décision distincte sur la couverture
+de ce domaine à 0,5 mm précède une reprise de B. Le routage collectif et la
+qualification physique restent **À valider**.
+Les 63 régressions historiques, les 19 contrôles ciblés et les cinq
+contrats T0 passent. Les vues de la baseline, du témoin et du candidat A
+ainsi que celles de la baseline et du témoin B proviennent de BRep
+rouverts et rendus hors écran.
+[Transmission et preuves R1 bis](verification/v4/r1-bis/handoff.json)
 
 **Résultat exécuté au 26 octobre — lot non clos.** Les recherches et modèles
 ont été réalisés, puis intégrés sous propriétaire unique dans les natifs
@@ -5985,6 +6040,7 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 ## 16. Journal de modifications
 
+- **14 décembre 2026** — Clôture R1 bis. F35 conforme après contre-ouverture. La capacité de grille suspend F40 et le cas indépendant. [Résultat](#cartographe-v4-r1-bis)
 - **6 décembre 2026** — Réception indépendante R1 du moteur V4.1, parcours autonome F35 et rejet du contrat F40. [Résultat](#cartographe-v4-r1)
 - **5 décembre 2026** — Reconstruction native M2 de F35, gardes après réouverture et contre-mesure de service. [Résultat](#cartographe-v4-m2)
 - **5 décembre 2026** — Recherche de trajet M1 du cas A, contrôle des congés et des gardes sur les primitives. [Résultat](#cartographe-v4-m1)

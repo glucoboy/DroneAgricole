@@ -1,0 +1,2273 @@
+{
+  "schema": "v4.r1-bis-handoff/1",
+  "mission": "R1 bis",
+  "verification_id": "T-CARTO-V4-R1-BIS",
+  "base_commit": "ec7cb19b4c55f2d2a3eb842ca0364def0f59828c",
+  "branch": "codex/v4-cartographer-redesign",
+  "status": "INCONCLUSIVE_1",
+  "maturity": "À valider",
+  "level": 1,
+  "configuration": "D.0, prototype sans dock, Windows amd64",
+  "scope": "Liaisons circulaires statiques à deux ports et obstacles fixes en mm, assembly_root.",
+  "interfaces": {
+    "status": "corrigées et admises sur A et B",
+    "maturity": "Implémenté",
+    "invariants": "Connectivité UART brute impérative et distincte de l'USB. P62/P72/P64 hérités sans attache, obstacles fixes.",
+    "metrics": "Catalogue unique, rang lexicographique exact au nominal, garde minorée maximisée.",
+    "baseline": "Recevables par preuve d'identité indépendante après remesure de D.0, historique et projection distincts."
+  },
+  "environment": {
+    "solver": {
+      "python": "3.12.13",
+      "arch": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "open3d": "0.20.0",
+      "installed_distributions": 60,
+      "lock_sha256": "c86aba22de70633a96b8548e3382aa3b15088d62e226f3a3b10c1bc645281711"
+    },
+    "solver_executable": {
+      "path": ".runtime/v4/toolchains/venv-cp312/Scripts/python.exe",
+      "sha256": "e850bfe7e4ca64d4b1a10a34fd8ab4f74108c75a559c200700655df9eaad905f",
+      "bytes": 262144
+    },
+    "native": {
+      "python": "3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:00:26) [MSC v.1944 64 bit (AMD64)]",
+      "freecad": [
+        "1",
+        "1",
+        "3",
+        "20260725 (Git shallow)",
+        "Unknown",
+        "2026/07/25 04:52:02",
+        "grafted,grafted",
+        "145529fe741292ff0b3977a01195bf0247425794"
+      ],
+      "occt": "7.8.1",
+      "cables": "0.3.7",
+      "executables_and_cables": [
+        {
+          "path": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+          "sha256": "3b2eaf311193e32938526426a451d60a0f1d1b52aa42a343e33da04dacb53d39",
+          "bytes": 107192
+        },
+        {
+          "path": "C:\\Program Files\\FreeCAD 1.1\\bin\\freecad.exe",
+          "sha256": "d831ed7eee385d5a370a83b078dd90b1f7621bb65bb7c427f06c736c8652d5f0",
+          "bytes": 265912
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\archCable.py",
+          "sha256": "964709f67b10530c7e01d373964a06c7ef4d4d85dbb5c561642ca5072c4630d2",
+          "bytes": 47716
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\wireFlex.py",
+          "sha256": "16d1248c5016f4813d67bd3db77421c82f5a3d698f2923e0b3051bcffa7d1954",
+          "bytes": 25454
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\wireutils.py",
+          "sha256": "0b9cf81b2ba4316515d2c0908c6f83465b79c7a8ca7287e862185a21295c78cc",
+          "bytes": 45448
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\version.py",
+          "sha256": "265dcf5eb90aefe128c7874a20cc61380eee56d481d020bba8e7f834042a6bfb",
+          "bytes": 21
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\archCableConduit.py",
+          "sha256": "a97d4051f6326954e218e030ecf29470db2b65260e0b3bee42ea58f1d94bddce",
+          "bytes": 21306
+        },
+        {
+          "path": "C:\\Users\\Utilisateur\\AppData\\Roaming\\FreeCAD\\v1-1\\Mod\\Cables\\freecad\\cables\\compoundPath.py",
+          "sha256": "1ec41e48816c6984ef17368067bc38d1e789ee84211e37e27b0816a13d60263c",
+          "bytes": 26998
+        }
+      ]
+    }
+  },
+  "protocol": {
+    "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/protocol.json",
+    "sha256": "c42eeeaf653ee6053e63f656b5de341589d67209d37c670d2e17e57f688f8868",
+    "bytes": 5499
+  },
+  "engine_freeze": {
+    "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/r1-bis-engine-freeze.json",
+    "sha256": "e9d66080fdce137cfd661f492dc4894aab40f49527db7681c0a6712fbe6066fa",
+    "bytes": 32252
+  },
+  "algorithm_preservation": {
+    "same_blobs_after_lf_normalization": {
+      "electromechanical_engine/v4/m1/search.py": "08d90bd6df06afd55a35f62ae3fae03402d09a91cf7a59cced34fba78d128ab1",
+      "electromechanical_engine/v4/m1/refine.py": "46559ebdf8b45999f1ca9fa7549e29743e29b61eada8802c6c25ec77817d7b72",
+      "electromechanical_engine/v4/m1/fillets.py": "cfcfb7fe6fc254f0ce06297a2a0d8eb9b05c3b1c00ac4ad206b36a953280c2f2",
+      "electromechanical_engine/v4/m1/proofs.py": "700fb23a311bef4dfbec5d87ebf3d552940c768ade61803bcf246d863fc6d01d",
+      "electromechanical_engine/v4/m1/native.py": "99d13c81847270306c8715b9a2181da22ae1f17f207fcdd6d16b7cf86e517216",
+      "electromechanical_engine/v4/m0/grid.py": "77c0a193be71e8ced8996404cd2c259f9b509ead84a4b0761bbadd20eb93dad5",
+      "electromechanical_engine/v4/m0/geometry.py": "61a1b2de5aee5f2861b8166acfe1ec1629b2515cf97bac4398b9e82d7b44b1bd",
+      "electromechanical_engine/v4/m0/inputs.py": "06b871153244e3406887bc9d68adb8a81b66a6d161d30aad73c20a0b3318b76f",
+      "electromechanical_engine/v4/m0/reconciliation.py": "0232473f233b79f2d2df72eb7df0772a707fbe0a0e2131313c2986e2b723289c"
+    },
+    "run_functions_changed": [
+      "verify_baseline",
+      "load_run",
+      "run"
+    ],
+    "fit_search_cycle_assess_ast_unchanged": true,
+    "diff_whitespace_checked": true
+  },
+  "diff": {
+    "m1/contracts.py": "Normalisation, preuve sémantique et catalogue métrique.",
+    "m1/run.py": "Admission, trace et classement autorisé après évaluation.",
+    "m1/baseline.py": "Identité et mesures de baseline attachées à D.0.",
+    "m2/inputs.py": "Tolérances, contrôle et autorisation génériques du plan.",
+    "m2/native.py": "Identité explicite, chaînage des phases natives.",
+    "m2/measure.py": "Vérifications réutilisées sur les cas admis.",
+    "m2/presentation.py": "Conservation et réparation contrôlées des flux GUI du candidat.",
+    "m2/reception.py": "Remesure, projection de baseline et réception des preuves.",
+    "m2/reception_views.py": "Remesure et visuels comparables après scellement.",
+    "tests": "Clauses, rang, preuves d'identité, autorité et garde-fous natifs."
+  },
+  "historical_r1_handoff": {
+    "path": "docs/verification/v4/r1/handoff.json",
+    "sha256": "ede2cc03cde3adc3d1dfcb19a3baea9ba6a23f7ef8ab22c4515d958d79014e2f",
+    "bytes": 92235
+  },
+  "historical_m2_handoff": {
+    "path": "docs/verification/v4/m2/handoff.json",
+    "sha256": "4d73b23ed561f04491ea1e02e10b4d0176a84a81721694830fa737f11d9de075",
+    "bytes": 36457
+  },
+  "historic_authorities": {
+    "reception_protocol": {
+      "path": ".runtime/v4/r1/run-20261205-r1-revise/protocol.json",
+      "sha256": "fb83ca5dba99f75acd011af220c464e072339ae9aa96f799c36d4087a1b22c9a",
+      "bytes": 15327
+    },
+    "engine_freeze": {
+      "path": ".runtime/v4/m2/run-20261205-m2/r1-freeze.json",
+      "sha256": "381724e5b6da886d82461ea44466c4ddf0fbd9a8ce2455047ae3ab116a2ecf63",
+      "bytes": 12593
+    },
+    "case_a_input_refs": {
+      "problem": {
+        "path": "docs/verification/v4/p0-c-bis/case-a.json",
+        "sha256": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "bytes": 11845
+      },
+      "extract": {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/extract.json",
+        "sha256": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "bytes": 10727
+      },
+      "archive": {
+        "path": ".runtime/v4/evaluation/p0-c-bis/case-a/solver-scene.npz",
+        "sha256": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "bytes": 19569868
+      },
+      "baseline": {
+        "path": ".runtime/v4/m2/run-20261205-m2/baseline.json",
+        "sha256": "02b88bef0b8b25a4bd84573cbcd425e6f538d284d6acb17d03e6047af02a01a2",
+        "bytes": 1318364
+      },
+      "closure": {
+        "path": "docs/verification/v3/d0/source_closure.json",
+        "sha256": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+        "bytes": 360770
+      }
+    },
+    "p0_c_bis_seal": {
+      "path": ".runtime/v4/evaluation/p0-c-bis/seal.json",
+      "sha256": "28f28c4cf896ec9d69a11fb9ec7309ddc2f072a6576b9526bee7f9d5bbbae608",
+      "bytes": 298492
+    },
+    "method_freeze": {
+      "path": ".runtime/v4/r1/run-20261205-r1-revise/review/pre-b-freeze.json",
+      "sha256": "438108f64004b2ddcbaac459626a44794977c03ce17e7ba4bd5c09b8ab765078",
+      "bytes": 9148
+    },
+    "revelation": {
+      "path": ".runtime/v4/r1/run-20261205-r1-revise/review/revelation.json",
+      "sha256": "f8ac11dc391be3273fd5e8eb34463c6df92051b64650bcca144dbd6e091135a9",
+      "bytes": 1314
+    },
+    "r1_native_adapter": {
+      "path": ".runtime/v4/r1/run-20261205-r1-revise/review/native-adapter/native_adapter.py",
+      "sha256": "6f3ec76f82527090b35a8d816cf5ccda105bd3b9556c9f0a25b99edf3db00a29",
+      "bytes": 33378
+    },
+    "render_adapter": {
+      "path": ".runtime/v4/r1/run-20261205-r1-revise/review/native-adapter/render_adapter.py",
+      "sha256": "44cd6ffa6bf643643e589818cdfc7a63900fd75bc7ade9f6ace54343bc8f41e3",
+      "bytes": 33390
+    }
+  },
+  "cases": {
+    "a": {
+      "status": "conforme",
+      "target": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F35/Cable",
+      "admission": {
+        "status": "INPUTS_VALIDATED",
+        "terminal_states": [
+          "FREE",
+          "FREE"
+        ],
+        "objective": "maximize_min_service_clearance",
+        "floor_mm": 1.0,
+        "authority": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/authority.json",
+          "sha256": "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d",
+          "bytes": 1117
+        },
+        "cli": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/input-check.json",
+          "sha256": "645861aee4bab0b7cdf554ff2a62283d34f5443f67873dd6c0b287d7bafcfb05",
+          "bytes": 1572
+        },
+        "normalization": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/protocol.json",
+          "sha256": "da2eb3189cbf44c6e9296d701f64f914c6d383f220dab7a57a70b274900f899c",
+          "bytes": 9620
+        },
+        "contract_sha256": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "metrics": [
+          {
+            "name": "service_clearance_mm",
+            "unit": "mm",
+            "direction": 1,
+            "aliases": [],
+            "numerical_source": "minimum(nominal.service_lower_mm)",
+            "native_source": "minimum des gardes BRep des gabarits du nominal",
+            "requires_service": true
+          },
+          {
+            "name": "axis_length_mm",
+            "unit": "mm",
+            "direction": -1,
+            "aliases": [],
+            "numerical_source": "route.axis_length_mm",
+            "native_source": "axis.length_mm",
+            "requires_service": false
+          },
+          {
+            "name": "max_solid_z_mm",
+            "unit": "mm",
+            "direction": -1,
+            "aliases": [
+              "max_z_mm"
+            ],
+            "numerical_source": "route.max_solid_z_mm",
+            "native_source": "max_solid_z_mm",
+            "requires_service": false
+          }
+        ]
+      },
+      "baseline_identity": {
+        "definition": "hardware/mecanique/cartographe/pieces/commerce/W_F35_Prototype.FCStd#Cable",
+        "inputs_sha256": {
+          "problem": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+          "extract": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+          "archive": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+          "closure": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+          "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+        },
+        "native_paths": 2772,
+        "visible_solids": 565,
+        "documents": 137,
+        "xlinks": 375,
+        "file_sha256": "cc3516deec3c102c69d2e7db68264d704052bb18f13c72a4363c8942fd76c5ae",
+        "sources_unchanged": true,
+        "historical_comparison": {
+          "receipt": {
+            "path": ".runtime/v4/m2/run-20261205-m2/baseline.json",
+            "sha256": "02b88bef0b8b25a4bd84573cbcd425e6f538d284d6acb17d03e6047af02a01a2",
+            "bytes": 1318364
+          },
+          "freeze": {
+            "path": ".runtime/v4/m2/run-20261205-m2/protocol.json",
+            "sha256": "f1057b3562283a32571db2837d7172ffac0bc35fab716cbe090d923ae205c28b",
+            "bytes": 4170
+          },
+          "objective": "maximize_min_service_clearance",
+          "measurements": {
+            "axis_length_mm": {
+              "historical": 123.09038140767306,
+              "observed": 123.09038140767306,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "minimum_radius_mm": {
+              "historical": 5.0,
+              "observed": 5.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "max_solid_z_mm": {
+              "historical": 144.2000001,
+              "observed": 144.2000001,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "diameter_mm": {
+              "historical": 2.4,
+              "observed": 2.4,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "minimum_obstacle_clearance_mm": {
+              "historical": 0.20000000000000287,
+              "observed": 0.20000000000000287,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "nominal/CAN1-52.85/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "nominal/CAN1-53.2/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "sensibilite/CAN1-52.85/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "sensibilite/CAN1-53.2/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "contraignant/CAN1-52.85/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "contraignant/CAN1-53.2/service_clearance_mm": {
+              "historical": 0.0,
+              "observed": 0.0,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            }
+          },
+          "scenarios": {
+            "nominal": {
+              "historical": false,
+              "observed": false
+            },
+            "sensibilite": {
+              "historical": false,
+              "observed": false
+            },
+            "contraignant": {
+              "historical": false,
+              "observed": false
+            }
+          },
+          "comparable": true
+        },
+        "measurement": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/baseline.json",
+          "sha256": "e5ed37402c81c078263ec4b602b37222cde448a6205494a4c22ab428400349f9",
+          "bytes": 1814122
+        },
+        "solver_payload": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/solver-baseline.json",
+          "sha256": "fb4dc2f9bb17692a7d1c2d8dd0169975ed293bac72677dd66309d6afee33caf2",
+          "bytes": 1689620
+        }
+      },
+      "baseline": {
+        "axis_length_mm": 123.09038140767306,
+        "max_solid_z_mm": 144.2000001,
+        "max_axis_z_mm": 143.0,
+        "minimum_radius_mm": 5.0,
+        "diameter_mm": 2.4,
+        "terminal_straights_mm": [
+          9.569242919272268,
+          2.5
+        ],
+        "minimum_obstacle_clearance_mm": 0.20000000000000287,
+        "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P75_Cadre/ResultatPassagesReprise",
+        "maximum_intersection_volume_mm3": 0.0,
+        "service_clearance_mm": 0.0,
+        "service_nominal_mm": {
+          "CAN1-52.85": 0.0,
+          "CAN1-53.2": 0.0
+        },
+        "scenarios": {
+          "nominal": {
+            "pass": false,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 7.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 0.0,
+              "CAN1-53.2": 0.0
+            }
+          },
+          "sensibilite": {
+            "pass": false,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 5.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 0.0,
+              "CAN1-53.2": 0.0
+            }
+          },
+          "contraignant": {
+            "pass": false,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 10.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 0.0,
+              "CAN1-53.2": 0.0
+            }
+          }
+        },
+        "covered_pairs": 564,
+        "occt_measured_pairs": 16,
+        "aabb_excluded_pairs": 548,
+        "unknown_pairs": 0,
+        "seconds_wall": 74.96891970001161,
+        "peak_working_set_bytes": 1535782912
+      },
+      "witness": {
+        "axis_length_mm": 123.09038140767304,
+        "max_solid_z_mm": 144.20000009999998,
+        "max_axis_z_mm": 143.0,
+        "minimum_radius_mm": 5.0,
+        "diameter_mm": 2.4,
+        "terminal_straights_mm": [
+          9.569242919272261,
+          2.499999999999986
+        ],
+        "minimum_obstacle_clearance_mm": 0.19999999999999574,
+        "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F25/Cable",
+        "maximum_intersection_volume_mm3": 0.0,
+        "service_clearance_mm": 3.749999999999993,
+        "service_nominal_mm": {
+          "CAN1-52.85": 3.749999999999993,
+          "CAN1-53.2": 4.099999999999994
+        },
+        "scenarios": {
+          "nominal": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 7.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.749999999999993,
+              "CAN1-53.2": 4.099999999999994
+            }
+          },
+          "sensibilite": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 5.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.749999999999993,
+              "CAN1-53.2": 4.099999999999994
+            }
+          },
+          "contraignant": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 10.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.749999999999993,
+              "CAN1-53.2": 4.099999999999994
+            }
+          }
+        },
+        "covered_pairs": 564,
+        "occt_measured_pairs": 16,
+        "aabb_excluded_pairs": 548,
+        "unknown_pairs": 0,
+        "seconds_wall": 117.57138689997373,
+        "peak_working_set_bytes": 2029072384
+      },
+      "search": {
+        "status": "CANDIDATE_M1",
+        "wall_process_seconds": 326.5344559,
+        "exit_code": 0,
+        "command": [
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "electromechanical_engine.v4.m1.run",
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search",
+          "--native",
+          "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+          "--authority",
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-a\\authority.json",
+          "--authority-sha256",
+          "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+        ],
+        "terminal_process": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m1.native",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\initial-proof",
+            "--prepare-terminals",
+            "--authority",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input\\authority.json",
+            "--authority-sha256",
+            "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+          ],
+          "pid": 10556,
+          "seconds_wall": 62.95495970000047,
+          "peak_working_set_bytes": 1413869568
+        },
+        "evidence": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search-seal.json",
+          "sha256": "195acbcc3e5667e4e8818099f8852abb037ac89daa877a129122ced6176a9a69",
+          "bytes": 2190
+        },
+        "stop": "bounded_optimization",
+        "started_utc": "2026-12-06T10:13:45.934781+00:00",
+        "elapsed_s": 324.39511070004664,
+        "solver_peak_working_set_bytes": 769130496,
+        "lots": [
+          {
+            "command": [
+              "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "electromechanical_engine.v4.m1.native",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\queries-1.json",
+              "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\native-1",
+              "--authority",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input\\authority.json",
+              "--authority-sha256",
+              "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+            ],
+            "freeze": {
+              "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/queries-1.json",
+              "sha256": "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+              "bytes": 14495
+            },
+            "receipt": {
+              "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-1/native-results.json",
+              "sha256": "16d7d6c89e0512c50ff374eee5db7d57a24b3b6305c84ec99192227e46fefcb7",
+              "bytes": 130405
+            },
+            "seconds_wall": 91.97846100002062,
+            "peak_working_set_bytes": 1417170944,
+            "queries": 38,
+            "resolved_measurements": 38
+          },
+          {
+            "command": [
+              "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "electromechanical_engine.v4.m1.native",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\queries-2.json",
+              "130e0107995b7d5ca2769c227143e379b0e8a26efcfbaab3e3e7bdedcad9ac56",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\native-2",
+              "--authority",
+              "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\search\\input\\authority.json",
+              "--authority-sha256",
+              "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+            ],
+            "freeze": {
+              "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/queries-2.json",
+              "sha256": "130e0107995b7d5ca2769c227143e379b0e8a26efcfbaab3e3e7bdedcad9ac56",
+              "bytes": 13735
+            },
+            "receipt": {
+              "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-2/native-results.json",
+              "sha256": "003dd12954c3f18145f22b0db8d639808b65e2ecf9493b04e8e3937878172462",
+              "bytes": 123502
+            },
+            "seconds_wall": 90.46550420008134,
+            "peak_working_set_bytes": 1413574656,
+            "queries": 36,
+            "resolved_measurements": 36
+          }
+        ],
+        "cycles": 2,
+        "distinct_polygons": 1787,
+        "selected": {
+          "id": "1cd37495400702c38c5cd9b58c7a31735e5dd076843bce6907910e4dee5eb5ac",
+          "origin_cycle": 2,
+          "ranking": {
+            "values_mm": {
+              "service_clearance_mm": 3.395216632092933,
+              "axis_length_mm": 74.21206661485948,
+              "max_solid_z_mm": 145.47036671396802
+            },
+            "signed": [
+              3.395216632092933,
+              -74.21206661485948,
+              -145.47036671396802
+            ]
+          },
+          "scenarios": {
+            "nominal": "FREE",
+            "sensibilite": "FREE",
+            "contraignant": "FREE"
+          }
+        },
+        "expansions": 2250721,
+        "reused_expansions": 0,
+        "cache_hits": 0,
+        "unique_queries": 74,
+        "cache_native_unknown": 0,
+        "cycle_evolution": [
+          {
+            "cycle": 1,
+            "grid": {
+              "resolution_mm": 0.5,
+              "shape_xyz": [
+                86,
+                106,
+                108
+              ],
+              "cells": 984528,
+              "half_diagonal_mm": 0.4330127018922193,
+              "seconds": 2.829754500067793,
+              "centres_per_second": 347919.9343888007,
+              "max_batch_query_seconds": 1.0503210999304429,
+              "array_bytes": 24615600,
+              "local_native_lifts": {
+                "nominal": {
+                  "state": {
+                    "unknown_to_free": 2771,
+                    "blocked_to_free": 0
+                  },
+                  "center_state": {
+                    "unknown_to_free": 3875,
+                    "blocked_to_free": 0
+                  }
+                }
+              },
+              "counts": {
+                "nominal": {
+                  "state": {
+                    "UNKNOWN": 711738,
+                    "FREE": 2771,
+                    "BLOCKED": 270019
+                  },
+                  "center_state": {
+                    "UNKNOWN": 669128,
+                    "FREE": 3875,
+                    "BLOCKED": 311525
+                  }
+                }
+              }
+            },
+            "filleted_candidates": 12,
+            "feedback_points_in": 0,
+            "new_feedback_points": 0,
+            "cache_size": 38,
+            "cache_hits": 0,
+            "solver_seconds_before_native": 34.50866169994697,
+            "seconds_wall": 126.50793049996719
+          },
+          {
+            "cycle": 2,
+            "grid": {
+              "resolution_mm": 0.5,
+              "shape_xyz": [
+                86,
+                106,
+                108
+              ],
+              "cells": 984528,
+              "half_diagonal_mm": 0.4330127018922193,
+              "seconds": 3.7383965000044554,
+              "centres_per_second": 263355.69274121313,
+              "max_batch_query_seconds": 1.0826094000367448,
+              "array_bytes": 24615600,
+              "local_native_lifts": {
+                "nominal": {
+                  "state": {
+                    "unknown_to_free": 39271,
+                    "blocked_to_free": 0
+                  },
+                  "center_state": {
+                    "unknown_to_free": 46309,
+                    "blocked_to_free": 0
+                  }
+                }
+              },
+              "counts": {
+                "nominal": {
+                  "state": {
+                    "UNKNOWN": 675238,
+                    "FREE": 39271,
+                    "BLOCKED": 270019
+                  },
+                  "center_state": {
+                    "UNKNOWN": 626694,
+                    "FREE": 46309,
+                    "BLOCKED": 311525
+                  }
+                }
+              }
+            },
+            "filleted_candidates": 12,
+            "feedback_points_in": 0,
+            "new_feedback_points": 3,
+            "cache_size": 74,
+            "cache_hits": 0,
+            "solver_seconds_before_native": 43.797833999968134,
+            "seconds_wall": 134.27957900008187
+          }
+        ]
+      },
+      "candidate": {
+        "axis_length_mm": 74.21206661485945,
+        "max_solid_z_mm": 145.470366813968,
+        "max_axis_z_mm": 144.27036671396803,
+        "minimum_radius_mm": 5.0000000009999965,
+        "diameter_mm": 2.4,
+        "terminal_straights_mm": [
+          6.172064668651791,
+          3.770366712968027
+        ],
+        "minimum_obstacle_clearance_mm": 0.9301113159793744,
+        "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+        "maximum_intersection_volume_mm3": 0.0,
+        "service_clearance_mm": 3.395217632092955,
+        "service_nominal_mm": {
+          "CAN1-52.85": 3.395217632092955,
+          "CAN1-53.2": 3.45987570484466
+        },
+        "scenarios": {
+          "nominal": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 7.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.395217632092955,
+              "CAN1-53.2": 3.45987570484466
+            }
+          },
+          "sensibilite": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 5.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.496900823952392,
+              "CAN1-53.2": 3.45987570484466
+            }
+          },
+          "contraignant": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.1,
+            "service_travel_mm": 10.0,
+            "service_threshold_mm": 1.0,
+            "service_guard_mm": {
+              "CAN1-52.85": 3.395217632092955,
+              "CAN1-53.2": 3.45987570484466
+            }
+          }
+        },
+        "covered_pairs": 564,
+        "occt_measured_pairs": 10,
+        "aabb_excluded_pairs": 554,
+        "unknown_pairs": 0,
+        "seconds_wall": 68.50515179999638,
+        "peak_working_set_bytes": 1533595648
+      },
+      "native_reception": {
+        "baseline": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/baseline.json",
+          "sha256": "78c4b34473bf9d3e2c6798f84c6af002d637bd67dd2b1d1d4aeb5263c66a2b96",
+          "bytes": 1318382
+        },
+        "reopen": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/reopen.json",
+          "sha256": "678270a3fe4646781110ac595adc15c15a289e9282752be34ba5f64ce458a506",
+          "bytes": 1324518
+        },
+        "gain_required": false,
+        "gain_demonstrated": true,
+        "admissible": true,
+        "native_lower_bounds_consistent": true,
+        "scenarios": {
+          "nominal": true,
+          "sensibilite": true,
+          "contraignant": true
+        }
+      },
+      "witness_release": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/witness-release.json",
+        "sha256": "fa8bf1c553da5ec93386ef6b57d5878326f58cc5523fb5ab2468bf42287bf467",
+        "bytes": 384
+      },
+      "reference_r1": {
+        "axis_length_mm": 74.21206661485945,
+        "max_solid_z_mm": 145.470366813968,
+        "primary_objective_mm": 3.395217632092955,
+        "minimum_obstacle_clearance_mm": 0.9301113159793744
+      },
+      "reference_m2": {
+        "axis_length_mm": 70.79289398483294,
+        "bend_radius_mm": 5.000000000999991,
+        "port_position_error_mm": [
+          0.0,
+          0.0
+        ],
+        "port_angle_error_deg": [
+          0.0,
+          0.0
+        ],
+        "terminal_straights_mm": [
+          6.130265335799037,
+          2.96096398908368
+        ],
+        "diameter_mm": 2.4,
+        "max_axis_z_mm": 143.46096399008366,
+        "max_solid_z_mm": 144.66096409008367,
+        "solid_volume_mm3": 320.2595073635222,
+        "solid_aabb_mm": [
+          [
+            44.6249999,
+            -23.14532026607471,
+            102.03631143403385
+          ],
+          [
+            69.79929765063287,
+            -9.299999900000005,
+            144.66096409008367
+          ]
+        ],
+        "swept_domain_guard_mm": 4.036311434033848,
+        "solids": {
+          "pairs": 564,
+          "aabb_excluded": 554,
+          "aabb_minimum_lower_bound_mm": 2.2210134116562,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.5096613758949251,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "critical_points_mm": [
+            [
+              62.40486640661953,
+              -20.556241036664094,
+              134.8010763682327
+            ],
+            [
+              62.30000076287831,
+              -20.556241036664094,
+              134.30232000001087
+            ]
+          ],
+          "maximum_intersection_volume_mm3": 0.0,
+          "pairs_measured": 10
+        },
+        "scenarios": {
+          "nominal": {
+            "pass": true,
+            "travel_mm": 7.0,
+            "service_volumes": {
+              "CAN1-52.85": {
+                "clearance_mm": 1.8995957215650638,
+                "clearance_interval_mm": [
+                  1.8995947215650562,
+                  1.8995957215650638
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              },
+              "CAN1-53.2": {
+                "clearance_mm": 2.239410444367814,
+                "clearance_interval_mm": [
+                  2.2394094443677997,
+                  2.239410444367814
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              }
+            }
+          },
+          "sensibilite": {
+            "pass": true,
+            "travel_mm": 5.0,
+            "service_volumes": {
+              "CAN1-52.85": {
+                "clearance_mm": 1.8996798775155053,
+                "clearance_interval_mm": [
+                  1.8996788775154951,
+                  1.8996798775155053
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              },
+              "CAN1-53.2": {
+                "clearance_mm": 2.239410444367814,
+                "clearance_interval_mm": [
+                  2.2394094443677997,
+                  2.239410444367814
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              }
+            }
+          },
+          "contraignant": {
+            "pass": true,
+            "travel_mm": 10.0,
+            "service_volumes": {
+              "CAN1-52.85": {
+                "clearance_mm": 1.8995957215650638,
+                "clearance_interval_mm": [
+                  1.8995947215650562,
+                  1.8995957215650638
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              },
+              "CAN1-53.2": {
+                "clearance_mm": 2.239410444367814,
+                "clearance_interval_mm": [
+                  2.2394094443677997,
+                  2.239410444367814
+                ],
+                "intersection_volume_mm3": 0.0,
+                "pass": true
+              }
+            }
+          }
+        }
+      },
+      "native_comparison": {
+        "primary": "maximize_min_service_clearance",
+        "metric": "service_clearance_mm",
+        "baseline_mm": 0.0,
+        "candidate_mm": 3.395217632092955,
+        "gain_mm": 3.395217632092955,
+        "minimum_gain_mm": 1.0,
+        "secondary": [
+          {
+            "metric": "axis_length_mm",
+            "baseline_mm": 123.09038140767306,
+            "candidate_mm": 74.21206661485945
+          },
+          {
+            "metric": "max_solid_z_mm",
+            "baseline_mm": 144.2000001,
+            "candidate_mm": 145.470366813968
+          }
+        ],
+        "nominal_pass": true,
+        "admissible": true,
+        "gain_lower_mm": 3.395216632092933,
+        "gain_pass": true,
+        "baseline_nominal_pass": false,
+        "native_minus_m1_lower_bounds": {
+          "nominal": {
+            "solid_mm": 0.14243030296827652,
+            "service_mm": {
+              "CAN1-52.85": 1.0000000219001492e-06,
+              "CAN1-53.2": 9.99999991702083e-07
+            }
+          },
+          "sensibilite": {
+            "solid_mm": 0.14243030296827652,
+            "service_mm": {
+              "CAN1-52.85": 9.999999872611909e-07,
+              "CAN1-53.2": 9.99999991702083e-07
+            }
+          },
+          "contraignant": {
+            "solid_mm": 0.14243030296827652,
+            "service_mm": {
+              "CAN1-52.85": 1.0000000219001492e-06,
+              "CAN1-53.2": 9.99999991702083e-07
+            }
+          }
+        },
+        "lower_bounds_consistent": true
+      },
+      "independent_review": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-native-review.json",
+        "sha256": "debb8f12c45e8fed3b4a1fe80bbfcdad307288bf35f586a5ccea8ebfc22e3e0c",
+        "bytes": 3435
+      },
+      "native_processes": {
+        "baseline": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m2.reception",
+            "native",
+            "baseline",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\native",
+            "cb8ede4e85d8f32455260234357e3eb122954a6de35be14d7c8632c429009e86"
+          ],
+          "pid": 17664,
+          "elapsed_s": 72.61660599999595,
+          "peak_working_set_bytes": 1532399616,
+          "timeout_s": 600,
+          "maximum_bytes": 4294967296,
+          "budget_stop": null,
+          "exit_code": 0
+        },
+        "build": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m2.reception",
+            "native",
+            "build",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\native",
+            "cb8ede4e85d8f32455260234357e3eb122954a6de35be14d7c8632c429009e86"
+          ],
+          "pid": 22448,
+          "elapsed_s": 31.304458099999465,
+          "peak_working_set_bytes": 1206751232,
+          "timeout_s": 600,
+          "maximum_bytes": 4294967296,
+          "budget_stop": null,
+          "exit_code": 0
+        },
+        "presentation": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m2.reception",
+            "native",
+            "presentation",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\native",
+            "cb8ede4e85d8f32455260234357e3eb122954a6de35be14d7c8632c429009e86"
+          ],
+          "pid": 1692,
+          "elapsed_s": 3.3643277999944985,
+          "peak_working_set_bytes": 84762624,
+          "timeout_s": 600,
+          "maximum_bytes": 4294967296,
+          "budget_stop": null,
+          "exit_code": 0
+        },
+        "reopen": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m2.reception",
+            "native",
+            "reopen",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-a\\native",
+            "cb8ede4e85d8f32455260234357e3eb122954a6de35be14d7c8632c429009e86"
+          ],
+          "pid": 1588,
+          "elapsed_s": 69.79803679999895,
+          "peak_working_set_bytes": 1533595648,
+          "timeout_s": 600,
+          "maximum_bytes": 4294967296,
+          "budget_stop": null,
+          "exit_code": 0
+        }
+      },
+      "routing_t0": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/t0-check.json",
+        "sha256": "6a0df78265c336949eca46f150a9b58689018dc1dc183da586aea89d525e8975",
+        "bytes": 193
+      },
+      "views": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/render-evidence.json",
+        "sha256": "250dad6bc9f9a9d675a3b1fe5b42c3bdf7f3c3ff39d1824a21e6be40e1176331",
+        "bytes": 10046
+      }
+    },
+    "b": {
+      "status": "INCONCLUSIVE_1",
+      "target": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/F40/Cable",
+      "admission": {
+        "status": "INPUTS_VALIDATED",
+        "terminal_states": [
+          "FREE",
+          "FREE"
+        ],
+        "objective": "minimize_max_z",
+        "floor_mm": 59.40000010000001,
+        "authority": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/authority.json",
+          "sha256": "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c",
+          "bytes": 1135
+        },
+        "cli": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/input-check.json",
+          "sha256": "914fc017d09873e83219cdee780f9e6bf89f52353f8eac77f1c5117a0370f77c",
+          "bytes": 1588
+        },
+        "normalization": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/protocol.json",
+          "sha256": "e807d95a4a894b518f1273bc6d09542e526edfa243c3d2254d8a76c280d37b02",
+          "bytes": 13455
+        },
+        "contract_sha256": "e996843f80314dda5e2b9f960ad28b02f03ba32de9c8af5d971aae081804ef7e",
+        "metrics": [
+          {
+            "name": "max_solid_z_mm",
+            "unit": "mm",
+            "direction": -1,
+            "aliases": [
+              "max_z_mm"
+            ],
+            "numerical_source": "route.max_solid_z_mm",
+            "native_source": "max_solid_z_mm",
+            "requires_service": false
+          },
+          {
+            "name": "axis_length_mm",
+            "unit": "mm",
+            "direction": -1,
+            "aliases": [],
+            "numerical_source": "route.axis_length_mm",
+            "native_source": "axis.length_mm",
+            "requires_service": false
+          },
+          {
+            "name": "minimum_obstacle_clearance_mm",
+            "unit": "mm",
+            "direction": 1,
+            "aliases": [],
+            "numerical_source": "nominal.solid_lower_mm",
+            "native_source": "obstacles.minimum_clearance_mm sans inconnue",
+            "requires_service": false
+          }
+        ]
+      },
+      "baseline_identity": {
+        "definition": "hardware/mecanique/cartographe/pieces/commerce/W_F40_Prototype.FCStd#Cable",
+        "inputs_sha256": {
+          "problem": "e996843f80314dda5e2b9f960ad28b02f03ba32de9c8af5d971aae081804ef7e",
+          "extract": "ac131e45d87d1883df45b840ee2ff2d0ef249b9784cba3b711a50b8f6393ae24",
+          "archive": "b78022825393ebbc6c21ba063768e4ede4666c20187fa4ce9a2caa5352dc700f",
+          "closure": "6a0c01c8c225f1941b966a79cfedc6926af36c1522f6eb5ae42e74b65800e40c",
+          "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+        },
+        "native_paths": 2772,
+        "visible_solids": 565,
+        "documents": 137,
+        "xlinks": 375,
+        "file_sha256": "05dc891ff6f9996080eca8ed1450bef9153c1003126cab618fc62cc312f3376a",
+        "sources_unchanged": true,
+        "historical_comparison": {
+          "receipt": {
+            "path": ".runtime/v4/evaluation/p0-c-bis/case-b-r2/baseline.json",
+            "sha256": "2e1265778af15b86d8fb96e40e67035cab8481bc36b2a6103a2a563af40c3938",
+            "bytes": 1218658
+          },
+          "freeze": {
+            "path": ".runtime/v4/evaluation/p0-c-bis/case-b-r2/freeze.json",
+            "sha256": "7b3ecb43a5ec3b6fd8a3464b4141030f4f78671456b8b9d5ecbf19d9898717a1",
+            "bytes": 1924
+          },
+          "objective": "minimize_max_z",
+          "measurements": {
+            "axis_length_mm": {
+              "historical": 145.62774613393037,
+              "observed": 145.62774613393037,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "minimum_radius_mm": {
+              "historical": 5.999999999999986,
+              "observed": 5.999999999999986,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "max_solid_z_mm": {
+              "historical": 61.40000010000001,
+              "observed": 61.40000010000001,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "diameter_mm": {
+              "historical": 2.8,
+              "observed": 2.8,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            },
+            "minimum_obstacle_clearance_mm": {
+              "historical": 0.29999999999999716,
+              "observed": 0.29999999999999716,
+              "delta_mm": 0.0,
+              "within_tolerance": true
+            }
+          },
+          "scenarios": {
+            "nominal": {
+              "historical": true,
+              "observed": true
+            },
+            "sensibilite": {
+              "historical": true,
+              "observed": true
+            },
+            "contraignant": {
+              "historical": false,
+              "observed": false
+            }
+          },
+          "comparable": true
+        },
+        "measurement": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/baseline.json",
+          "sha256": "64447d7f39ffa934dac670e7506b4d6372564ed3fcb412bec0f701e4e4ca435d",
+          "bytes": 1811856
+        },
+        "solver_payload": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/solver-baseline.json",
+          "sha256": "bcbdcd34b6ce38b078e68e3d04e7607d70ab610b8bc7e304fedee3617bd4f737",
+          "bytes": 1693038
+        }
+      },
+      "baseline": {
+        "axis_length_mm": 145.62774613393037,
+        "max_solid_z_mm": 61.40000010000001,
+        "max_axis_z_mm": 60.00000000000001,
+        "minimum_radius_mm": 5.999999999999986,
+        "diameter_mm": 2.8,
+        "terminal_straights_mm": [
+          23.900877913532906,
+          12.02775637731995
+        ],
+        "minimum_obstacle_clearance_mm": 0.29999999999999716,
+        "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide/P72AvecRetenuesReserves",
+        "maximum_intersection_volume_mm3": 0.0,
+        "service_clearance_mm": null,
+        "service_nominal_mm": {},
+        "scenarios": {
+          "nominal": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.15,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          },
+          "sensibilite": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.25,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          },
+          "contraignant": {
+            "pass": false,
+            "obstacle_threshold_mm": 0.35,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          }
+        },
+        "covered_pairs": 564,
+        "occt_measured_pairs": 13,
+        "aabb_excluded_pairs": 551,
+        "unknown_pairs": 0,
+        "seconds_wall": 71.28893100004643,
+        "peak_working_set_bytes": 1385164800
+      },
+      "witness": {
+        "axis_length_mm": 131.29241521250333,
+        "max_solid_z_mm": 58.947168023409034,
+        "max_axis_z_mm": 57.54716792340903,
+        "minimum_radius_mm": 5.999999999999996,
+        "diameter_mm": 2.8,
+        "terminal_straights_mm": [
+          23.900877913532906,
+          9.608639183370533
+        ],
+        "minimum_obstacle_clearance_mm": 0.29999999999999716,
+        "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA07_Prototype_Faisceaux/P72_Guide/P72AvecRetenuesReserves",
+        "maximum_intersection_volume_mm3": 0.0,
+        "service_clearance_mm": null,
+        "service_nominal_mm": {},
+        "scenarios": {
+          "nominal": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.15,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          },
+          "sensibilite": {
+            "pass": true,
+            "obstacle_threshold_mm": 0.25,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          },
+          "contraignant": {
+            "pass": false,
+            "obstacle_threshold_mm": 0.35,
+            "service_travel_mm": 0.0,
+            "service_threshold_mm": 0.0,
+            "service_guard_mm": {}
+          }
+        },
+        "covered_pairs": 564,
+        "occt_measured_pairs": 12,
+        "aabb_excluded_pairs": 552,
+        "unknown_pairs": 0,
+        "seconds_wall": 88.60749009996653,
+        "peak_working_set_bytes": 2029568000
+      },
+      "search": {
+        "status": "GRID_CAPACITY_LIMIT",
+        "wall_process_seconds": 47.9608653,
+        "exit_code": 1,
+        "command": [
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "electromechanical_engine.v4.m1.run",
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-b\\search",
+          "--native",
+          "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+          "--authority",
+          "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-b\\authority.json",
+          "--authority-sha256",
+          "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c"
+        ],
+        "terminal_process": {
+          "command": [
+            "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+            "-X",
+            "utf8",
+            "-B",
+            "-m",
+            "electromechanical_engine.v4.m1.native",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-b\\search\\input",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-b\\search\\initial-proof",
+            "--prepare-terminals",
+            "--authority",
+            "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\case-b\\search\\input\\authority.json",
+            "--authority-sha256",
+            "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c"
+          ],
+          "pid": 1588,
+          "seconds_wall": 39.16963819996454,
+          "peak_working_set_bytes": 1194176512
+        },
+        "evidence": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search-seal.json",
+          "sha256": "55b35db8921a9f5ee171bf36f2b1536d57a70881e32b6643f860bce06f3714bd",
+          "bytes": 1311
+        },
+        "elapsed_s": 47.9608653,
+        "cycles": 0,
+        "expansions": 0,
+        "native_search_lots": 0,
+        "unique_queries": 0,
+        "solver_peak_working_set_bytes": null,
+        "grid_centers_required": 2784000,
+        "grid_centers_limit": 1500000,
+        "grid_shape": [
+          116,
+          120,
+          200
+        ],
+        "grid_estimated_output_bytes": 69600000,
+        "independent_diagnosis": {
+          "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-b-grid-rejection.json",
+          "sha256": "f5e45ab4849687bf98bdf02b0dbd9dd21ad8b1552e1e304ad68e1655f03630de",
+          "bytes": 2867
+        }
+      },
+      "candidate": null,
+      "native_reception": null,
+      "witness_release": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/witness-release.json",
+        "sha256": "9b3c2b4b2614b70d96a730e9bacae2b5fbb97f1a2adc157673b906049db75fc4",
+        "bytes": 387
+      },
+      "blocker": "Domaine contractuel 116 × 120 × 200 à 0,5 mm, plafond des centres dépassé avant A*.",
+      "minimum_gain_mm": 2.0,
+      "witness_gain_mm": 2.4528320765909726,
+      "independent_review": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-b-comparison.json",
+        "sha256": "2ec24796820c3972f2c48eea8175fe1bfecc1656d2bc3f758a473a7da85b91db",
+        "bytes": 2456
+      },
+      "views": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/render-evidence.json",
+        "sha256": "3596b6c80aa5c460ce3060af85f216520cff7a9b21ae7d0ee2f916673e80e76b",
+        "bytes": 6993
+      }
+    },
+    "c": {
+      "status": "NON_LANCÉ",
+      "reason": "B arrêté par la capacité d'initialisation de grille.",
+      "selection_started": false,
+      "revealed_to_solver": false,
+      "independent_run": false
+    }
+  },
+  "c_access": {
+    "order": {
+      "selection": "Après gel, par évaluateur indépendant. Examiner les données de D.0 selon suffisance, staticité, ports/rayons/identité, objectif non trivial mesurable, faisabilité native, et priorité à topologie/région/obstacles différents. Exclure interfaces dynamiques, longueur impérative inconnue, retenue indispensable non supportée. Consigner l’ordre avant inspection.",
+      "release": "Entrées solveur seules. Témoin révélé après scellement du résultat natif ou du refus. Réservation procédurale sur poste partagé."
+    },
+    "screened": 0,
+    "native_witnesses": 0,
+    "reason": "Réception C subordonnée à A/B résolus."
+  },
+  "audit": {
+    "pre_freeze_review": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-prereview.json",
+      "sha256": "2e21a12fbae1179a8319f98fc95e3c207e04aab91e820db57b09e0e93e1a1c5f",
+      "bytes": 14676
+    },
+    "freeze_check": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-freeze-check.json",
+      "sha256": "5c13ddc88bd8e337f550e4e02dd067da2f8ae38092af4212dfd6fd45a3d70052",
+      "bytes": 6575
+    },
+    "a_ranking": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-rank.json",
+      "sha256": "d91b217ed37353e11a496ca648f95485b3c6135fa7e08d8d4fd0db3cf6b25136",
+      "bytes": 5406
+    },
+    "source_integrity": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/integrity-final.json",
+      "sha256": "24c86c01a464436ed3891ab8640a6281bfe4ee62128063ebaf07e3d2ff7fd862",
+      "bytes": 2372
+    }
+  },
+  "tests": {
+    "historical_passed": 63,
+    "targeted_passed": 19,
+    "rejected_modified_authority": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/negative-check.json",
+      "sha256": "2ea0cd2f9005390d890a79b20d0b8b4147625fdce39473f4b9c68184f008d0df",
+      "bytes": 254
+    },
+    "inventory": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/regressions.json",
+      "sha256": "9a104e62e512c83fabfcb88776e7a9f14bac98ce6988536c176c61f902ef95c2",
+      "bytes": 4023
+    },
+    "targeted_log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/targeted-frozen.log",
+      "sha256": "cc005ca98ad438797c8e5d9ed1bfc906dccd1c005290defd4ff4818d5b436ed3",
+      "bytes": 3204
+    },
+    "t0": {
+      "run_request.json": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/run_request.json",
+        "sha256": "fab831edf9d0d977c2ff125827002d69a9cfe124a801b51721309de429296029",
+        "bytes": 4789
+      },
+      "t0_run_manifest.json": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/t0_run_manifest.json",
+        "sha256": "572970459e3eba5bb91f701a901a9e3ef8435991e7621414dff17707456209a0",
+        "bytes": 5706
+      },
+      "t0_metrics.json": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/t0_metrics.json",
+        "sha256": "ae2512095bbc26920ca995d72f6af9d2827d5d7ab0e553dcef8860209ea4f8c7",
+        "bytes": 2330
+      },
+      "artifacts.json": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/artifacts.json",
+        "sha256": "85032473e4c71fbb452b1dcc666f1e885d1c6d417f81af7d2c6b49a4d3b2a809",
+        "bytes": 57268
+      },
+      "events.jsonl": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/events.jsonl",
+        "sha256": "6f81ed884855aca7b3be8f69553e1189d11b0c8afdfccd0b631e82f917c268bd",
+        "bytes": 1366
+      },
+      "t0-check.json": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/t0-check.json",
+        "sha256": "20a6c7103ee3fe8d48b052af94808be08a9e641d0531211599c28dd3d6914f17",
+        "bytes": 461
+      }
+    }
+  },
+  "incidents": [
+    {
+      "case": "B",
+      "phase": "avant gel",
+      "cause": "Le lecteur de garde attendait les paires détaillées; la projection transporte un compte vérifié.",
+      "resolved_by": {
+        "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/input-check.json",
+        "sha256": "914fc017d09873e83219cdee780f9e6bf89f52353f8eac77f1c5117a0370f77c",
+        "bytes": 1588
+      }
+    }
+  ],
+  "blockers": [
+    "La grille de B excède le budget gelé de centres avant toute expansion.",
+    "La condition d'ouverture du cas indépendant C reste ouverte."
+  ],
+  "limits": [
+    "Routage collectif, dynamique, montage, retenues, CEM, longueur de coupe et essais physiques À valider.",
+    "La comparaison B porte sur la baseline et le témoin natifs. Le processus solveur arrêté ne publie pas de pic RSS."
+  ],
+  "not_executed": [
+    "Recherche A* B après refus de grille",
+    "Sélection et réception de C",
+    "M3",
+    "Essais matériels, vol et simulation PX4/Gazebo"
+  ],
+  "next_action": "Décider d'une mission distincte de prise en charge du domaine de B à 0,5 mm, puis rouvrir le routage B et la porte d'essai indépendant C.",
+  "local_artifacts": {
+    "admission-a/authority.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/authority.json",
+      "sha256": "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d",
+      "bytes": 1117
+    },
+    "admission-a/baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/baseline.json",
+      "sha256": "e5ed37402c81c078263ec4b602b37222cde448a6205494a4c22ab428400349f9",
+      "bytes": 1814122
+    },
+    "admission-a/baseline.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/baseline.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "admission-a/baseline.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/baseline.process.json",
+      "sha256": "e01ba2e6dac280efac76c5ed082d0b1bf8a0155d5059844f232205de5b4df59d",
+      "bytes": 1367
+    },
+    "admission-a/check/initial-proof/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/initial-proof/native-queries.json",
+      "sha256": "7e50e3f769188a0e6bcaea3dc7840674dfdf350a359210d86c817d82ccb3205a",
+      "bytes": 732
+    },
+    "admission-a/check/initial-proof/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/initial-proof/native-results.json",
+      "sha256": "a11022cd843e8f16607945d57958ec4a3da328905146d09ef97cf024f9105fc6",
+      "bytes": 24301
+    },
+    "admission-a/check/input-check.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/input-check.json",
+      "sha256": "645861aee4bab0b7cdf554ff2a62283d34f5443f67873dd6c0b287d7bafcfb05",
+      "bytes": 1572
+    },
+    "admission-a/check/protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/check/protocol.json",
+      "sha256": "da2eb3189cbf44c6e9296d701f64f914c6d383f220dab7a57a70b274900f899c",
+      "bytes": 9620
+    },
+    "admission-a/cli.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/cli.log",
+      "sha256": "d336a42dedc74052b47884237969a99d21361710ee7031e5a66b56988a2d968d",
+      "bytes": 108
+    },
+    "admission-a/solver-baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-a/solver-baseline.json",
+      "sha256": "fb4dc2f9bb17692a7d1c2d8dd0169975ed293bac72677dd66309d6afee33caf2",
+      "bytes": 1689620
+    },
+    "admission-b/authority.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/authority.json",
+      "sha256": "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c",
+      "bytes": 1135
+    },
+    "admission-b/baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/baseline.json",
+      "sha256": "64447d7f39ffa934dac670e7506b4d6372564ed3fcb412bec0f701e4e4ca435d",
+      "bytes": 1811856
+    },
+    "admission-b/baseline.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/baseline.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "admission-b/baseline.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/baseline.process.json",
+      "sha256": "e8d5263641381933ae765a406dac1865e8ef113d1a5a36eea75652200c96dedf",
+      "bytes": 1405
+    },
+    "admission-b/check-retry/initial-proof/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/initial-proof/native-queries.json",
+      "sha256": "ab2867873287341a243f58bba1d912c74d5a127dfe8269d29afffabc4eb2909e",
+      "bytes": 754
+    },
+    "admission-b/check-retry/initial-proof/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/initial-proof/native-results.json",
+      "sha256": "533dcc29b3a5e9044b85ee3c785f7f993bb2c0397e39e61aeda5df1cc95798b1",
+      "bytes": 12702
+    },
+    "admission-b/check-retry/input-check.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/input-check.json",
+      "sha256": "914fc017d09873e83219cdee780f9e6bf89f52353f8eac77f1c5117a0370f77c",
+      "bytes": 1588
+    },
+    "admission-b/check-retry/protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/check-retry/protocol.json",
+      "sha256": "e807d95a4a894b518f1273bc6d09542e526edfa243c3d2254d8a76c280d37b02",
+      "bytes": 13455
+    },
+    "admission-b/cli-retry.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/cli-retry.log",
+      "sha256": "0a1b18fd693710662520f762ebc2b9d6ca162b5d48abfb3b90651e4f67d5d8ba",
+      "bytes": 114
+    },
+    "admission-b/cli.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/cli.log",
+      "sha256": "e35d410c64038e9046164dc4667adf4fddc9bc19c3e03f2e73c9e5c62620e785",
+      "bytes": 1662
+    },
+    "admission-b/negative-check.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/negative-check.json",
+      "sha256": "2ea0cd2f9005390d890a79b20d0b8b4147625fdce39473f4b9c68184f008d0df",
+      "bytes": 254
+    },
+    "admission-b/negative-check.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/negative-check.log",
+      "sha256": "0f4d0a4b7b46835f830ea40389031d33f4f48855956f5d2fb63c8fa3609cbeea",
+      "bytes": 1828
+    },
+    "admission-b/solver-baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/admission-b/solver-baseline.json",
+      "sha256": "bcbdcd34b6ce38b078e68e3d04e7607d70ab610b8bc7e304fedee3617bd4f737",
+      "bytes": 1693038
+    },
+    "case-a/deliverable/assembly": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/candidate-presented/hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd",
+      "sha256": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa",
+      "bytes": 7995
+    },
+    "case-a/deliverable/cable": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/candidate-presented/hardware/mecanique/cartographe/pieces/commerce/W_F35_Prototype.FCStd",
+      "sha256": "18e5bc84388a34b86db32e002e985c57991704bc0226c1e622c4f831e9f80d86",
+      "bytes": 22436
+    },
+    "case-a/launch.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/launch.json",
+      "sha256": "65f4fa1260908b561d392abc8084526633b7f4a4e84e2cb01f39b83cdc6a5256",
+      "bytes": 772
+    },
+    "case-a/native-execute.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native-execute.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "case-a/native-launch.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native-launch.json",
+      "sha256": "657fc70246c53d87f8acc16c4ed4b48137011da5dd7e83e7e550b78e148df3c1",
+      "bytes": 1683
+    },
+    "case-a/native-prepare.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native-prepare.log",
+      "sha256": "428ca149715f8141c921f9105fbfdd2638758c49bd1ee94b4709c439b66259b2",
+      "bytes": 66
+    },
+    "case-a/native/baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/baseline.json",
+      "sha256": "78c4b34473bf9d3e2c6798f84c6af002d637bd67dd2b1d1d4aeb5263c66a2b96",
+      "bytes": 1318382
+    },
+    "case-a/native/baseline.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/baseline.log",
+      "sha256": "06f625b642b0b005ffa169429213107a682d87edafac2ab83fcd3c9084872774",
+      "bytes": 101
+    },
+    "case-a/native/baseline.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/baseline.process.json",
+      "sha256": "f82990feb9bfc4aa304e0265447fa2dcd7c119ebc97a711dcf945ba65716f3a3",
+      "bytes": 552
+    },
+    "case-a/native/build.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/build.json",
+      "sha256": "0924b3ff17f0f95abd0ace66985cfc43befd1c282674347113c2c3f772164901",
+      "bytes": 23749
+    },
+    "case-a/native/build.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/build.process.json",
+      "sha256": "874fffe22d437c56a5fb48975697ea59a53bea3a658ba68b6dcfa6bdcf0318ca",
+      "bytes": 550
+    },
+    "case-a/native/presentation.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/presentation.json",
+      "sha256": "87e59de271f93f43e481f8fa2cdaa2e8d0a2cfbe850068d418f8f7003c5ad642",
+      "bytes": 23639
+    },
+    "case-a/native/presentation.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/presentation.process.json",
+      "sha256": "302ad0a84e70f0846b65a1e4f1b25598c4c959aefaace6544d46ebe16286c695",
+      "bytes": 554
+    },
+    "case-a/native/protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/protocol.json",
+      "sha256": "cb8ede4e85d8f32455260234357e3eb122954a6de35be14d7c8632c429009e86",
+      "bytes": 9240
+    },
+    "case-a/native/reception.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/reception.json",
+      "sha256": "c8801de05fadecf67b7f5ac15cdb084d3cd9405d80950241abb47bcaa9b9476f",
+      "bytes": 623
+    },
+    "case-a/native/reopen.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/reopen.json",
+      "sha256": "678270a3fe4646781110ac595adc15c15a289e9282752be34ba5f64ce458a506",
+      "bytes": 1324518
+    },
+    "case-a/native/reopen.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/native/reopen.process.json",
+      "sha256": "41386067494abdf579d8788c06e41eb20a5d1036ba3f33e326511984423ee872",
+      "bytes": 549
+    },
+    "case-a/process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/process.json",
+      "sha256": "5f0ceea993ca9daac84fa48b28e9feb33bfdfb4ea8388070189dc3714577f547",
+      "bytes": 871
+    },
+    "case-a/routing-evidence.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/routing-evidence.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "case-a/routing-views.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/routing-views.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "case-a/routing-views.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/routing-views.process.json",
+      "sha256": "092a6e2615ca54456a9f889dd1287f561522b292650de94c59a6d5cc6f538cb2",
+      "bytes": 442
+    },
+    "case-a/search-seal.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search-seal.json",
+      "sha256": "195acbcc3e5667e4e8818099f8852abb037ac89daa877a129122ced6176a9a69",
+      "bytes": 2190
+    },
+    "case-a/search.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search.log",
+      "sha256": "678adfe64e7012d6deeb9ac706a0388664b9f630ad9c0a736740598829c4c219",
+      "bytes": 121
+    },
+    "case-a/search/artifacts.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/artifacts.json",
+      "sha256": "f3319d2a5b0ebf61bd0cfb5ed2ad672524ee6a3480772e3de1ce29258c3f9a07",
+      "bytes": 6079
+    },
+    "case-a/search/cycle-1.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/cycle-1.json",
+      "sha256": "dabeca47a044f46521c003b4eb6f0930ce3d2357621304a822ae7c7b4b421207",
+      "bytes": 480802
+    },
+    "case-a/search/cycle-2.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/cycle-2.json",
+      "sha256": "098c789b20eb4b587b53001d0f333c672583c306d164787232311199fac684b4",
+      "bytes": 326775
+    },
+    "case-a/search/events.jsonl": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/events.jsonl",
+      "sha256": "56313a5d70e91b3d964ce887035be7a43cfcc4cfd928e406f452bf76bb6b03c6",
+      "bytes": 1095
+    },
+    "case-a/search/initial-proof/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/initial-proof/native-queries.json",
+      "sha256": "7e50e3f769188a0e6bcaea3dc7840674dfdf350a359210d86c817d82ccb3205a",
+      "bytes": 732
+    },
+    "case-a/search/initial-proof/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/initial-proof/native-results.json",
+      "sha256": "ca94c4600a96b306a4e579e0ccb8cbceb38f5878f94aa26ae94a95de6514ccbf",
+      "bytes": 24300
+    },
+    "case-a/search/native-1/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-1/native-queries.json",
+      "sha256": "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+      "bytes": 14495
+    },
+    "case-a/search/native-1/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-1/native-results.json",
+      "sha256": "16d7d6c89e0512c50ff374eee5db7d57a24b3b6305c84ec99192227e46fefcb7",
+      "bytes": 130405
+    },
+    "case-a/search/native-2/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-2/native-queries.json",
+      "sha256": "130e0107995b7d5ca2769c227143e379b0e8a26efcfbaab3e3e7bdedcad9ac56",
+      "bytes": 13735
+    },
+    "case-a/search/native-2/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/native-2/native-results.json",
+      "sha256": "003dd12954c3f18145f22b0db8d639808b65e2ecf9493b04e8e3937878172462",
+      "bytes": 123502
+    },
+    "case-a/search/proposals-1.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/proposals-1.json",
+      "sha256": "b2db17b03533fd483b927bdf95183ec117ce5cf02938dada6ddc618a8b77158a",
+      "bytes": 294593
+    },
+    "case-a/search/proposals-2.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/proposals-2.json",
+      "sha256": "dd46b124d372b80afe85657e68c78559167f3fb9bace5cfd3e3b192a6c5fc6de",
+      "bytes": 149038
+    },
+    "case-a/search/protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/protocol.json",
+      "sha256": "be14f3f5b735e9263a031ff1371b3da02cecdbc65253f7417093b968d9b826fe",
+      "bytes": 9604
+    },
+    "case-a/search/queries-1.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/queries-1.json",
+      "sha256": "b1749d167fa3cd00a6b350c2d7a0af1e5b4491a35e15b12d97b75c91668917da",
+      "bytes": 14495
+    },
+    "case-a/search/queries-2.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/queries-2.json",
+      "sha256": "130e0107995b7d5ca2769c227143e379b0e8a26efcfbaab3e3e7bdedcad9ac56",
+      "bytes": 13735
+    },
+    "case-a/search/route-3d.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/route-3d.png",
+      "sha256": "29f71996f40d920f9b2b317eeaf9a9e89063c15269a807cb0e191a42affa0495",
+      "bytes": 612936
+    },
+    "case-a/search/route-cuts.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/route-cuts.png",
+      "sha256": "cfea617db5b8f76d1dcb335a2e26ef4c39ef3466da0a96dbc2887ed7bf30187c",
+      "bytes": 117359
+    },
+    "case-a/search/route.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/route.json",
+      "sha256": "01251a44e2250bc0fd97edc107534d50f5dd2b51521c9158beb4ef7dc5042e4d",
+      "bytes": 71196
+    },
+    "case-a/search/run_request.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/run_request.json",
+      "sha256": "b2f4a0bb52258f41ee4247d841944f545dd4fdd431313e90b2a742314b1bdebe",
+      "bytes": 2910
+    },
+    "case-a/search/strict-free.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/strict-free.json",
+      "sha256": "9dd7de2a72e5707ce914319f947302f961fadd41e5d8992732e07a8cab346c80",
+      "bytes": 3536
+    },
+    "case-a/search/summary.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/summary.json",
+      "sha256": "a23ec74ada40f5a92cea7123f25cbfd045a256665d2b6ebe398c9eda3d3ba6a1",
+      "bytes": 3593
+    },
+    "case-a/search/t0-check.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/t0-check.json",
+      "sha256": "6a0df78265c336949eca46f150a9b58689018dc1dc183da586aea89d525e8975",
+      "bytes": 193
+    },
+    "case-a/search/t0_metrics.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/t0_metrics.json",
+      "sha256": "61781a92acf8451462f1b07bad39e137356a8aceb246e0ca703c583e4546257d",
+      "bytes": 1860
+    },
+    "case-a/search/t0_run_manifest.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/search/t0_run_manifest.json",
+      "sha256": "6a593cb4669e2b273a1085a7f8afd0a03eb2a88d394be50580403ba51c722d9f",
+      "bytes": 3804
+    },
+    "case-a/views-input/baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/baseline.json",
+      "sha256": "25d8d712085863a8b372ba902a55eacd76952d83e65e8d1f704065d97db115ae",
+      "bytes": 1803781
+    },
+    "case-a/views-input/baseline.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/baseline.log",
+      "sha256": "f687d1a10e049cb5ba1d5f4de57837e8d3c70c5e044c014a904c70f7739438f6",
+      "bytes": 66
+    },
+    "case-a/views-input/baseline.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/baseline.process.json",
+      "sha256": "591c6e4a14a1a975da28f1329c393bbe440db9018f5db9e0f067bd58a10c91c2",
+      "bytes": 989
+    },
+    "case-a/views-input/candidate.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/candidate.json",
+      "sha256": "c75b33a194946a3836affc18b994d281e776bb762a7395347de879d42d8f8830",
+      "bytes": 1803296
+    },
+    "case-a/views-input/candidate.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/candidate.process.json",
+      "sha256": "ef5608fc7827fdc357753be0a30cc0df5e248b88b0496da1dabf479c5b4a5ce0",
+      "bytes": 1096
+    },
+    "case-a/views-input/witness.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/witness.json",
+      "sha256": "75a590e9557d7e902c45252430f2328ee102e71d62620e035d1ad722e35884a2",
+      "bytes": 1805648
+    },
+    "case-a/views-input/witness.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-input/witness.process.json",
+      "sha256": "c268e10f2611c5502d2ba4ed8da0515953dea0b4bfdc09355e17284a6793fe55",
+      "bytes": 1070
+    },
+    "case-a/views-launch.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views-launch.json",
+      "sha256": "956d188421888b5e0b37f2cf85430c8fb7482e18f6debef55b1278e88cb7694b",
+      "bytes": 4262
+    },
+    "case-a/views.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "case-a/views.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views.process.json",
+      "sha256": "1ba3db003c4a72ad3ce438011a9c8c820329d9883f0c0ac3fc26d82ae0dfee24",
+      "bytes": 1343
+    },
+    "case-a/views/baseline-global.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/baseline-global.png",
+      "sha256": "b704fa62b8aa8ce4221a3c835fe5c9197f0dbcb57fe046948afe941c9825ffd9",
+      "bytes": 276677
+    },
+    "case-a/views/baseline-local.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/baseline-local.png",
+      "sha256": "c9a6d72e3a103d4426fcc239939c3618d2606712a33c1262b99f735a9d54c615",
+      "bytes": 126987
+    },
+    "case-a/views/candidate-global.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/candidate-global.png",
+      "sha256": "c71c8294c2524460fc4afba850d189c388f17b8c622ba822cc15008971dabd6b",
+      "bytes": 278022
+    },
+    "case-a/views/candidate-local.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/candidate-local.png",
+      "sha256": "bd365727fa1acd2008207341d38906c0591e39ccaa52d49b6fb04ed9876dc7c8",
+      "bytes": 127857
+    },
+    "case-a/views/projection-superposition.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/projection-superposition.png",
+      "sha256": "656c95ef382b72e59a1a51c80ab185db5adf7c91a900a10e17ab8054613ede2d",
+      "bytes": 80834
+    },
+    "case-a/views/render-evidence.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/render-evidence.json",
+      "sha256": "250dad6bc9f9a9d675a3b1fe5b42c3bdf7f3c3ff39d1824a21e6be40e1176331",
+      "bytes": 10046
+    },
+    "case-a/views/witness-global.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/witness-global.png",
+      "sha256": "fee3538d73c3a5024ad797ece0e915dcc8be2d3e0c88dce22dd158c6f7f7fb78",
+      "bytes": 277538
+    },
+    "case-a/views/witness-local.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/views/witness-local.png",
+      "sha256": "4dfc64815a525718aa02bdcff2e5e9ae7a67fbcf7c51bc5cc632adf659f53750",
+      "bytes": 129189
+    },
+    "case-a/visual-inspection.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/visual-inspection.json",
+      "sha256": "d14e4ca37957cd71d4e5ea95aaae2422fd1f8c436596dd798227d0e9a0116a79",
+      "bytes": 2008
+    },
+    "case-a/witness-release.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-a/witness-release.json",
+      "sha256": "fa8bf1c553da5ec93386ef6b57d5878326f58cc5523fb5ab2468bf42287bf467",
+      "bytes": 384
+    },
+    "case-b/launch.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/launch.json",
+      "sha256": "01960159aec7f12b740d071d57230a9fe67783459a640a8feefd9782ef0dc88a",
+      "bytes": 772
+    },
+    "case-b/process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/process.json",
+      "sha256": "a6144a0624ac521300b6f4a6cf66f373f2e19e8b91f8795a8e2b2b04fbe45a77",
+      "bytes": 870
+    },
+    "case-b/search-seal.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search-seal.json",
+      "sha256": "55b35db8921a9f5ee171bf36f2b1536d57a70881e32b6643f860bce06f3714bd",
+      "bytes": 1311
+    },
+    "case-b/search.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search.log",
+      "sha256": "e26fa32265dd92d75b675e82ffa92b52189f58147c6ffcfa9e6608781670613a",
+      "bytes": 1102
+    },
+    "case-b/search/initial-proof/native-queries.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search/initial-proof/native-queries.json",
+      "sha256": "ab2867873287341a243f58bba1d912c74d5a127dfe8269d29afffabc4eb2909e",
+      "bytes": 754
+    },
+    "case-b/search/initial-proof/native-results.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search/initial-proof/native-results.json",
+      "sha256": "befd2cc50ab9863349fd1844f846b5de3857fb1b87694ad63f870c0bfa6208ac",
+      "bytes": 12702
+    },
+    "case-b/search/protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/search/protocol.json",
+      "sha256": "dd8e477687a580adbe2896e1888be02d434e108606fffba2b22e4e72a5854e4f",
+      "bytes": 13414
+    },
+    "case-b/views-input/baseline.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-input/baseline.json",
+      "sha256": "6f2219a9399b8471f1654afdb1945b35225668083f740eb36392a67db46b1703",
+      "bytes": 1798197
+    },
+    "case-b/views-input/baseline.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-input/baseline.log",
+      "sha256": "4c74c4102f02fd3d95360ecbed66ef03d631a95db2469b43faa3d5ad647959e2",
+      "bytes": 66
+    },
+    "case-b/views-input/baseline.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-input/baseline.process.json",
+      "sha256": "511750941363abb917dd892c989d0f922242f399f6dd0e13109e9324580c6ee8",
+      "bytes": 1001
+    },
+    "case-b/views-input/witness.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-input/witness.json",
+      "sha256": "f70b7cb2b011f5c7e68237442c0a98db9d977dd2c83dba2827b79330e66ec4ba",
+      "bytes": 1797034
+    },
+    "case-b/views-input/witness.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-input/witness.process.json",
+      "sha256": "d9182e58c7f2533676f7a9624baa0102e71a54521b33029409f8c7cc946baca6",
+      "bytes": 1086
+    },
+    "case-b/views-launch.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views-launch.json",
+      "sha256": "153cf6385007ea7ad082663f3bdcb39b9c97f8c3019ee5720dc177e21d751b39",
+      "bytes": 3126
+    },
+    "case-b/views.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "case-b/views.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views.process.json",
+      "sha256": "4bf640f4d3b68e8425ba0cd0b637761daf7fe7dae269139164db62d74110a770",
+      "bytes": 1128
+    },
+    "case-b/views/baseline-global.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/baseline-global.png",
+      "sha256": "3cd2b920c3cdc172f1f7b695e6d549b834e5fbb16ff3eb93578f5992dfc06a05",
+      "bytes": 276353
+    },
+    "case-b/views/baseline-local.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/baseline-local.png",
+      "sha256": "d279d7da5718d8c583b987f0a4c2f91ac50f492a8f8c6b64fe38cf3b12f7f29b",
+      "bytes": 56657
+    },
+    "case-b/views/projection-superposition.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/projection-superposition.png",
+      "sha256": "a74265c54c8b717eb773ef6dd47ef22c35b5554a7420e76324c3081bf3d427ef",
+      "bytes": 69323
+    },
+    "case-b/views/render-evidence.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/render-evidence.json",
+      "sha256": "3596b6c80aa5c460ce3060af85f216520cff7a9b21ae7d0ee2f916673e80e76b",
+      "bytes": 6993
+    },
+    "case-b/views/witness-global.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/witness-global.png",
+      "sha256": "d90b660258837b72bb8863ece25abd157d45b66eaaa0d9fa594167415703da24",
+      "bytes": 277122
+    },
+    "case-b/views/witness-local.png": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/views/witness-local.png",
+      "sha256": "d99df110be52a7090b68511bc9817600b098a68b66a24feb6c732e8b5262a1d9",
+      "bytes": 63422
+    },
+    "case-b/witness-comparison.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/witness-comparison.json",
+      "sha256": "348b66bc39c062b84b08983f0b82ccee8fe4df3da257b498f9a1ecede39f8baa",
+      "bytes": 2784
+    },
+    "case-b/witness-release.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/case-b/witness-release.json",
+      "sha256": "9b3c2b4b2614b70d96a730e9bacae2b5fbb97f1a2adc157673b906049db75fc4",
+      "bytes": 387
+    },
+    "close_campaign.py": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/close_campaign.py",
+      "sha256": "3e7636cd5123477fa71a577b5b2174ec2bf51a521ece0d71183599bd24564e2b",
+      "bytes": 16640
+    },
+    "evidence_campaign.py": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/evidence_campaign.py",
+      "sha256": "412cec15c49e9581c58576bedbb08e08d89b0a325a167653c741802f374b87a9",
+      "bytes": 9004
+    },
+    "independent-a-native-counter.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-native-counter.json",
+      "sha256": "0520eefeec57d24f4f135f847deeba2e23b5e28a3ef0511e6309e61f27db10da",
+      "bytes": 4568
+    },
+    "independent-a-native-counter.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-native-counter.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "independent-a-native-counter.process.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-native-counter.process.json",
+      "sha256": "a5eba5baf1c6f6099b14e016dff01f56f01e90b4d113ad1c32c1ba66f54d674c",
+      "bytes": 1209
+    },
+    "independent-a-native-review.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-native-review.json",
+      "sha256": "debb8f12c45e8fed3b4a1fe80bbfcdad307288bf35f586a5ccea8ebfc22e3e0c",
+      "bytes": 3435
+    },
+    "independent-a-rank.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-a-rank.json",
+      "sha256": "d91b217ed37353e11a496ca648f95485b3c6135fa7e08d8d4fd0db3cf6b25136",
+      "bytes": 5406
+    },
+    "independent-b-comparison.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-b-comparison.json",
+      "sha256": "2ec24796820c3972f2c48eea8175fe1bfecc1656d2bc3f758a473a7da85b91db",
+      "bytes": 2456
+    },
+    "independent-b-grid-rejection.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-b-grid-rejection.json",
+      "sha256": "f5e45ab4849687bf98bdf02b0dbd9dd21ad8b1552e1e304ad68e1655f03630de",
+      "bytes": 2867
+    },
+    "independent-freeze-check.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-freeze-check.json",
+      "sha256": "5c13ddc88bd8e337f550e4e02dd067da2f8ae38092af4212dfd6fd45a3d70052",
+      "bytes": 6575
+    },
+    "independent-prereview.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/independent-prereview.json",
+      "sha256": "2e21a12fbae1179a8319f98fc95e3c207e04aab91e820db57b09e0e93e1a1c5f",
+      "bytes": 14676
+    },
+    "integrity-final.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/integrity-final.json",
+      "sha256": "24c86c01a464436ed3891ab8640a6281bfe4ee62128063ebaf07e3d2ff7fd862",
+      "bytes": 2372
+    },
+    "integrity-initial.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/integrity-initial.json",
+      "sha256": "aa0fc74a320239b9b0d915c5e7c7aba5a23b2b5eb32eceeefebffa690406da28",
+      "bytes": 2382
+    },
+    "launch_reception.ps1": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/launch_reception.ps1",
+      "sha256": "7e8c8f5bfa0f193338f5d9e15d9a0ed11d4d4ca433085f42e7e9b77dae7f6422",
+      "bytes": 2801
+    },
+    "launch_views.ps1": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/launch_views.ps1",
+      "sha256": "b22054b77c4cbcacf27cb491e356b4352d28c089bcadf92911a483c37dfe9872",
+      "bytes": 3876
+    },
+    "launch_views_parallel.ps1": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/launch_views_parallel.ps1",
+      "sha256": "06d328182a2aa6ac9d79e69fb2ec6b32cfa05b85fbecd13d38bace9fb28a82af",
+      "bytes": 4496
+    },
+    "protocol.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/protocol.json",
+      "sha256": "c42eeeaf653ee6053e63f656b5de341589d67209d37c670d2e17e57f688f8868",
+      "bytes": 5499
+    },
+    "r1-bis-engine-freeze.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/r1-bis-engine-freeze.json",
+      "sha256": "e9d66080fdce137cfd661f492dc4894aab40f49527db7681c0a6712fbe6066fa",
+      "bytes": 32252
+    },
+    "regressions-frozen/m0_bis_native.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/m0_bis_native.log",
+      "sha256": "d4c4f1adfecff0d8e0ff9e194de330b0dae4feab6dc50d43f3c50a3a56718b4a",
+      "bytes": 1191
+    },
+    "regressions-frozen/m0_bis_solver.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/m0_bis_solver.log",
+      "sha256": "1a1b53eb0b2ebe5cf4284507affd9f19ac5ea1368b9062793d4099782f923fca",
+      "bytes": 3654
+    },
+    "regressions-frozen/m1_native.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/m1_native.log",
+      "sha256": "a3751077e3573f0d1e03f56e97dec96c67c1c479e15eaf3ed49aabd6f50a7e86",
+      "bytes": 1106
+    },
+    "regressions-frozen/m1_solver.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/m1_solver.log",
+      "sha256": "d992ed6caf98c46dad0bc0c529aa04e41a4e5afdd8b4e8392545f3222da6b04f",
+      "bytes": 1666
+    },
+    "regressions-frozen/m2_native.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/m2_native.log",
+      "sha256": "8b491f3a21fdc31dc418aa043c8473d826e852b0dae4f57dc13dba3354e6bc45",
+      "bytes": 1563
+    },
+    "regressions-frozen/p0_b.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/p0_b.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "regressions-frozen/r1_native.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/r1_native.log",
+      "sha256": "94673c3510260686e1f8f7661658839f5f10984a0689bc3beabd45494ebb997f",
+      "bytes": 413
+    },
+    "regressions-frozen/r1_solver.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/r1_solver.log",
+      "sha256": "9a84c4f23195218aa80bbdf0fd8912416bedde73ed6c32b9c2345cc5727c6ded",
+      "bytes": 619
+    },
+    "regressions-frozen/regressions.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/regressions-frozen/regressions.json",
+      "sha256": "9a104e62e512c83fabfcb88776e7a9f14bac98ce6988536c176c61f902ef95c2",
+      "bytes": 4023
+    },
+    "run_request.json": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/run_request.json",
+      "sha256": "fab831edf9d0d977c2ff125827002d69a9cfe124a801b51721309de429296029",
+      "bytes": 4789
+    },
+    "t0-self-test.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/t0-self-test.log",
+      "sha256": "d3ef7de44bc58d864f147c778f1a75f3c41bd8cfb448f9f73920dc152e8117ac",
+      "bytes": 104
+    },
+    "targeted-frozen.log": {
+      "path": ".runtime/v4/r1-bis/run-20261206-r1-bis/targeted-frozen.log",
+      "sha256": "cc005ca98ad438797c8e5d9ed1bfc906dccd1c005290defd4ff4818d5b436ed3",
+      "bytes": 3204
+    }
+  }
+}
