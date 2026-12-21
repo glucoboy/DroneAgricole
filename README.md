@@ -19,12 +19,40 @@ La configuration active est le cartographe sans dock.
 | Énergie, CA01, liaisons et synchronisation | [DOC-ELEC](docs/architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec) |
 | Station, ROS 2, simulation, cartes et traitement | [DOC-SW](docs/architecture/ARCHITECTURE_LOGICIELLE.md#feuille-logiciel) |
 
-Utiliser `integration` comme base commune après consolidation V4. Vérifier
-avec `git merge-base --is-ancestor 20c51c8 origin/integration` après
-`git fetch origin`. Créer une branche courte par résultat vérifiable.
+Utiliser `integration` comme base commune après consolidation V4.
+Créer une branche courte par résultat vérifiable.
 Avant de fermer une branche, vérifier la tête distante, son inclusion dans
 l’intégration, les revues ouvertes et `git worktree list`. Un répertoire
 ignoré peut contenir des preuves indispensables au rejeu.
+
+### Réimport local GIT-01
+
+Sur le poste de consolidation, les fichiers de récupération sont dans
+`.runtime/git01/`, hors Git. Les conserver avec leurs empreintes avant tout
+nettoyage. Voir les [contrôles et limites](docs/verification/git01.json).
+Une copie sur le même volume ne protège pas de la perte du disque.
+
+Avec un dépôt principal inscriptible, vérifier `git status -sb` et
+`git worktree list`. Si `integration` est déjà ouverte, différer le
+réimport. Sinon, depuis la racine du dépôt principal, utiliser ces commandes
+dans l'ordre, en s'arrêtant à la première erreur. Le transfert sans forçage
+laisse les fichiers de la branche courante en place.
+
+```powershell
+git bundle verify .runtime/git01/integration.bundle
+git fetch --no-tags ./.runtime/git01/integration.bundle refs/heads/integration:refs/heads/integration
+git merge-base --is-ancestor 20c51c8 integration
+git diff --stat integration -- README.md docs hardware electromechanical_engine .gitattributes
+```
+
+Le dernier contrôle compare les fichiers suivis. Examiner aussi les fichiers
+non suivis avant tout changement de branche. Pour rejouer les preuves, extraire
+`dependencies.zip` dans un dossier vide distinct, comparer chaque fichier
+à son SHA-256 dans `dependencies.json`, puis restituer les chemins relatifs
+sur une copie dédiée du dépôt. Les octets archivés priment sur les conversions
+de fin de ligne du checkout pour les preuves historiques. Pour le registre
+massique uniquement, comparer aussi la représentation CRLF du manifeste
+mécanique en mémoire. Ne pas modifier le manifeste actif.
 
 ## Référence du projet
 
