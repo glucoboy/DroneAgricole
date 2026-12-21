@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-SW` |
 | Nature | document vivant |
-| Dernière mise à jour | 14 décembre 2026 |
+| Dernière mise à jour | 19 décembre 2026 |
 | Statut | station C++17/Qt 6 implémentée partiellement ; logiciel embarqué cible **À valider** |
 
 ## 1. Objet
@@ -1652,6 +1652,27 @@ reproductible, sémantique qualifiée, carte cohérente, mission sans collision,
 temps réel Jetson, puis traitement sûr. Les critères détaillés et résultats de
 campagne relèvent de [DOC-VAL](../VALIDATION_QUALIFICATION.md).
 
+<a id="feuille-logiciel"></a>
+### 12.1 Résultats à livrer par sous-projet
+
+Les lots ci-dessus dépendent de la [priorité physique](HLD.md#feuille-systeme).
+Le moteur hors ligne suit la [décision F40](../VALIDATION_QUALIFICATION.md#reprise-cartographe).
+Une seule chaîne de preuve T0 est nécessaire au premier banc retenu.
+
+| Sous-projet | Point de départ | Prochaine preuve et décision |
+|---|---|---|
+| Station Qt et CLI, T0 | Composition partagée. Les 23 tests Windows historiques et les cinq tests UI ultérieurs couvrent des périmètres différents (DOC-VAL §10). | AUD-010/011/012/014/015. Exécuter le même jeu autonome par les deux entrées. Contrôler identifiant, empreintes des données, configuration et binaire. Refuser artefact absent, identifiant divergent et finalisation invalide même si le processus retourne zéro. Borner le rejeu. |
+| CI et déploiement | [SW0](../../.github/workflows/sw0-ci.yml) construit la racine CMake et donc la station. Les tests de données peuvent être sautés. | Séparer tests autonomes et campagnes à données obligatoires. Compter les sauts comme couverture manquante. Vérifier le pont par construction et tests colcon, puis mesurer sur Jetson ARM64. Une image construite ne valide pas les délais. |
+| Acquisition et compagnon, B1 | État ROS 2 et commandes de simulation disponibles. Synchronisation de bout en bout ouverte. | Une mission et un SurveyRunPackage LiDAR, image et pose sur horloge caractérisée. Rejouer deux fois, comparer les sorties et rejeter perte ou décalage injecté hors tolérance. Pas de dépendance à Offboard pour cette acquisition. |
+| Localisation et carte, B2–B4 | FriûlBot, 23 scans et 61 903 triangles. EscaYard, P95 de 0,609 m et référentiel à éclaircir (DOC-VAL §§8 et 11). | Lever le CRS, réserver des points indépendants du recalage et quantifier erreurs et trous sur pente. Vérifier rangs, terrasses et corridors. Conserver `mapping_safe=false` tant que seuils d’usage, emprise et carte ne sont pas approuvés. |
+| PX4 et Gazebo | Campagnes suspendues. Le [calcul énergétique](../../simulation/verification/energy_checks.json) termine 5 missions sur 54 sous hypothèses. Les autres cas se répartissent entre 39 saturations, 7 réserves et 3 sous-tensions. | Après reprise autorisée, T-CARTO-GZ-02 pour masse et inerties, 03 pour dynamique et perte Offboard, 04 pour batterie et réserve. Corréler sur données distinctes. Ces décomptes ne prédisent aucune fréquence en vol. |
+| Traitement C1–E1 | **Planifié** sur un porteur distinct. | Recaler sur carte approuvée, rejeter zone inconnue et perte de localisation, vérifier arrêt et reprise en simulation. D1 bras sec, D2 eau ou traceur, D3 sous protocole validé avec produits autorisés. E1 conserve les preuves par cible et configuration. |
+
+PX4 garde le vol critique. Une défaillance de la station ou du compagnon
+doit être observable et conduire à l’état prévu par le scénario. La
+réussite d’un rejeu station ne clôt ni le temps réel ni le comportement
+en défaut de la cible.
+
 ## 13. Références et historique consolidés
 
 - Les principes d'évolutivité et de navigation sont définis aux sections 2, 4
@@ -1691,6 +1712,7 @@ rend `FINAL_NO_GO`.
 
 ## Journal de modifications
 
+- **19 décembre 2026** — Critères de sortie du portefeuille T0 à E1 par cible et limites des preuves existantes.
 - **14 décembre 2026** — Normalisation traçable des invariants, catalogue des métriques et réception paramétrable sur D.0 (§2.7).
 - **6 décembre 2026** — Limites d'admission des contrats observées en réception indépendante R1 (§2.7).
 - **5 décembre 2026** — Matérialisation native, contrôle après réouverture et comparaison avec le plan M1 (§2.7).

@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-HLD` |
 | Nature | document vivant |
-| Dernière mise à jour | 4 décembre 2026 |
+| Dernière mise à jour | 19 décembre 2026 |
 | Statut | architecture système préliminaire ; capacités qualifiées indiquées explicitement |
 
 ## 1. Objet et périmètre
@@ -40,6 +40,28 @@ parcelles, le relief et la position de l'opérateur servent au dimensionnement.
 
 <a id="methodologie"></a>
 ### 1.1 Fondements méthodologiques et décision courante
+
+<a id="feuille-systeme"></a>
+#### Feuille de route système du 19 décembre 2026
+
+**Décision de séquencement.** Conserver ORCH-CAO-MASSE-1. Le premier
+résultat utile est un cartographe sans dock dont on peut expliquer la masse,
+monter les liaisons et vérifier les dégagements. La capacité de routage
+mono-liaison est **Implémenté** sur copie. Sa généralisation est **À valider**.
+Une intégration manuelle vérifiable reste recevable si la recherche bloque.
+La carte de parcelle exploitable reste le premier résultat d’usage à éprouver.
+
+| Ordre | Travail et dépendance | Décision de sortie |
+|---|---|---|
+| Maintenant | [Mécanique](ARCHITECTURE_MECANIQUE.md#feuille-meca) et [électricité](ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec) sur la même nomenclature. En parallèle, une [expérience F40](../VALIDATION_QUALIFICATION.md#reprise-cartographe) sur copie. | Un poste physique a un propriétaire et un périmètre. Une liaison a deux interfaces justifiées. Traiter les exceptions avant de créditer masse ou gain de routage. |
+| Assemblage | Réunir les corrections sur un seul natif candidat et recalculer la chaîne BOM, géométrie, câbles et masses. | Revue indépendante de DOC-VAL §14. Une somme partielle ou deux essais isolés laissent la porte fermée. |
+| Modèle et banc | Après levée explicite de la suspension, reprendre simulation, défauts puis banc autorisé. Limiter le [logiciel](ARCHITECTURE_LOGICIELLE.md#feuille-logiciel) au chemin d’acquisition nécessaire. | Modèle corrélé, protections éprouvées, données synchronisées et rejouables. Décision distincte avant tout vol. |
+| Parcelle | B1 à B4 sur un même jeu traçable, avec références terrain indépendantes. | Accepter ou refuser la carte pour un usage et une zone définis. Les zones inconnues restent exclues. |
+| Traitement | **Planifié**. Dimensionner le second porteur sur sa propre charge, puis C1–C3 et D1–D3. | Carte approuvée et protections démontrées avant progression des essais. E1 statue sur la configuration effectivement essayée. |
+
+Garder les recettes V2/V3 comme références de comparaison. Le dock, le
+produit sur mesure et l’optimisation globale restent différés. Ne réouvrir
+une piste qu’en identifiant le défaut du prototype qu’elle permet de lever.
 
 Les [22 préceptes de décision](#preceptes) fournis par le responsable du
 projet sont adoptés comme méthode commune le **8 octobre 2026**. Leur texte
@@ -100,7 +122,7 @@ que les quatre variantes couplées manquent les objectifs de réduction des
 intersections et introduisent un recouvrement sur P75. Les recettes, preuves
 et interfaces V3 restent disponibles pour le diagnostic et le réemploi ciblé.
 
-Le moteur mécatronique V4 est **Planifié** pour le prototype sans dock. Son
+Au 3 décembre, le moteur mécatronique V4 était **Planifié** pour le prototype sans dock. Son
 premier objectif est d'éprouver, hors ligne et sur des cas distincts, si une
 nouvelle recherche géométrique peut produire un candidat dont les gains sont
 confirmés sur le natif rouvert. Une discordance avec les mesures indépendantes
@@ -1791,6 +1813,7 @@ la pièce jointe : `49872e3caadea148a8ecb2f1edd9953bdd95c1debe26b63b7edb21069aed
 
 | Date | Modification |
 |---|---|
+| 19 décembre 2026 | Ordre de clôture des deux porteurs et limite de l’effort de routage. |
 | 4 décembre 2026 | ORCH-CAO-MASSE-1. Jalon de faisabilité géométrique V4 sur les cas paramétriques du prototype (§1.1). |
 | 3 décembre 2026 | ORCH-CAO-MASSE-1 : arrêt de la stratégie de reconception V3 après la clôture AIRY et cadrage du moteur V4 avec exception Python ciblée (§1.1). |
 | 17 novembre 2026 | GO3B construit sur copies, contre-validation et décision NO_GO motivée. Reprise appui/diagnostic définie au §1.1. |

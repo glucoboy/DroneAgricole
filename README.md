@@ -6,6 +6,26 @@ La documentation active est consolidée dans quatre architectures vivantes et un
 registre transversal de validation. Les anciens comptes rendus ont été
 consolidés puis supprimés. Voir [`docs/INDEX.md`](docs/INDEX.md).
 
+## Reprendre le travail
+
+Commencer par la [feuille de route système](docs/architecture/HLD.md#feuille-systeme)
+et les [critères de sortie](docs/VALIDATION_QUALIFICATION.md#reprise-cartographe).
+La configuration active est le cartographe sans dock.
+
+| Travail | Point d’entrée |
+|---|---|
+| Moteur de routage V4 | [Expérience F40 et arrêt](docs/VALIDATION_QUALIFICATION.md#reprise-cartographe) · [sources](electromechanical_engine/v4/) |
+| Châssis, masse, faisceaux et bras | [DOC-MEC](docs/architecture/ARCHITECTURE_MECANIQUE.md#feuille-meca) |
+| Énergie, CA01, liaisons et synchronisation | [DOC-ELEC](docs/architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec) |
+| Station, ROS 2, simulation, cartes et traitement | [DOC-SW](docs/architecture/ARCHITECTURE_LOGICIELLE.md#feuille-logiciel) |
+
+Utiliser `integration` comme base commune après consolidation V4. Vérifier
+avec `git merge-base --is-ancestor 20c51c8 origin/integration` après
+`git fetch origin`. Créer une branche courte par résultat vérifiable.
+Avant de fermer une branche, vérifier la tête distante, son inclusion dans
+l’intégration, les revues ouvertes et `git worktree list`. Un répertoire
+ignoré peut contenir des preuves indispensables au rejeu.
+
 ## Référence du projet
 
 - Emplacement Windows : `D:\ProjetGuillaume\DroneAgricole`
@@ -119,15 +139,3 @@ DroneAgricole/
 - Les données brutes et résultats volumineux restent dans `datasets/` et `results/`, mais ne sont pas ajoutés à Git.
 - Les exigences utilisent des identifiants stables afin de relier besoin, algorithme, test et résultat.
 - Les valeurs encore incertaines portent la mention **À valider** et ne doivent pas être interprétées comme des spécifications figées.
-
-## Prochaine étape recommandée
-
-SW0 est fermé sur la baseline locale `sw0-v0.1`. Les preuves historiques,
-résultats synthétiques et limites sont tenus dans `DOC-VAL` ; la liste et
-l'état des tests courants doivent toujours être recalculés sur la révision
-active. L'état architectural courant est tenu dans `DOC-SW`.
-
-Démarrer B1 : contrats `SurveyMissionPackage` et `SurveyRunPackage`, réception
-des acquisitions et rapport qualité reproductible. Les qualifications ARM
-native/Jetson, la CI distante, le rendu OpenGL conteneurisé et les seuils de
-navigation restent **À valider** avant les échéances de déploiement associées.

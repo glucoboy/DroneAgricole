@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-ELEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 2 décembre 2026 |
+| Dernière mise à jour | 19 décembre 2026 |
 | Statut | architecture candidate ; schémas, faisceaux et qualifications **À valider** |
 
 ## 1. Objet
@@ -15,6 +15,44 @@ et les essais d'interface. Les implantations sont décrites dans
 [DOC-MEC](ARCHITECTURE_MECANIQUE.md), le logiciel dans
 [DOC-SW](ARCHITECTURE_LOGICIELLE.md) et le fonctionnement global dans
 [DOC-HLD](HLD.md).
+
+<a id="feuille-elec"></a>
+### Feuille de route électrique et réseaux
+
+**Cartographe.** Le [routage CA01](../../hardware/electronique/cartographe/carte_avionique/verification/routage_complet_20261002.json)
+est **Implémenté**. Les 155 empreintes et 1 255 segments passent les
+contrôles historiques de parité, DRC et connexions. La preuve conserve
+`manufacturing_ready=false`. Tenue thermique, CEM et protections restent
+**À valider**. La première étape se fait sur documents, hors tension.
+
+1. **Raccorder la définition à la CAO.** Partir des 71 lignes de périmètre,
+   50 liaisons embarquées et 53 axes. Reprendre les neuf cas ouverts de
+   l’inventaire du 9 novembre sur la configuration active, en distinguant
+   les copies. Vérifier F12 côté GPS2, J2/J3 et la déconnexion F40/F41
+   selon le [contrat UART](../../hardware/electronique/cartographe/contrat_uart_bms.json),
+   puis le cordon AIRY OEM. Exiger pour chaque extrémité broche, retour,
+   référence, révision, repère CAO et propriétaire massique. Justifier
+   chaque absence d’axe, sans réintroduire dock ou JETI par héritage.
+2. **Fermer le dossier de puissance.** Confronter les limites 6S, BMS,
+   appel de courant, QS8-S, PM08 et chemins de retour au profil retenu.
+   Vérifier absence de contournement de P− et de mise en parallèle des BEC.
+   Suspendre la fabrication tant que références fabricant, isolation,
+   dissipation ou procédé de CA01 ne sont pas justifiés.
+3. **Après autorisation**, simuler les pertes puis éprouver au banc
+   ELEC-PWR-001/002 et T-PM-V05-01/02. Arrêter sur retour de courant
+   inattendu, reset ou limite dépassée. Joindre les mesures E01–06,
+   TH01–03 et CEM01–04 au [plan CA01](../../hardware/electronique/cartographe/carte_avionique/validation_electrique_thermique_cem.json).
+4. **Rendre B1 mesurable.** T-AIRY-SYNC-01 et T-CA01-09 relient identifiant
+   de trame, horodatage, pertes et incertitude. T-RF-01 à 06 vérifient
+   la perte commune RC, MAVLink et RTCM. Refuser toute redondance supposée
+   entre services dépendant du même lien.
+
+**Traitement — Planifié.** Établir séparément les budgets pompe, vannes et
+actionnement du bras, y compris démarrage et blocage. Pour SAFE-REQ-006 et
+TRT-FUN-009, spécifier l’état inhibé, les pertes déclenchant la coupure,
+la latence acceptable et les conditions de réarmement avant essai.
+Vérifier la coupure effective et son délai en simulation, au banc sec puis
+à l’eau ou au traceur. Les produits autorisés exigent un protocole validé.
 
 ## 2. Principes d'architecture
 
@@ -2906,6 +2944,7 @@ intégrité USB3 du cordon sur mesure restent à valider.
 
 ## Journal de modifications
 
+- **19 décembre 2026** — Priorités de raccordement, limites de CA01 et contrôle de coupure du traitement.
 - **2 décembre 2026** — Précise le statut de la jonction nominale AIRY et des interfaces physiques du cordon OEM candidat.
 
 - **18 novembre 2026** — Réconciliation V3-A du diagnostic BMS et des incertitudes F40/F41 à partir des autorités existantes.

@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-MEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 2 décembre 2026 |
+| Dernière mise à jour | 19 décembre 2026 |
 | Statut | architecture et CAO du cartographe implémentées partiellement ; qualification physique **À valider** |
 
 ## 1. Objet
@@ -18,6 +18,32 @@ et les vérifications. Le fonctionnement système est défini dans
 Le drone cartographe possède une première architecture CAO durable. La mécanique
 du drone de traitement, du bras et du circuit de pulvérisation reste planifiée et
 **À valider**.
+
+<a id="feuille-meca"></a>
+### Feuille de route mécanique des deux porteurs
+
+**Cartographe sans dock — À valider.** Le [registre massique](../../simulation/gazebo/models/cartographe/geometry/mass_ledger.json)
+du §6.1 compte 95 postes embarqués. Dix sont documentés, treize calculés,
+deux inclus et soixante-dix incomplets dont onze partiels. Les 2 892,664 g
+combinent 1 299,808 g documentaires et 1 592,856 g candidats. Toute marge
+déduite de ce sous-total serait trompeuse. Masse totale, centre de gravité
+et inerties restent inconnus.
+
+| Ordre | Travail sur la configuration active | Preuve attendue avant de passer à la suite |
+|---|---|---|
+| 1. Périmètres | Attribuer les quatre occurrences X650 `Part__Feature212/244/276/308` et décomposer ou attribuer une seule fois Holybro6XOrin entre AVI-CARRIER, FCU et CPU. Rapprocher batterie adaptée, BMS, propulsion précâblée et refroidissement de leurs révisions. | T-CARTO-MASSE-BOM-01. Chaque occurrence est comptée une fois ou exclue avec motif. Réserver les mesures nécessaires quand le périmètre fournisseur est ambigu. |
+| 2. Encombrement | Reprendre les 22 intersections positives et deux paires non concluantes sur 216 paires des bras OEM. Séparer emboîtement prévu, erreur de représentation et collision. | Sur copie rouverte, justifier chaque contact, contrôler les rotors et débattements. Toute paire non mesurée reste ouverte, même si F35 passe. |
+| 3. Montage | Après [accord électrique](ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec), poser terminaisons, appuis et réserves de service. Comparer un tracé manuel et le candidat V4 sur les mêmes obstacles. | Contrôler cintrage, course, accès au démontage et voisinage après réouverture. Reporter longueur de coupe, gaines et connecteurs dans la BOM. Un axe CAO seul ne fixe pas la coupe. |
+| 4. Bilan | Recalculer sur la même définition le registre, les positions et les incertitudes. | Revue [DOC-VAL §14](../VALIDATION_QUALIFICATION.md#recentrage). Si la marge dépend d’une inconnue, isoler la donnée à mesurer. Si elle est insuffisante, alléger ou réexaminer le porteur avant toute optimisation de vol. |
+
+**Traitement — Planifié (§9).** Avant de choisir le châssis, fixer avec
+l’usage la hauteur à couvrir, le profil de pente, le débit et la durée utile.
+En déduire charge liquide et effort au bras. Comparer réservoir plein,
+partiel et vide, bras replié, déployé ou bloqué. Examiner déplacement du
+centre de gravité, ballottement, garde au sol en pente, rotors, fuite et
+posé de secours. Écarter une architecture sans état de repli démontrable.
+Conserver uniquement les interfaces communes vérifiées sur les deux
+porteurs. La progression D1–D3 dépend de ces enveloppes et de DOC-VAL §2.
 
 ## 2. Principes de conception CAO
 
@@ -2904,6 +2930,7 @@ présentée comme référence.
 
 ## Journal de modifications
 
+- **19 décembre 2026** — Ordre de résolution des écarts de masse et de montage, cas de charge du traitement.
 - **2 décembre 2026** — Jonction AIRY et interférences P75 remesurées sur les variantes de routage privées. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 
 - **2 décembre 2026** — Réouverture E1 du cartographe complet avec la butée P64 expérimentale. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-d1e1)
