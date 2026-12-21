@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-ELEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 19 décembre 2026 |
+| Dernière mise à jour | 21 décembre 2026 |
 | Statut | architecture candidate ; schémas, faisceaux et qualifications **À valider** |
 
 ## 1. Objet
@@ -18,6 +18,59 @@ et les essais d'interface. Les implantations sont décrites dans
 
 <a id="feuille-elec"></a>
 ### Feuille de route électrique et réseaux
+
+<a id="carto-elec-01"></a>
+#### CARTO-ELEC-01 — admission des interfaces sans dock
+
+**Implémenté** pour le rapprochement documentaire de CAB-CARTO-001 et
+MEC-INT-001. **À valider** pour le montage. Le
+[contrôle T-CARTO-ELEC-01](../../hardware/electronique/cartographe/verification/cartographe_interfaces.json)
+associe les 50 liaisons embarquées aux 53 axes actifs dans les deux sens.
+Il détaille 16 liaisons prioritaires, dont les neuf cas ouverts dans la
+copie du 8 novembre. Les 43 broches sélectionnées de 15 références
+concordent entre export KiCad, netlist de référence et pads du PCB.
+R401/R402 et R530 à R533 sont déclarées non peuplées. La continuité
+fonctionnelle radio et synchronisation reste donc à démontrer.
+
+**F12 — refuser la correspondance historique 2–2 et 3–3.** Les noms
+`FC_RX_RF` et `FC_TX_RF` désignent le sens du côté contrôleur. Dans
+le schéma et sur le PCB, le TX du RP4TD arrive via R401 à J402/2.
+Si les deux résistances étaient montées, le câblage historique relierait
+deux sorties et laisserait les deux entrées sans pilote. Le contrôle
+`T-CARTO-ELEC-01-F12` prévaut sur les matrices GO3A/B pour cette définition.
+Le [brochage Holybro](https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-jetson-baseboard/ports-pinout)
+et la [correspondance MOD401](../../hardware/electronique/cartographe/carte_avionique/empreinte_rp4td.json)
+donnent le candidat suivant, **À valider** sur le lot.
+
+| Trajet logique après peuplement éventuel | Continuité attendue sur le cordon seul, hors tension |
+|---|---|
+| MOD401/3 TX → R401 → entrée Pixhawk | J402/2 ↔ TELEM1/3 RX |
+| Sortie Pixhawk → R402 → MOD401/4 RX | TELEM1/2 TX ↔ J402/3 |
+| Référence commune | J402/1 ↔ TELEM1/6 GND |
+
+Exclure toute autre continuité dans le cordon, notamment sur TELEM1/1,
+/4 et /5. Conserver R401/R402 non montées. Vérifier les cavités orientées,
+les niveaux et le comportement hors alimentation avant toute décision de peuplement.
+
+| Décision de définition | Condition de levée |
+|---|---|
+| F12 reste destiné à TELEM1. Refuser l’axe actif sur GPS2 en RC02. | Les contacts 2, 3 et 6 correspondent aussi à TX, RX et GND sur GPS2. Vérifier le port par son repère physique, puis le brochage. L’écart de 13 mm entre centres selon Y ne suffit pas pour définir le chemin. |
+| F16 conserve le candidat Type A droit sur l’actif. Écarter la désignation coudée de la copie R50 pour cette référence. | Contrôler les sorties et la flexion sur toute la course. La marge théorique de 3,326 mm ne démontre ni l’engagement ni la tenue en fatigue. |
+| F20, F24C et F25 restent en attente de définition des adaptateurs. | Confirmer sur le lot le brochage FAN, le sens et la retenue de la nappe CSI, puis les cavités et tensions du module USL. |
+| Les quatre LED restent sans affectation. Maintenir AUX1 pour W33. | L’exemple AUX1 à AUX4 de [Holybro](https://docs.holybro.com/drone-development-kit/x650-development-kit/neopixel-ws2812-led-setup-instruction) relève d’ArduPilot. Prouver séparément les ressources PX4, le rail et les retours du kit. |
+| Instruire F40 et F41 ensemble. Ne pas convertir l’axe F40 en longueur de coupe. | Identifier J2/J3 et les niveaux sur le lot, la prise manuelle et les deux faces de l’isolateur. Exiger un support ancré et une course de retrait libre avec réserve USB retenue. |
+| Compter une fois le cordon AIRY commun à W10, W15 et W23. | Identifier la révision OEM, la jonction physique et ses retours. Vérifier le niveau de synchronisation avant tout peuplement. |
+
+Pour rejouer, vérifier les empreintes des sources de la preuve et de la
+[matrice action 3](../verification/cartographe_action3_interconnexions.json).
+Exporter le schéma racine CA01 avec `kicad-cli sch export netlist --format kicadxml`
+vers un fichier temporaire. Pour chaque clé de `brochage_ca01`, comparer le
+nom du réseau XML et celui du pad de même référence et numéro au nom enregistré.
+Vérifier aussi les attributs `dnp` du schéma. Un écart impose de reprendre
+la définition concernée avant toute admission. Les contrôles de montage et
+de mise sous tension restent soumis à DOC-VAL.
+
+#### Progression électrique
 
 **Cartographe.** Le [routage CA01](../../hardware/electronique/cartographe/carte_avionique/verification/routage_complet_20261002.json)
 est **Implémenté**. Les 155 empreintes et 1 255 segments passent les
@@ -1056,7 +1109,7 @@ démontrent pas de dégagement simultané des deux interfaces.
 F20 conserve le ventilateur candidat 5 V, 0,13 A et son cordon OEM
 37 ± 3 mm. La porteuse documente une limite de 0,35 A sur FAN.
 Le brochage, la compatibilité mécanique et le courant de démarrage
-restent **À valider**. Le montage Holybro des quatre WS2812 utilise
+restent **À valider**. L’exemple ArduPilot de Holybro pour les quatre WS2812 utilise
 AUX1–AUX4. AUX1 est affecté à W33 dans le prototype. La prise en charge
 par le firmware, l’alimentation et les terminaisons restent à établir.
 [Configuration Holybro WS2812](https://docs.holybro.com/drone-development-kit/x650-development-kit/neopixel-ws2812-led-setup-instruction)
@@ -1124,8 +1177,8 @@ relèvent du plan GO4 après correction des défauts géométriques.
 relie les intentions du schéma et les références documentaires au registre
 d’interface. L2 contrôle séparément le port exigé, le plan cavité → broche
 d’embase, l’appariement des cavités et la continuité de chaque conducteur.
-La cible W12 reste J402/2 RX ← TELEM1/2 TX, J402/3 TX → TELEM1/3 RX et
-J402/1 GND ↔ TELEM1/6 GND. La reprise demande le plan orienté de la porteuse
+Pour W12, utiliser le [croisement corrigé](#carto-elec-01) vers TELEM1.
+La reprise demande le plan orienté de la porteuse
 réellement montée. Pour F31, les labels d’une photo PM08-CAN documentent les
 signaux nominaux. L’embase utilisée et ses cavités restent à établir avant
 de figer le cordon CAN1 H/L/GND. Les révisions, lots et plans de contacts
@@ -2943,6 +2996,8 @@ intégrité USB3 du cordon sur mesure restent à valider.
 [Gaine Twist-In19 170-01014](https://www.hellermanntyton.com/products/open-woven-sleeves/twist-in-19-2-m/170-01014).
 
 ## Journal de modifications
+
+- **21 décembre 2026** — Correction du croisement F12 à partir du TX/RX de MOD401, contrôle des interfaces et conditions de montage.
 
 - **19 décembre 2026** — Priorités de raccordement, limites de CA01 et contrôle de coupure du traitement.
 - **2 décembre 2026** — Précise le statut de la jonction nominale AIRY et des interfaces physiques du cordon OEM candidat.

@@ -1,0 +1,618 @@
+{
+  "test": "T-CARTO-ELEC-01",
+  "date": "2026-12-21",
+  "exigences": [
+    "CAB-CARTO-001",
+    "MEC-INT-001"
+  ],
+  "configuration": "Cartographe actif sans dock, axes du registre prototype. Ni copie D.0 ni intégration constructeur.",
+  "statut": "À valider",
+  "fabrication_autorisee": false,
+  "mise_sous_tension_autorisee": false,
+  "sources_sha256": {
+    "docs/verification/cartographe_action3_interconnexions.json": "b0ebeba11094b383a8263e03182489a4f87ce4a4cb87c22f80b32179297a081d",
+    "hardware/electronique/cartographe/carte_avionique/CA01_Avionique.kicad_pcb": "a6cdaa969a8ac71890a7139b2259b68040cbe3cacc1a3a0e358b1eebc4b25b70",
+    "hardware/electronique/cartographe/verification/controle_connecteur_ventilateur_jetson.json": "5d288a7fb9583bfdeefeefbbe979ee5f4db2a3ffaff6cd11ec0b1f396d0b06b6",
+    "hardware/electronique/cartographe/sources_fabricants/RoboSense_Airy_User_Guide_v1.3_20251105.pdf": "6ca9616fe8a0f8c0fc5a090a8b0c76ee6f9ae3767ee23aaf82fa91c4fb29ad2d",
+    "hardware/electronique/cartographe/sources_fabricants/Holybro_Pixhawk_Jetson_Baseboard_Ports_20260929.md": "27b1d8934ac9fbb738c3c9608c9b8d4b97c55fd3dabc809a941b6492b9a05d19",
+    "docs/electromechanical_v3/cartographe.json": "5beef44e6816117dea2630e24edbff0762b5d38b3177bc0de332858f5a500d4d",
+    "hardware/electronique/cartographe/carte_avionique/empreinte_rp4td.json": "a53195d5f8ca6d1914fdabfae7496538b6e6dbd3e37eaca949955a261754d554"
+  },
+  "sources_externes": {
+    "ports": "https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-jetson-baseboard/ports-pinout",
+    "usb": "https://www.usbfirewire.com/parts/rr-asmuk-xxgrhf.html",
+    "fan": "https://www.waveshare.com/product/orin-fan-pwm.htm",
+    "led": "https://docs.holybro.com/drone-development-kit/x650-development-kit/neopixel-ws2812-led-setup-instruction",
+    "usl": "https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk-9ps/",
+    "iso": "https://www.waveshare.com/usb-to-rs232-485-ttl.htm?sku=15817",
+    "airy": "hardware/electronique/cartographe/sources_fabricants/RoboSense_Airy_User_Guide_v1.3_20251105.pdf"
+  },
+  "controles": {
+    "lignes": 71,
+    "embarquees": 50,
+    "axes_natifs_sha256": 53,
+    "appariement_bidirectionnel": true,
+    "sources_inventaire_sha256_directes": 42,
+    "source_crlf_uniquement": "hardware/mecanique/cartographe/manifest.json",
+    "schemas_sha256": 6,
+    "outil": "Eeschema 10.0.6",
+    "export": "sch export netlist --format kicadxml",
+    "avertissement": "Registre HKCU inaccessible. Code 0, XML lu. Comparaison exacte netlist de référence, XML frais et pads cuivre du PCB sur la sélection. Aucun DRC ou essai électrique rejoué.",
+    "references": 15,
+    "broches": 43,
+    "ecarts": 0,
+    "dnp_schema": [
+      "R401",
+      "R402",
+      "R530",
+      "R531",
+      "R532",
+      "R533"
+    ]
+  },
+  "brochage_ca01": {
+    "J103.2": "GND",
+    "J103.1": "VBAT_PAYLOAD",
+    "J104.1": "12V_COMPUTE",
+    "J104.2": "GND",
+    "J201.1": "12V_LIDAR",
+    "J201.2": "GND",
+    "J301.1": "5V_AUX",
+    "J301.2": "GND",
+    "J402.2": "FC_RX_RF",
+    "J402.3": "FC_TX_RF",
+    "J402.1": "GND",
+    "J501.1": "/05_synchronisation/AIRY_SYNC_RAW",
+    "J501.2": "GND",
+    "J502.4": "/05_synchronisation/BASLER_EXPOSURE_RAW",
+    "J502.3": "/05_synchronisation/BASLER_OPTO_RETURN",
+    "J502.2": "5V_SYNC",
+    "J502.6": "GND",
+    "J502.1": "unconnected-(J502-Pin_1-Pad1)",
+    "J502.5": "unconnected-(J502-Pin_5-Pad5)",
+    "J503.3": "/05_synchronisation/GNSS_GPRMC_IN",
+    "J503.5": "/05_synchronisation/GNSS_PPS_IN",
+    "J503.6": "GND",
+    "J503.1": "unconnected-(J503-Pin_1-Pad1)",
+    "J503.2": "unconnected-(J503-Pin_2-Pad2)",
+    "J503.4": "unconnected-(J503-Pin_4-Pad4)",
+    "J504.2": "/05_synchronisation/GPRMC_AIRY",
+    "J504.1": "/05_synchronisation/PPS_AIRY",
+    "J504.3": "GND",
+    "J504.4": "GND",
+    "J505.1": "/05_synchronisation/PPS_ORIN",
+    "J505.2": "GND",
+    "J506.1": "/05_synchronisation/GPRMC_ORIN",
+    "J506.2": "GND",
+    "J507.1": "/05_synchronisation/FCU_AUX1",
+    "J507.2": "GND",
+    "J508.1": "/05_synchronisation/FCU_CAP1",
+    "J508.2": "GND",
+    "J509.1": "3V3_ORIN_IO_REF",
+    "J509.2": "GND",
+    "MOD401.1": "5V_RADIO",
+    "MOD401.2": "GND",
+    "MOD401.4": "RP_RX",
+    "MOD401.3": "RP_TX"
+  },
+  "regles": "Tables de contrôle documentaire, hors tension. Chaque extrémité exige révision réelle, repère de cavité orienté, continuité et isolation vérifiées, retenue et accès en montage. Les positions des axes sont dans leur ordre de registre, sans présumer la direction électrique ni la cote de coupe. Les périmètres massiques ne valident pas les masses.",
+  "ecarts_faces_isolateur_historiques_mm": {
+    "F40": 98.871,
+    "F41": 53.639,
+    "source": "docs/electromechanical_v3/cartographe.json#nodes obs:ttl-axis-gap et obs:usb-axis-gap"
+  },
+  "liaisons": [
+    {
+      "id": "W10",
+      "dans_les_neuf": false,
+      "axes": [
+        "AIRY_PWR",
+        "AIRY"
+      ],
+      "poste": "ELEC-F-AIRY",
+      "perimetre_masse": "ELEC-F-AIRY",
+      "controle": "W10",
+      "admission_physique": false
+    },
+    {
+      "id": "W12",
+      "dans_les_neuf": false,
+      "axes": [
+        "F12"
+      ],
+      "poste": "ELEC-F12",
+      "perimetre_masse": "ELEC-F12",
+      "controle": "W12",
+      "admission_physique": false
+    },
+    {
+      "id": "W15",
+      "dans_les_neuf": false,
+      "axes": [
+        "AIRY",
+        "AIRY_ETH"
+      ],
+      "poste": "ELEC-F-AIRY",
+      "perimetre_masse": "ELEC-F-AIRY",
+      "controle": "W15",
+      "admission_physique": false
+    },
+    {
+      "id": "W16",
+      "dans_les_neuf": true,
+      "axes": [
+        "F16"
+      ],
+      "poste": "ELEC-F16",
+      "perimetre_masse": "ELEC-F16",
+      "controle": "W16",
+      "admission_physique": false
+    },
+    {
+      "id": "W20",
+      "dans_les_neuf": true,
+      "axes": [
+        "F20"
+      ],
+      "poste": "ELEC-F20",
+      "perimetre_masse": "MEC-REFROIDISSEMENT-JETSON",
+      "controle": "W20",
+      "admission_physique": false
+    },
+    {
+      "id": "W23",
+      "dans_les_neuf": false,
+      "axes": [
+        "AIRY_SYNC",
+        "AIRY"
+      ],
+      "poste": "ELEC-F-AIRY",
+      "perimetre_masse": "ELEC-F-AIRY",
+      "controle": "W23",
+      "admission_physique": false
+    },
+    {
+      "id": "W24.A",
+      "dans_les_neuf": false,
+      "axes": [
+        "F24A"
+      ],
+      "poste": "ELEC-F24A",
+      "perimetre_masse": "ELEC-F24A",
+      "controle": "W24.A",
+      "admission_physique": false
+    },
+    {
+      "id": "W24.B",
+      "dans_les_neuf": false,
+      "axes": [
+        "F24B"
+      ],
+      "poste": "ELEC-F24B",
+      "perimetre_masse": "ELEC-F24B",
+      "controle": "W24.B",
+      "admission_physique": false
+    },
+    {
+      "id": "W24.C",
+      "dans_les_neuf": true,
+      "axes": [
+        "F24C"
+      ],
+      "poste": "ELEC-F24C",
+      "perimetre_masse": "ELEC-F24C",
+      "controle": "W24.C",
+      "admission_physique": false
+    },
+    {
+      "id": "W25",
+      "dans_les_neuf": true,
+      "axes": [
+        "F25"
+      ],
+      "poste": "ELEC-F25",
+      "perimetre_masse": "ELEC-F25",
+      "controle": "W25",
+      "admission_physique": false
+    },
+    {
+      "id": "W40",
+      "dans_les_neuf": true,
+      "axes": [
+        "F40"
+      ],
+      "poste": "ELEC-F40",
+      "perimetre_masse": "ELEC-F40",
+      "controle": "W40",
+      "admission_physique": false
+    },
+    {
+      "id": "W41",
+      "dans_les_neuf": false,
+      "axes": [
+        "F41"
+      ],
+      "poste": "ELEC-F41",
+      "perimetre_masse": "ELEC-ISO",
+      "controle": "W41",
+      "admission_physique": false
+    },
+    {
+      "id": "W-LED-KIT.1",
+      "dans_les_neuf": true,
+      "axes": [
+        "LED_1"
+      ],
+      "poste": "ELEC-F-LED",
+      "perimetre_masse": "ELEC-F-LED",
+      "controle": "LED",
+      "admission_physique": false
+    },
+    {
+      "id": "W-LED-KIT.2",
+      "dans_les_neuf": true,
+      "axes": [
+        "LED_2"
+      ],
+      "poste": "ELEC-F-LED",
+      "perimetre_masse": "ELEC-F-LED",
+      "controle": "LED",
+      "admission_physique": false
+    },
+    {
+      "id": "W-LED-KIT.3",
+      "dans_les_neuf": true,
+      "axes": [
+        "LED_3"
+      ],
+      "poste": "ELEC-F-LED",
+      "perimetre_masse": "ELEC-F-LED",
+      "controle": "LED",
+      "admission_physique": false
+    },
+    {
+      "id": "W-LED-KIT.4",
+      "dans_les_neuf": true,
+      "axes": [
+        "LED_4"
+      ],
+      "poste": "ELEC-F-LED",
+      "perimetre_masse": "ELEC-F-LED",
+      "controle": "LED",
+      "admission_physique": false
+    }
+  ],
+  "axes": [
+    {
+      "id": "F40",
+      "longueur_courbe_mm": 145.628,
+      "p0_mm": [
+        -66.25,
+        -10,
+        -13
+      ],
+      "p1_mm": [
+        -79,
+        -20,
+        54
+      ]
+    },
+    {
+      "id": "LED_1",
+      "longueur_courbe_mm": 207.385,
+      "p0_mm": [
+        -75,
+        -78,
+        43
+      ],
+      "p1_mm": [
+        -224,
+        -200,
+        20
+      ]
+    },
+    {
+      "id": "LED_2",
+      "longueur_courbe_mm": 207.385,
+      "p0_mm": [
+        75,
+        78,
+        43
+      ],
+      "p1_mm": [
+        224,
+        200,
+        20
+      ]
+    },
+    {
+      "id": "LED_3",
+      "longueur_courbe_mm": 207.385,
+      "p0_mm": [
+        -75,
+        78,
+        43
+      ],
+      "p1_mm": [
+        -224,
+        200,
+        20
+      ]
+    },
+    {
+      "id": "LED_4",
+      "longueur_courbe_mm": 207.385,
+      "p0_mm": [
+        75,
+        -78,
+        43
+      ],
+      "p1_mm": [
+        224,
+        -200,
+        20
+      ]
+    },
+    {
+      "id": "AIRY",
+      "longueur_courbe_mm": 331.984,
+      "p0_mm": [
+        -35,
+        34,
+        -143
+      ],
+      "p1_mm": [
+        -80,
+        64,
+        120
+      ]
+    },
+    {
+      "id": "AIRY_ETH",
+      "longueur_courbe_mm": 171.673,
+      "p0_mm": [
+        -80,
+        64,
+        120
+      ],
+      "p1_mm": [
+        13,
+        40.5,
+        137
+      ]
+    },
+    {
+      "id": "AIRY_PWR",
+      "longueur_courbe_mm": 267.132,
+      "p0_mm": [
+        -80,
+        64,
+        120
+      ],
+      "p1_mm": [
+        3,
+        -40,
+        105
+      ]
+    },
+    {
+      "id": "AIRY_SYNC",
+      "longueur_courbe_mm": 247.654,
+      "p0_mm": [
+        -80,
+        64,
+        120
+      ],
+      "p1_mm": [
+        65,
+        17,
+        104
+      ]
+    },
+    {
+      "id": "F16",
+      "longueur_courbe_mm": 425.174,
+      "p0_mm": [
+        109.785,
+        -0.525,
+        -96.82
+      ],
+      "p1_mm": [
+        7,
+        -79.95,
+        140.5
+      ]
+    },
+    {
+      "id": "F41",
+      "longueur_courbe_mm": 1180.942,
+      "p0_mm": [
+        -79,
+        24,
+        54
+      ],
+      "p1_mm": [
+        7,
+        -42,
+        131.5
+      ]
+    },
+    {
+      "id": "F12",
+      "longueur_courbe_mm": 183.979,
+      "p0_mm": [
+        -16,
+        41,
+        103
+      ],
+      "p1_mm": [
+        59.825,
+        12,
+        135.5
+      ]
+    },
+    {
+      "id": "F24A",
+      "longueur_courbe_mm": 245.4,
+      "p0_mm": [
+        65,
+        4,
+        102
+      ],
+      "p1_mm": [
+        -64,
+        15,
+        125.9
+      ]
+    },
+    {
+      "id": "F24B",
+      "longueur_courbe_mm": 309.754,
+      "p0_mm": [
+        65,
+        -5,
+        102
+      ],
+      "p1_mm": [
+        -50,
+        -37.5875,
+        135.5
+      ]
+    },
+    {
+      "id": "F24C",
+      "longueur_courbe_mm": 314.478,
+      "p0_mm": [
+        27,
+        41,
+        103
+      ],
+      "p1_mm": [
+        35,
+        -30,
+        135.5
+      ]
+    },
+    {
+      "id": "F25",
+      "longueur_courbe_mm": 273.394,
+      "p0_mm": [
+        0,
+        -86,
+        97.5
+      ],
+      "p1_mm": [
+        52.825,
+        9.5,
+        135.5
+      ]
+    },
+    {
+      "id": "F20",
+      "longueur_courbe_mm": 19.67,
+      "p0_mm": [
+        -52.0,
+        29.1,
+        150.0
+      ],
+      "p1_mm": [
+        -52.5,
+        38.2,
+        135.5
+      ]
+    }
+  ],
+  "criteres": {
+    "W16": {
+      "liaison": "Jetson Type A droit ↔ Micro-B Up à vis M2 Basler, RR-ASMUK-20GRHF",
+      "source": "usb",
+      "critere": "Confirmer les deux sorties, la retenue et la longueur libre sur le cordon. Actif 425,174 mm contre budget prudent 428,5 mm. La copie R50 à 494,608 mm avec A coudé est exclue. Vérifier 22 mm en statique et 48 mm sur chaque zone de flexion continue pendant toute la course."
+    },
+    "W20": {
+      "liaison": "FAN Holybro 11072 ↔ Waveshare 24076, 4 positions présumées, ordre inconnu",
+      "source": "fan",
+      "critere": "Identifier la famille, le pas et l’ordre V+, GND, PWM, TACH des deux côtés. Confirmer 5 V et appel de courant admissible sous la limite 0,35 A. Cordon 34 à 40 mm, vérifier l’engagement et l’écart aux pales avec le surplus fixé. DF13 reste un candidat."
+    },
+    "W24.C": {
+      "liaison": "Camera0 OU Camera1/22 VDD 3,3 V → J509/1, /1 GND → J509/2",
+      "source": "ports",
+      "critere": "Identifier une seule nappe et son sens de contact, retenir mécaniquement l’extracteur. Confirmer le domaine IO, l’extinction et l’absence de réalimentation. Aucun raccordement aux autres contacts CSI."
+    },
+    "W25": {
+      "liaison": "GPS1/6 switch, /7 LED, /8 VDD 3,3 V, /9 buzzer−, /10 GND. Extrémité USL inconnue.",
+      "source": "usl",
+      "critere": "Obtenir les cavités orientées et la tension du module USL du lot. Contrôler polarité, retour et consommation par fonction avant définition de l’adaptateur GH10. Le dessin C-RTK ne donne pas cette équivalence."
+    },
+    "W40": {
+      "liaison": "J2 ou J3 à lever. Candidat 1 GND brut ↔ GND TTL, 2 RXD_BMS ← TXD_ISO, 3 TXD_BMS → RXD_ISO, 4 VDD NC. +5V isolateur NC.",
+      "source": "iso",
+      "critere": "Exiger plan de lot SP22S003, niveau UART et repère de broche 1, déconnexion manuelle détrompée avec retenue accessible, repère TTL indépendant et support ancré. La mention TE cinq contacts ne vaut pas choix du prototype. B− brut reste séparé des masses USB et avionique. Valider conjointement avec F41."
+    },
+    "LED": {
+      "liaison": "WS2812 du kit X650, sortie FMU AUX, rail et ordre de contacts non attribués",
+      "source": "led",
+      "critere": "Conserver AUX1 pour W33. N’attribuer ni MAIN ni une sortie par simple décalage. Prouver disponibilité des sorties et du pilote sur la cible PX4, tension, budget du rail, retour, sens DIN et verrouillage de chaque voie, à distance des rotors."
+    },
+    "W12": {
+      "liaison": "J402/1 ↔ TELEM1/6 GND, J402/2 → TELEM1/3 RX, J402/3 ← TELEM1/2 TX. TELEM1/1,4,5 non câblées.",
+      "source": "ports",
+      "critere": "Rejeter le point actif y=12 mm sur GPS2 en RC02. Identifier TELEM1 y=25 mm et vérifier la face orientée puis la retenue du câble corrigé. Les pins 2,3,6 ont les mêmes fonctions UART sur GPS2, un contrôle par seuls noms de signaux est insuffisant. R401/R402 DNP."
+    },
+    "W41": {
+      "liaison": "USB-B Waveshare 15817 ↔ USB-A jetson via cordon OEM entier",
+      "source": "iso",
+      "critere": "Identifier le port hôte sur le lot. Reposer les deux terminaisons F40/F41 ensemble, mesurer le cordon et immobiliser la réserve hors de la PDB. Vérifier course de retrait et accès à P72, sans traction sur la prise. Ne pas couper à la longueur d’axe."
+    },
+    "W24.A": {
+      "liaison": "J505/1 PPS → GPIO/2 GPIO_07, /2 GND ↔ /6 GND",
+      "source": "ports",
+      "critere": "Vérifier orientation, pinmux et référence W24.C. Sorties Orin non admises avec R532/R533 DNP."
+    },
+    "W24.B": {
+      "liaison": "J506/1 GPRMC → DEBUG/3 RXD, /2 GND ↔ /6 GND",
+      "source": "ports",
+      "critere": "Confirmer JST SH au pas de 1 mm, désaffectation console et référence W24.C. R532/R533 DNP."
+    },
+    "W10": {
+      "liaison": "J201/1 12V_LIDAR ↔ VIN aviation 6/7, /2 GND ↔ 5/8 selon version du cordon",
+      "source": "airy",
+      "critere": "Identifier le harnais OEM, vérifier la distribution des contacts par continuité, la jonction et la reprise des efforts. Un seul tronc avec W15 et W23."
+    },
+    "W15": {
+      "liaison": "AIRY_ETH ↔ RJ45 Jetson",
+      "source": "airy",
+      "critere": "Vérifier verrouillage RJ45, identification du port et sortie du surmoulage du même faisceau OEM. Aucune dérivation Ethernet artisanale."
+    },
+    "W23": {
+      "liaison": "J504/1 PPS vers aviation 9, /2 GPRMC vers 11, /3 et /4 GND. Dérivation D3/D1/D4 à confirmer.",
+      "source": "airy",
+      "critere": "Vérifier les retours du cordon, le niveau et la polarité réels avant sélection du traducteur. R530/R531 DNP. W17 exclue de la définition montée."
+    }
+  },
+  "uart_w12": {
+    "test": "T-CARTO-ELEC-01-F12",
+    "port": "TELEM1",
+    "etat": "Candidat à confirmer sur lot, aucun peuplement ni raccordement admis",
+    "reseaux_verifies_schema_et_pcb": {
+      "MOD401.3": "RP_TX",
+      "R401.1": "RP_TX",
+      "R401.2": "FC_RX_RF",
+      "J402.2": "FC_RX_RF",
+      "J402.3": "FC_TX_RF",
+      "R402.1": "FC_TX_RF",
+      "R402.2": "RP_RX",
+      "MOD401.4": "RP_RX"
+    },
+    "apres_peuplement_theorique": [
+      "RP_TX → R401 → J402/2 → TELEM1/3 RX",
+      "TELEM1/2 TX → J402/3 → R402 → RP_RX"
+    ],
+    "correspondance_cordon_j402_vers_telem1": {
+      "1": 6,
+      "2": 3,
+      "3": 2
+    },
+    "ancien_appariement_2_2_3_3": "REFUSE : deux sorties ensemble et deux entrées ensemble si les résistances sont montées. Les preuves historiques GO3A/B ne sont pas un ordre de fabrication.",
+    "verification": "Hors tension sur cordon seul, attendre uniquement les trois correspondances et aucune liaison parasite. Les deux résistances sont DNP, les segments radio sont donc ouverts sur la carte."
+  }
+}
