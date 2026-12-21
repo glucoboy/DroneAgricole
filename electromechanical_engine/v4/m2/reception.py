@@ -13,6 +13,7 @@ from . import inputs
 
 
 ROOT = authority.RUNTIME / "r1-bis"
+CAPACITY_ROOT = authority.RUNTIME / "cap01"
 CLOSURE = authority.WORKSPACE / "docs/verification/v3/d0/source_closure.json"
 COVERAGE = {"files": 150, "documents": 137, "xlinks": 375,
             "occurrences": 2772, "visible_solids": 565}
@@ -25,7 +26,8 @@ NATIVE_SCHEMA = "v4.r1-bis-native-protocol/1"
 
 def local(path, *, exists=True):
     resolved = path.resolve(strict=exists)
-    require(resolved.is_relative_to(ROOT) and resolved != ROOT, resolved, "dossier R1 bis attendu")
+    require(any(resolved.is_relative_to(root) and resolved != root for root in (ROOT, CAPACITY_ROOT)),
+            resolved, "dossier R1 bis ou CAP-01 attendu")
     return resolved
 
 
@@ -341,6 +343,8 @@ def assess_proofs(run, args):
 
 def prepare(args):
     output, routing = local(args.run, exists=False), local(args.routing)
+    require(output.is_relative_to(CAPACITY_ROOT) == routing.is_relative_to(CAPACITY_ROOT),
+            output, "réception et recherche de campagnes différentes")
     require(not output.exists(), output, "copie native neuve attendue")
     raw, problem, normalized, files, proofs = assess_proofs(routing, args)
     protocol = {"schema": NATIVE_SCHEMA, "level": 1, "adapter": authority.reference(Path(__file__)),

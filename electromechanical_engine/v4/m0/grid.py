@@ -11,10 +11,18 @@ from .inputs import require, scalar, unique_ids
 
 
 MAX_CENTERS = 1_500_000
+MAX_SEARCH_CENTERS = 3_000_000
 MAX_GRID_BYTES = 256 * 1024**2
 
 
-def build_grid(geometry, resolution_mm, scenarios=None, *, domain_mm=None, center_causes=False):
+def check_capacity(total, output_bytes, *, search=False):
+    limit = MAX_SEARCH_CENTERS if search else MAX_CENTERS
+    require(total <= limit and output_bytes <= MAX_GRID_BYTES,
+            "grid", f"{total} centres et {output_bytes} octets au-delà du budget")
+
+
+def build_grid(geometry, resolution_mm, scenarios=None, *, domain_mm=None, center_causes=False,
+               search=False):
     """Construit les champs dans l'ordre x, y, z, avec les états du voxel entier."""
     resolution = scalar(resolution_mm, "resolution_mm", positive=True)
     if isinstance(scenarios, str):
@@ -32,8 +40,10 @@ def build_grid(geometry, resolution_mm, scenarios=None, *, domain_mm=None, cente
     total = math.prod(shape)
     # 3 champs f32 + bool, puis états centre/volume, cause et deux champs f32 par scénario.
     output_bytes = total * (13 + (11 + int(center_causes)) * len(chosen))
-    require(total <= MAX_CENTERS and output_bytes <= MAX_GRID_BYTES,
-            "grid", f"{total} centres et {output_bytes} octets au-delà du budget")
+    if search:
+        require(len(chosen) == 1 and center_causes and domain_mm is None,
+                "grid", "recherche M1 sur domaine complet, scénario unique avec causes centrales requis")
+    check_capacity(total, output_bytes, search=search)
     axes = {}
     for axis, key in enumerate("xyz"):
         lower = domain[0, axis] + resolution * np.arange(shape[axis], dtype=float)

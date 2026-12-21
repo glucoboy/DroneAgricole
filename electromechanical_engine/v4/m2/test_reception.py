@@ -10,6 +10,17 @@ from . import inputs, reception
 
 
 class Reception(unittest.TestCase):
+    def test_capacity_root_and_cross_campaign_rejection(self):
+        reception.CAPACITY_ROOT.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=reception.CAPACITY_ROOT) as folder:
+            routing = Path(folder)
+            self.assertEqual(reception.local(routing), routing)
+            with self.assertRaisesRegex(ValueError, "campagnes différentes"):
+                reception.prepare(SimpleNamespace(run=reception.ROOT / "unused", routing=routing))
+        for root in (reception.CAPACITY_ROOT, reception.ROOT, authority.RUNTIME / "cap01-other"):
+            with self.assertRaises(ValueError):
+                reception.local(root, exists=False)
+
     def test_service_absent_or_nominal(self):
         no_service = SimpleNamespace(service_boxes=())
         self.assertIsNone(reception.initial_service_target(no_service, "minimize_max_z", 59.4))
