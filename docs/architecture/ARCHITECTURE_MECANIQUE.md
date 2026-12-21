@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-MEC` |
 | Nature | document vivant |
-| Dernière mise à jour | 19 décembre 2026 |
+| Dernière mise à jour | 21 décembre 2026 |
 | Statut | architecture et CAO du cartographe implémentées partiellement ; qualification physique **À valider** |
 
 ## 1. Objet
@@ -31,10 +31,40 @@ et inerties restent inconnus.
 
 | Ordre | Travail sur la configuration active | Preuve attendue avant de passer à la suite |
 |---|---|---|
-| 1. Périmètres | Attribuer les quatre occurrences X650 `Part__Feature212/244/276/308` et décomposer ou attribuer une seule fois Holybro6XOrin entre AVI-CARRIER, FCU et CPU. Rapprocher batterie adaptée, BMS, propulsion précâblée et refroidissement de leurs révisions. | T-CARTO-MASSE-BOM-01. Chaque occurrence est comptée une fois ou exclue avec motif. Réserver les mesures nécessaires quand le périmètre fournisseur est ambigu. |
+| 1. Périmètres | Appliquer les cinq affectations de CARTO-MASS-01 à la prochaine reconstruction du registre. Rapprocher batterie adaptée, BMS, propulsion précâblée et refroidissement de leurs révisions. | T-CARTO-MASSE-BOM-01. Chaque occurrence est comptée une fois ou exclue avec motif. Réserver les mesures nécessaires quand le périmètre fournisseur est ambigu. |
 | 2. Encombrement | Reprendre les 22 intersections positives et deux paires non concluantes sur 216 paires des bras OEM. Séparer emboîtement prévu, erreur de représentation et collision. | Sur copie rouverte, justifier chaque contact, contrôler les rotors et débattements. Toute paire non mesurée reste ouverte, même si F35 passe. |
 | 3. Montage | Après [accord électrique](ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec), poser terminaisons, appuis et réserves de service. Comparer un tracé manuel et le candidat V4 sur les mêmes obstacles. | Contrôler cintrage, course, accès au démontage et voisinage après réouverture. Reporter longueur de coupe, gaines et connecteurs dans la BOM. Un axe CAO seul ne fixe pas la coupe. |
 | 4. Bilan | Recalculer sur la même définition le registre, les positions et les incertitudes. | Revue [DOC-VAL §14](../VALIDATION_QUALIFICATION.md#recentrage). Si la marge dépend d’une inconnue, isoler la donnée à mesurer. Si elle est insuffisante, alléger ou réexaminer le porteur avant toute optimisation de vol. |
+
+**CARTO-MASS-01 — contrôle implémenté, bilan à valider.** Le
+[contrôle T-CARTO-MASSE-BOM-01](../../hardware/mecanique/cartographe/verification/carto_mass_01.json)
+rapproche les 95 lignes embarquées de la nomenclature et du registre.
+Aux 507 occurrences déjà rattachées s’ajoutent cinq affectations de
+périmètre, sans identifiant répété. Le registre historique conserve son
+état initial. Aucune masse supplémentaire n’est admise par ce seul contrôle.
+
+- Les feuilles X650 `Part__Feature212/244/276/308` relèvent du périmètre de
+  pesée **MEC-OEM-BRAS**. Chacune partage 53,211 de ses 53,323 mm³ avec le
+  demi-support moteur inférieur et reste à 0,137 mm du diffuseur. Ajouter
+  leur volume brut compterait deux fois presque toute cette matière.
+  Leur fonction et leur matériau restent à confirmer.
+- **AVI-CARRIER** porte l’unique occurrence géométrique `Holybro6XOrin`.
+  Le natif présente 297 paires de solides de même volume, centre et boîte
+  dans la série contrôlée. Trois intersections confirment une superposition
+  complète sur l’échantillon. Compter une porteuse de 85 g, un module
+  AVI-CPU de 28 g et un module AVI-FCU de masse encore inconnue. Une
+  pesée de l’ensemble remplace les contributions qu’elle couvre.
+- Sur les quatre fixations homologues, le calcul d’intersection dépend de
+  la tolérance. La distance minimale est nulle. À 0,0001 mm de tolérance
+  additionnelle, les quatre volumes communs sont nuls. La paire 218/222
+  échoue aussi au rejeu nominal, en plus de 250/254 et 282/286. Garder ces
+  interfaces ouvertes pour le contrôle des filetages et du montage.
+
+Le champ `postes_a_fermer` de la preuve précise les données attendues pour
+chacune des 70 lignes. Prioriser la pesée du pack adapté, du BMS et des
+quatre groupes de propulsion précâblés. Déduire les portions de faisceaux
+déjà comptées et remplacer les 600 g de corps moteurs si ces groupes sont
+pesés complets. Vérifier les cinq inclusions encore incertaines avant somme.
 
 **Traitement — Planifié (§9).** Avant de choisir le châssis, fixer avec
 l’usage la hauteur à couvrir, le profil de pente, le débit et la durée utile.
@@ -2930,6 +2960,7 @@ présentée comme référence.
 
 ## Journal de modifications
 
+- **21 décembre 2026** — CARTO-MASS-01, affectation des cinq occurrences et contrôle des doubles comptes.
 - **19 décembre 2026** — Ordre de résolution des écarts de masse et de montage, cas de charge du traitement.
 - **2 décembre 2026** — Jonction AIRY et interférences P75 remesurées sur les variantes de routage privées. [Validation](../VALIDATION_QUALIFICATION.md#cartographe-v3-airy)
 

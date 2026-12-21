@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "mission": "CARTO-MASS-01",
+  "date": "2026-12-21",
+  "test": "T-CARTO-MASSE-BOM-01",
+  "configuration": "Prototype cartographe sans dock",
+  "statut": "À valider",
+  "lot_clos": false,
+  "portee": "Affectation de périmètre sur les occurrences portées au registre. Le registre historique, la CAO et les valeurs de masse restent inchangés. La présence matérielle et la couverture de la totalité du réel restent à contrôler.",
+  "sources_sha256": {
+    "simulation/gazebo/models/cartographe/geometry/mass_ledger.json": "20d00be03ee88c5d66f79815b74120124135f440840a09f88f79e4ba663518e3",
+    "hardware/mecanique/cartographe/nomenclature_prototype.json": "0bf86e530b6f104d587c03344336a851d4f50e09dbab4fe76216e36b23d131b0",
+    "hardware/mecanique/cartographe/pieces/commerce/EQ_Holybro11072_Prototype.FCStd": "7ec3bc5046d2ec5f2d468f5ceb5c1326711bad1fe92c8255f9edf5806ff7b032",
+    "hardware/mecanique/cartographe/pieces/commerce/EQ_Chassis_X650.FCStd": "1e88f157939f7c3ede7ac39751d8ec33949a2dffda32246963c6fb113baa0909",
+    "hardware/mecanique/cartographe/verification/orch_cao_masse_structure.json": "d60245cfefca106116b678970a41fffd761754eeec1db88e3b28b17cfb53b33b",
+    "hardware/mecanique/cartographe/verification/orch_verifier_interferences_oem.json": "23c7261555b1ff642c6eb97b07c7a699ba9506d8bccb23075f391c236212a344"
+  },
+  "controles": {
+    "bom": 134,
+    "embarques": 95,
+    "correspondance_id_quantite_contribution_inclusion_completude": 95,
+    "occurrences_initiales_attribuees": 507,
+    "occurrences_avec_perimetre_apres": 512,
+    "doublons_id_occurrence": 0,
+    "inclusions_sans_contribution_additive": 7,
+    "inclusions_a_confirmer": 5,
+    "postes_inconnus": 59,
+    "postes_partiels": 11,
+    "sous_total_recalcule_g": 2892.663691547097,
+    "masse_totale_g": null,
+    "centre_gravite_mm": null,
+    "inerties_kg_m2": null
+  },
+  "regles": [
+    "Pour chaque ligne embarquée, joindre par id unique et comparer quantité, contribution, inclusion et état complet. Somme des contributions connues une fois par ligne, sans multiplier de nouveau par la quantité. Une valeur absente reste inconnue.",
+    "Un identifiant occurrence unique par physical_content ou affectation ci-dessous. Vérifier que chaque inclusion pointe vers une ligne embarquée racine et ne reçoit aucune contribution. Refaire la partition si une inclusion est démentie.",
+    "À la réception d’une masse de lot, remplacer les contributions du périmètre couvert. Rapprocher séparément les ajouts et retraits identifiés. Ne jamais additionner une mesure de lot à sa décomposition."
+  ],
+  "affectations": [
+    {
+      "occurrence": "sous_assemblages/SA01_Prototype_Structure.FCStd#OEM_X650_ZHEDIE_JIBI_2024_ASM/Part__Feature212",
+      "responsable_perimetre": "MEC-OEM-BRAS",
+      "ajout_masse_autorise": false,
+      "masse_propre_g": null
+    },
+    {
+      "occurrence": "sous_assemblages/SA01_Prototype_Structure.FCStd#OEM_X650_ZHEDIE_JIBI_2024_ASM001/Part__Feature244",
+      "responsable_perimetre": "MEC-OEM-BRAS",
+      "ajout_masse_autorise": false,
+      "masse_propre_g": null
+    },
+    {
+      "occurrence": "sous_assemblages/SA01_Prototype_Structure.FCStd#OEM_X650_ZHEDIE_JIBI_2024_ASM002/Part__Feature276",
+      "responsable_perimetre": "MEC-OEM-BRAS",
+      "ajout_masse_autorise": false,
+      "masse_propre_g": null
+    },
+    {
+      "occurrence": "sous_assemblages/SA01_Prototype_Structure.FCStd#OEM_X650_ZHEDIE_JIBI_2024_ASM003/Part__Feature308",
+      "responsable_perimetre": "MEC-OEM-BRAS",
+      "ajout_masse_autorise": false,
+      "masse_propre_g": null
+    },
+    {
+      "occurrence": "sous_assemblages/SA05_Prototype_Avionique.FCStd#Holybro6XOrin",
+      "responsable_perimetre": "AVI-CARRIER",
+      "ajout_masse_autorise": false,
+      "masse_propre_g": null
+    }
+  ],
+  "decisions": {
+    "MEC-OEM-BRAS": "Périmètre du bras, y compris les quatre feuilles non identifiées. Déjà en recouvrement quasi total avec le demi-support bas. Aucune hypothèse de matériau ou d’appartenance à KIT-LED. Peser le bras nu avec sa visserie propre, hors moteurs, ESC, LED et cordons. Identifier les éventuels inserts avant tout calcul séparé.",
+    "AVI-CARRIER": "Référent unique du composé graphique. Pas de masse tirée du composé. Une seule porteuse 85 g, un seul AVI-CPU 28 g, un seul AVI-FCU de masse inconnue. Refroidisseur et SSD séparés. Une pesée groupée remplace le périmètre couvert, y compris les 113 g documentés."
+  },
+  "protocole_cao": [
+    "FreeCAD 1.1.3, copies binaires des deux natifs. X650, formes Part__Feature en placement global de orch_cao_masse_structure.mapping_oem.feuilles, centres contrôlés à 1e-5 mm. Volumes Shape.common et distance minimale distToShape.",
+    "Holybro, Ensemble.Shape.Solids en base zéro. Pour chaque paire i et i+310, comparer volume, centre et six bornes de boîte à 1e-5 dans leurs unités mm³ ou mm. Les coïncidences sont des indices. Trois intersections BRep contrôlées directement.",
+    "Quatre paires de fixation comparables. common(a,b) à tolérance additionnelle de 1e-7 à 1e-3 mm puis contrôle sans tolérance, direct, inverse et différences par coupe. Colonnes par essai : mode, validité ou null, volume commun en mm³ ou erreur. Pour les coupes, différence de volumes, sensible aux erreurs numériques. Une forme nulle reste indéterminée."
+  ],
+  "holybro": {
+    "solides": 2059,
+    "doublons_potentiels": 297,
+    "premiere_paire": [
+      1430,
+      1740
+    ],
+    "derniere_paire": [
+      1726,
+      2036
+    ],
+    "echantillon": [
+      {
+        "indices_base_zero": [
+          1437,
+          1747
+        ],
+        "volume_mm3": 335.86867996505873,
+        "intersection_mm3": 335.86867996505873
+      },
+      {
+        "indices_base_zero": [
+          1462,
+          1772
+        ],
+        "volume_mm3": 3677.9948280658964,
+        "intersection_mm3": 3677.9948280658964
+      },
+      {
+        "indices_base_zero": [
+          1464,
+          1774
+        ],
+        "volume_mm3": 2090.050455184027,
+        "intersection_mm3": 2090.050455184027
+      }
+    ]
+  },
+  "x650": [
+    {
+      "feuille": 212,
+      "volume_mm3": 53.323279920526325,
+      "support_bas": 182,
+      "commun_support_mm3": 53.21069543234035,
+      "tube": 181,
+      "commun_tube_mm3": 0.07922612131642998,
+      "diffuseur": 185,
+      "distance_diffuseur_mm": 0.1374921777190013
+    },
+    {
+      "feuille": 244,
+      "volume_mm3": 53.323279920526296,
+      "support_bas": 214,
+      "commun_support_mm3": 53.21069543234109,
+      "tube": 213,
+      "commun_tube_mm3": 0.07922612131640122,
+      "diffuseur": 217,
+      "distance_diffuseur_mm": 0.13749217771908193
+    },
+    {
+      "feuille": 276,
+      "volume_mm3": 53.323279920526325,
+      "support_bas": 246,
+      "commun_support_mm3": 53.21069543233938,
+      "tube": 245,
+      "commun_tube_mm3": 0.07922612131632445,
+      "diffuseur": 249,
+      "distance_diffuseur_mm": 0.13749217771892117
+    },
+    {
+      "feuille": 308,
+      "volume_mm3": 53.32327992052632,
+      "support_bas": 278,
+      "commun_support_mm3": 53.21069543233923,
+      "tube": 277,
+      "commun_tube_mm3": 0.07922612131631014,
+      "diffuseur": 281,
+      "distance_diffuseur_mm": 0.13749217771900155
+    }
+  ],
+  "fixations": [
+    {
+      "indices": [
+        186,
+        190
+      ],
+      "distance_mm": 0.0,
+      "volumes": [
+        [
+          "tol_1e-07",
+          true,
+          0.0
+        ],
+        [
+          "tol_1e-06",
+          true,
+          0.0
+        ],
+        [
+          "tol_1e-05",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_0.0001",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.001",
+          true,
+          0.0
+        ],
+        [
+          "inverse",
+          true,
+          0.0
+        ],
+        [
+          "normal",
+          true,
+          0.0
+        ],
+        [
+          "tol_1e-6",
+          true,
+          0.0
+        ],
+        [
+          "coupe",
+          true,
+          -0.02126479364142142
+        ],
+        [
+          "inverse_coupe",
+          true,
+          0.00029874242900973513
+        ]
+      ]
+    },
+    {
+      "indices": [
+        218,
+        222
+      ],
+      "distance_mm": 0.0,
+      "volumes": [
+        [
+          "tol_1e-07",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-06",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-05",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_0.0001",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.001",
+          true,
+          0.0
+        ],
+        [
+          "inverse",
+          null,
+          "Null shape"
+        ],
+        [
+          "normal",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-6",
+          null,
+          "Null shape"
+        ],
+        [
+          "coupe",
+          null,
+          "Null shape"
+        ],
+        [
+          "inverse_coupe",
+          null,
+          "Null shape"
+        ]
+      ]
+    },
+    {
+      "indices": [
+        250,
+        254
+      ],
+      "distance_mm": 0.0,
+      "volumes": [
+        [
+          "tol_1e-07",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-06",
+          true,
+          0.0
+        ],
+        [
+          "tol_1e-05",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.0001",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.001",
+          true,
+          0.0
+        ],
+        [
+          "inverse",
+          null,
+          "Null shape"
+        ],
+        [
+          "normal",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-6",
+          true,
+          0.0
+        ],
+        [
+          "coupe",
+          null,
+          "Null shape"
+        ],
+        [
+          "inverse_coupe",
+          null,
+          "Null shape"
+        ]
+      ]
+    },
+    {
+      "indices": [
+        282,
+        286
+      ],
+      "distance_mm": 0.0,
+      "volumes": [
+        [
+          "tol_1e-07",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-06",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-05",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.0001",
+          true,
+          0.0
+        ],
+        [
+          "tol_0.001",
+          true,
+          0.0
+        ],
+        [
+          "inverse",
+          null,
+          "Null shape"
+        ],
+        [
+          "normal",
+          null,
+          "Null shape"
+        ],
+        [
+          "tol_1e-6",
+          null,
+          "Null shape"
+        ],
+        [
+          "coupe",
+          null,
+          "Null shape"
+        ],
+        [
+          "inverse_coupe",
+          null,
+          "Null shape"
+        ]
+      ]
+    }
+  ],
+  "interpretation": "Les quatre fixations sont au contact. À 0,0001 et 0,001 mm de tolérance additionnelle les volumes communs sont nuls. Les refus nominaux, y compris 218/222 sur ce rejeu, interdisent de conclure à un jeu garanti. Les autres paires de la campagne historique ne sont pas toutes rejouées.",
+  "postes_a_fermer": [
+    {
+      "id": "MEC-OEM-PLATEAUX",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Holybro X650 V2 : Top Plate + Bottom Plate + Upper Mounting Board + Battery Mounting Board",
+      "contribution_partielle_g": 227.5104568903953,
+      "a_obtenir": "Confirmer densité et stratification OEM et masse réelle des quatre plateaux ; estimation de leur contenu géométrique seulement."
+    },
+    {
+      "id": "MEC-OEM-BRAS",
+      "quantite": 4,
+      "unite": "jeu",
+      "reference": "Holybro X650 V2 Carbon Fiber Tube ARM Ø20 + Aluminum ARM Connector Kit + Aluminum Motor Base",
+      "contribution_partielle_g": 286.31143696775587,
+      "a_obtenir": "Peser les quatre bras avec inserts et visserie propre, sans moteurs, ESC, LED ni cordons. Identifier les quatre feuilles et les bagues avant toute décomposition."
+    },
+    {
+      "id": "MEC-OEM-TRAIN",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Holybro 510248, Carbon Fiber Landing Gear with Plastic Connectors, deux jambes",
+      "contribution_partielle_g": 74.60667978452061,
+      "a_obtenir": "Confirmer densité, stratification, révision et masse des composants OEM retenus ; compléter les raccords et fixations non couverts."
+    },
+    {
+      "id": "MEC-OEM-COLONNES",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "HUAZHU-LV-M3-50",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette des quatre colonnes ou plans complets avec filetage et matière."
+    },
+    {
+      "id": "MEC-OEM-FIXATIONS",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Holybro X650 V2, lot de quincaillerie OEM résiduelle selon guide V1.1",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Inventaire puis pesée des seules fixations conservées hors bras et sous-ensembles déjà comptés."
+    },
+    {
+      "id": "MEC-MOTEUR",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "MN4014 KV330",
+      "contribution_partielle_g": 600,
+      "a_obtenir": "Peser séparément les quatre moteurs précâblés avec prises MR30. Remplacer les 600 g de corps et exclure les segments OEM de F03."
+    },
+    {
+      "id": "MEC-ESC",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "Tekko32 F4 45A",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser les quatre 31230 avec gaines et faisceaux intégrés. Exclure les tronçons déjà couverts des postes F02, F03 et F04."
+    },
+    {
+      "id": "MEC-HELICE-CW",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "1555 CW",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser les deux pales CW montées du lot 520095, hors rechanges et fixations."
+    },
+    {
+      "id": "MEC-HELICE-CCW",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "1555 CCW",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser les deux pales CCW montées du lot 520095, hors rechanges et fixations."
+    },
+    {
+      "id": "MEC-FIXATION-HELICES",
+      "quantite": 4,
+      "unite": "jeu",
+      "reference": "Ensemble adaptateur/moyeu/écrou OEM X650 pour MN4014 KV330 et Gemfan 1555",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Confirmer les adaptateurs et la visserie par moteur. Peser les seules fixations hors masses moteurs et hélices."
+    },
+    {
+      "id": "MEC-BATTERIE-SANGLES",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "Sangles boucle autoagrippante X650 OEM ; spécification d'acceptation 20 mm de large et 400 mm utiles",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Référence exacte et masse nette par sangle avec boucle, ou mesure existante ; pas remplacement par autre modèle."
+    },
+    {
+      "id": "MEC-BATTERIE-PADS",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "Holybro X650 V2 Battery Pad OEM",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN et masse nette avec adhésif installé, ou grade/porosité/épaisseur et géométrie documentés."
+    },
+    {
+      "id": "MEC-AIRY-PIGES",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "ISO 8734, goupille cylindrique acier trempé Ø3 m6 ×6 mm",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette fabricant ou nuance/densité et plan complet des extrémités/chanfreins. ; Masse nette nominale de la pige exacte ou matière/nuance et plan des extrémités pour calcul justifié. Masse reste null."
+    },
+    {
+      "id": "MEC-REFROIDISSEMENT-JETSON",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Orin-FAN-PWM, SKU 24076",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette du kit Waveshare 24076 réellement installé avec inventaire des fixations et du cordon F20."
+    },
+    {
+      "id": "MEC-SUPPORTS-ENERGIE",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "PROJ-SUP-ENERGIE : P64 G10 188×176×2,8 mm, quatre cales P74 et plateforme BMS G10 170×96×2 mm",
+      "contribution_partielle_g": 252.57206475218254,
+      "a_obtenir": "Définir les fixations réellement montées du BMS, PDB, UART et fusible CA01, avec références, quantités et masses. Les fixations PM08 sont désormais incluses ; le berceau QS8 conserve une interface à documenter. ; Filets, empreintes, congés et chanfreins exacts restent non représentés ; masse fournisseur indépendante de ces cylindres simplifiés. Tolérances et tenue physique À valider."
+    },
+    {
+      "id": "MEC-SUPPORT-GNSS",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "PROJ-P69 : support GNSS G10 et ancrages M2 existants",
+      "contribution_partielle_g": 31.06890769049948,
+      "a_obtenir": "Définir la liaison du module GNSS 12037 à P69 : pièces, quantités et masses ou inclusion fabricant. Ne pas confondre cette liaison avec les deux M2×12 de la patte. ; Filets, empreintes, congés et chanfreins exacts restent non représentés ; masse fournisseur indépendante de ces cylindres simplifiés. Tolérances et tenue physique À valider."
+    },
+    {
+      "id": "MEC-SUPPORTS-SECURITE",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "PROJ-P71 : support USL G10 et ancrages M2 existants",
+      "contribution_partielle_g": 15.624489167555055,
+      "a_obtenir": "Définir la fixation du module USL à P71, avec références, quantités et masses ; interface du module non documentée. ; Filets, empreintes, congés et chanfreins exacts restent non représentés ; masse fournisseur indépendante de ces cylindres simplifiés. Tolérances et tenue physique À valider."
+    },
+    {
+      "id": "MEC-FREINAGE",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Henkel LOCTITE 222, IDH 267358, flacon 10 ml pour atelier",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Volume/masse de chaque dépôt et nombre de filetages/conditions polymérisation ; ou mesure existante du dépôt installé."
+    },
+    {
+      "id": "ELEC-BAT",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "TAA200006S5X9S",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser le pack après retrait XT90-S. Inventorier cordons et prise équilibrage conservés. Exclure la paire QS8-S comptée séparément."
+    },
+    {
+      "id": "ELEC-BMS",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "JBD-SP22S003 Li-ion A01 100A",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser le SP22S003 100 A avec boîtier, dissipateur et Bluetooth. Isoler les NTC et faisceaux inclus pour éviter le double compte."
+    },
+    {
+      "id": "ELEC-NTC",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "JBD A01 : ensemble double NTC 10 kΩ B3950 ±1 %, 250 mm, HY2.0-4P",
+      "contribution_partielle_g": null,
+      "inclusion_a_verifier": "ELEC-BMS",
+      "a_obtenir": "Confirmer si le périmètre pesé du BMS inclut les deux NTC avec leurs fils. Sinon les peser séparément."
+    },
+    {
+      "id": "ELEC-PM08",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "PM08-CAN, SKU 15029 Tinned Wires candidat",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser le module avec longueurs OEM conservées. Si les quatre fils 15029 restent entiers, vérifier le périmètre des 185 g et exclure ces tronçons de F05/F38."
+    },
+    {
+      "id": "ELEC-PDB",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "18138",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette du 18138 assemblé avec six XT90, deux XT30 et borniers. Exclure câbles amovibles et emballage."
+    },
+    {
+      "id": "ELEC-ISO",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "USB TO RS232/485/TTL, SKU 15817",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Document Waveshare indiquant pourSKU15817 et sa révision : masse nette du convertisseur avec boîtier/borniers, masse nette du cordon USB A/B~1,2m et masse nette de l'ensemble exactement conservé, avec exclusion explicite de l'emballage et liste d'accessoires inclus. À défaut, pesées de ces périmètres identifiés lors d'une mission matérielle autorisée."
+    },
+    {
+      "id": "ELEC-PROTECTION-AMONT",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Littelfuse 0498080.TXN 80 A / 32 VDC + 04980900ZXT avec capot",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette du fusible et du porte-fusible complet capot+écrous/rondellesM5, et contenu réellement conservé."
+    },
+    {
+      "id": "ELEC-PROTECTION-W08",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Littelfuse ATOF 0287015.L 15 A / 32 VDC + FHAC0001LXN 16 AWG",
+      "contribution_partielle_g": 1.4,
+      "a_obtenir": "FilsOEM intégraux pour appliquer conditionnellement18,623g ; sinon longueurs coupées, masse linéique16AWGGXL et masse corps+contacts+capot."
+    },
+    {
+      "id": "ELEC-F01",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "AWG8 OEM ; bornes B−/C− du lot JBD à relever",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/masselinéique nette, longueurs de chaque conducteur avec engagements, bornes/contacts/protections."
+    },
+    {
+      "id": "ELEC-F37",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "F37-PROT : paire 8 AWG silicone, QS8-S B9310 côté pack",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN et masse linéique du fil, longueurs par conducteur avec engagements, soudure et protections. Aucun demi-QS8 ajouté."
+    },
+    {
+      "id": "ELEC-F38",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "F38-PROT : fils 8 AWG OEM PM08 IN + demi-QS8-S B9310 côté drone",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Périmètre185gSKU15029TinnedWires et coupes éventuelles ; inclusionF38→ELEC-PM08 conditionnelle. ; Longueurs et diamètre extérieur des fils15029, masse ensemble si variante diffère ; réconcilier fils OEM conservés, coupes, extensions et terminaisons ajoutées."
+    },
+    {
+      "id": "ELEC-F05",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "F05-PROT : fils OEM PM08 OUT + deux cosses cuivre étamé 8 AWG / vis PDB",
+      "contribution_partielle_g": null,
+      "a_obtenir": "PérimètrePM08 etlongueurs conservées ; MPN/trou/masse nette des deuxcosses8AWGcuivreétamé et isolants. ; Longueurs et diamètre extérieur des fils15029, masse ensemble si variante diffère ; réconcilier fils OEM conservés, coupes, extensions et terminaisons ajoutées."
+    },
+    {
+      "id": "ELEC-F02",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "XT90 ↔ XT30, genres/MPN à confirmer",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Deux extrémités libres+contacts et fil par liaison ; exclure embasesPDB/ESCdéjàcomptées."
+    },
+    {
+      "id": "ELEC-F03",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "Trois phases par moteur, prises OEM à identifier",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Par moteur :3longueurs, MPN/massefil+prises et seulesprolongations ajoutées hors massesOEM."
+    },
+    {
+      "id": "ELEC-F04",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "Signal et retour ; prises/protocole à confirmer",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Nombre exact de conducteurs, massesprises/fil/longueurs ; exclure portionOEMdéjàdansESC."
+    },
+    {
+      "id": "ELEC-F06",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "Molex CLIK-Mate 2mm 6p PM → POWER1 6p porteuse",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN exacts des deux extrémités, contacts chargés, fil/longueurs et inclusionPM08 ; ne pas substituer candidat pour connaître masse."
+    },
+    {
+      "id": "ELEC-F32",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "Molex CLIK-Mate 2mm 6p PM → POWER2 6p porteuse",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPNdes deuxprises libres, contacts, fil/longueurs etinclusionOEMPM08."
+    },
+    {
+      "id": "ELEC-F31",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CAN1 H2/L3/GND4 ; pin1 +5V OUT NC",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN des deux boîtiers,3contacts chargés dechaquecôté, fil/longueur/torsade/écran ; pas4fils automatiques."
+    },
+    {
+      "id": "ELEC-F08",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "XT30 PDB ; CA01 J103 XT30PW-M30.G.Y / fiche candidate XT30U-F.G.Y",
+      "contribution_partielle_g": null,
+      "a_obtenir": "ConnecteurPDB/ficheXT30U-F exacts, contacts et fil16AWG réel ; exclureJ103 etW08 déjà comptés."
+    },
+    {
+      "id": "ELEC-F09",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01 J104 XT30PW-F30.G.Y / XT30U-M.G.Y candidat → XT30 Jetson",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Deux connecteurslibres exacts, fil/longueurs/masses ; exclureembaseJ104."
+    },
+    {
+      "id": "ELEC-F-AIRY",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "Aviation OEM ; CA01 J201 VH2 / J504 GH4 ; Ethernet Jetson",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MasseOEM/MPN et branchesconservées ; sinon décompositionVH2/GH4/Ethernet, fils et inclusionsAiry."
+    },
+    {
+      "id": "ELEC-F12",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01 J402 GHR-03V-S / SSHL-002T-P0.2 → TELEM 6p",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masses boîtierslibres/contacts chargés, MPNTELEM, nombres etlongueursfils ; exclureembasesPCB."
+    },
+    {
+      "id": "ELEC-F13",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "Coaxiaux U.FL intégrés aux deux antennes RadioMaster T 65 mm",
+      "contribution_partielle_g": null,
+      "inclusion_a_verifier": "RF-ANT",
+      "a_obtenir": "Correspondance constructeur du MPN d’antenne effectivement inclus dans RP4TD retenu, ou masse propre du modèle OEM ; ne pas remplacer l’antenne pour faciliter son poids."
+    },
+    {
+      "id": "ELEC-F16",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "USBFireWire RR-ASMUK-20GRHF, Micro-B coudé Up à vis / Type A droit, 508 mm",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette fabricant ducordon508mm complet avecvisMicroB ; sinon câbleexact/masselinéique et prises/surmoulages/vis."
+    },
+    {
+      "id": "ELEC-F-M8",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "1522341 SAC-6P-M8MR/1,5-PUR SH, M8 mâle coudé A 6p blindé vers fils libres",
+      "contribution_partielle_g": 10.093831559644668,
+      "a_obtenir": "Longueur matérielle, dénudage/engagements ; masseM8surmoulé etprisePH finale.63,7gapplicable seulement1,5mcomplet, jamais additionnéausegment."
+    },
+    {
+      "id": "ELEC-F20",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "Cordon quatre positions inclus Waveshare 24076 ; adaptation F20-PROT conditionnelle",
+      "contribution_partielle_g": null,
+      "inclusion_a_verifier": "MEC-REFROIDISSEMENT-JETSON",
+      "a_obtenir": "Obtenir la masse nette du kit 24076 avec contenu précis et pièces conservées, ou les masses séparées du cordon et des accessoires ; identifier le connecteur réel et le segment terminal."
+    },
+    {
+      "id": "ELEC-F21",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "DroneCAN 4 fils +5V/GND/CANH/CANL, prises OEM à confirmer",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/massecordonOEM oudécomposition boîtiers/contacts/4fils/longueurs ; inclusionexactesi sourceGNSSlecouvre."
+    },
+    {
+      "id": "ELEC-F24A",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01 J505 GH2 → GPIO GH6 pin2 GPIO07 / pin6 GND",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN boîtierslibres et2contacts par côté, fil/longueurs ; pas6fils automatiques."
+    },
+    {
+      "id": "ELEC-F24B",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01 J506 GH2 → Debug SH6 pin3 RXD / pin6 GND",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/massesGH2/SH6 etcontacts,2fils/longueurs ; pasremplacementSHparGH."
+    },
+    {
+      "id": "ELEC-F24C",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CSI FFC22 pin22 VDD3.3 / pin1 GND via extracteur → J509 GH2",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Référence/longueurFFC, extracteurréelPCB/connecteurs, masses et2fils ; distributionphysique du sous-ensemble."
+    },
+    {
+      "id": "ELEC-F25",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "F25-PROT : adaptateur GPS1 Holybro GH10 vers module CUAV USL",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/contactschargés/fils parsignal etlongueurs ; inclusionOEMUSL àréconcilier."
+    },
+    {
+      "id": "ELEC-F33",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "FMU PWM OUT GH10 pin2 CH1 / pin10 GND → J507 GH2",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN GH10/GH2etcontacts,2longueurs/fil/protections ;embasesPCBexclues."
+    },
+    {
+      "id": "ELEC-F35",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "J508 GH2 → AD&IO GH8 pin2 FMU_CAP1 / pin8 GND",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN, contacts chargés,2longueurs matérielles etmassefil."
+    },
+    {
+      "id": "ELEC-F36",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "G4 GH6 pins3 TX/GPRMC,5 PPS,6 GND → CA01 J503",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Deux boîtierslibres/3contacts parcôté, fil/longueurs ;J503déjàCA01."
+    },
+    {
+      "id": "ELEC-F40",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "JBD HY2.0-4P candidat → côté TTL isolé Waveshare",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/contacts réellementchargés etterminaisons, fils/longueurs/protections/écran."
+    },
+    {
+      "id": "ELEC-F41",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "USB 2 Type A / Type B inclus Waveshare 15817, environ 1,2 m",
+      "contribution_partielle_g": null,
+      "inclusion_a_verifier": "ELEC-ISO",
+      "a_obtenir": "Obtenir la masse nette du cordon exact ou de l’ensemble isolateur avec cordon conservé. Le périmètre net des 228,6 g commerciaux est ambigu ; aucune assimilation à un poids net ou de colis."
+    },
+    {
+      "id": "ELEC-F-BALANCE",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "JST-XHR-7P OEM → prises BMS selon notice A01",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPNprises/contacts,7longueursfil/masselinéique etinclusionspack/BMS."
+    },
+    {
+      "id": "ELEC-F-LED",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "F-LED-PROT : faisceau OEM des quatre WS2812 X650",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse cordonOEM ouchaque tronçon/connecteur ;cartesLEDexcluessi comptéesailleurs."
+    },
+    {
+      "id": "ELEC-TERMINAISONS",
+      "quantite": 1,
+      "unite": "lot_detaille",
+      "reference": "TERM-PROT : terminaisons détaillées F01/F37/F38/F05, cosses 8 AWG",
+      "contribution_partielle_g": null,
+      "a_obtenir": "MPN/masses6terminaisons horsQS8 ;rattacher auxfilspropriétaires, solder/sertissage/isolants unefois."
+    },
+    {
+      "id": "ELEC-GAINES",
+      "quantite": 1,
+      "unite": "lot_detaille",
+      "reference": "GAINES-PROT : thermo adhésive 3:1 Ø12/4 et Ø6/2 mm ; tresse PET Ø6/12 mm",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Référencesetmasselinéique documentées, longueursréellementinstallées, adhésifinclus ;rétraction necrée pasmatière."
+    },
+    {
+      "id": "ELEC-PASSEFILS",
+      "quantite": 1,
+      "unite": "lot_detaille",
+      "reference": "PASSEFILS-PROT : P72/P73/P75/P77/P78, 4 P79 et 8 P80, visserie et protections d’arête",
+      "contribution_partielle_g": 226.66299833377772,
+      "a_obtenir": "Obtenir référence, section, masse linéique, nombre et longueurs de coupe des protections EPDM. Ne pas recompter P76, les colliers ni les vis partagées. ; Plan3D exact des têtes Fabory, congés/rive, tolérances et confirmation de la portée mécanique réelle. Voir verification/orch_reprise_vis_fraisees_application.json."
+    },
+    {
+      "id": "ELEC-CAPOTS",
+      "quantite": 5,
+      "unite": "piece",
+      "reference": "CAPOTS-PROT : quatre protections BMS/PDB et un bouchon QS8 source lié",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Plansprécis, matièrecandidate/processus etattachesréelles, interfacesbornes/jeu ;P76berceaupasun capot."
+    },
+    {
+      "id": "ELEC-COLLIERS",
+      "quantite": 1,
+      "unite": "lot_detaille",
+      "reference": "HellermannTyton 111-05012 T50R-PA612-BK + 111-01960 T18R-PA66W-BK",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse netteT50Rexact etlongueursqueues conservées/rejetées, masseinstallée ;pasdensitéPA612génériquesubstituéeaucomposéfabricant."
+    },
+    {
+      "id": "AVI-FCU",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "Pixhawk 6X",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Révision/montage antivibratoire explicitement retenu dans la définition et correspondance avec le modèle CAO. Une fois fixé, utiliser la valeur primaire correspondante sans exiger un matériel reçu."
+    },
+    {
+      "id": "AVI-SSD",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "MZ-V9S1T0BW",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser le SSD seul sans dissipateur ajouté. Contrôler la borne fabricant de 9 g."
+    },
+    {
+      "id": "AVI-SD",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "Kingston SDCE/32GB",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette de la carte seule, sans adaptateurSD ni emballage, ou pesée adaptée."
+    },
+    {
+      "id": "AVI-SAFE",
+      "quantite": 1,
+      "unite": "jeu",
+      "reference": "CUAV C-RTK USL Expansion Module, candidat",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Masse nette d’un module USL exact et périmètre de ses câbles ; clarification de varianteV5+ et du conditionnement ; sinon pesée module/câbles séparés."
+    },
+    {
+      "id": "AVI-CA01",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01_Avionique",
+      "contribution_partielle_g": 1.4,
+      "a_obtenir": "Peser la carte peuplée avec RP4TD, hors antennes. Sinon rapprocher CSV et nomenclature puis compléter références, empilage, finitions et soudures."
+    },
+    {
+      "id": "AVI-PCB",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "CA01_Avionique PCB",
+      "contribution_partielle_g": null,
+      "inclusion_a_verifier": "AVI-CA01",
+      "a_obtenir": "Vérifier que la masse de CA01 comprend le circuit nu. Sinon relever empilage, cuivre, finitions et profil détouré."
+    },
+    {
+      "id": "RF-ANT",
+      "quantite": 2,
+      "unite": "piece",
+      "reference": "RadioMaster antennes T 2,4 GHz U.FL 65 mm livrées avec RP4TD",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Correspondance constructeur du MPN d’antenne effectivement inclus dans RP4TD retenu, ou masse propre du modèle OEM ; ne pas remplacer l’antenne pour faciliter son poids."
+    },
+    {
+      "id": "SEN-CAMERA",
+      "quantite": 1,
+      "unite": "piece",
+      "reference": "a2A4096-30ucBAS",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser la caméra seule hors objectif et vis. Conserver la borne fabricant stricte de 85 g comme contrôle."
+    },
+    {
+      "id": "KIT-LED",
+      "quantite": 4,
+      "unite": "piece",
+      "reference": "WS2812",
+      "contribution_partielle_g": null,
+      "a_obtenir": "Peser les quatre modules avec diffuseur, sans les cordons F-LED ni les quatre feuilles du périmètre bras."
+    }
+  ]
+}
