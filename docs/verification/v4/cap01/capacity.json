@@ -252,8 +252,153 @@
           "sha256": "30b52d2ede7542a8153b172838b66da2da5f1462fdd4f8f1d1d069d3ec72676a",
           "bytes": 8883
         },
-        "status": "RUNNING",
-        "phases": []
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/baseline.json",
+              "sha256": "87d7854b5e533376026c246ca367af5590390da452b30bdfef3542a09fe5a5ec",
+              "bytes": 1318382
+            },
+            "pid": 12188,
+            "elapsed_s": 73.45802630006801,
+            "peak_working_set_bytes": 1534644224,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/build.json",
+              "sha256": "92670d76dc442f580cafe577da738ddec654c5892611385a1d515ffb6535aed7",
+              "bytes": 23749
+            },
+            "pid": 34808,
+            "elapsed_s": 31.568787700030953,
+            "peak_working_set_bytes": 1206677504,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/presentation.json",
+              "sha256": "c06a8f84ab6621eb9951bdec829d638794e8c78c85ac61cf8df77b94113a80ee",
+              "bytes": 23639
+            },
+            "pid": 34420,
+            "elapsed_s": 3.2338666999712586,
+            "peak_working_set_bytes": 85655552,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/reopen.json",
+              "sha256": "dab7dbfc28d1ffd47f3b9d0ee116c146d18d623cf7d56e02275fd79354cba3b0",
+              "bytes": 1324519
+            },
+            "pid": 34640,
+            "elapsed_s": 70.52813800005242,
+            "peak_working_set_bytes": 1522085888,
+            "finalized": true
+          }
+        ],
+        "process": {
+          "path": ".runtime/v4/cap01/case-a/native-process.json",
+          "sha256": "d1a66e2856a118d82f198de199557ca0ac1d9a775f8258aa07859208ea1c097f",
+          "bytes": 474
+        },
+        "reception": {
+          "path": ".runtime/v4/cap01/case-a/native/reception.json",
+          "sha256": "db41105c76169c462f1267965edb3a90fabb25fd5b72edd83266095a0901168e",
+          "bytes": 581
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": false,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "maximize_min_service_clearance",
+          "metric": "service_clearance_mm",
+          "baseline_mm": 0.0,
+          "candidate_mm": 3.395217632092955,
+          "gain_mm": 3.395217632092955,
+          "minimum_gain_mm": 1.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 123.09038140767306,
+              "candidate_mm": 74.21206661485945
+            },
+            {
+              "metric": "max_solid_z_mm",
+              "baseline_mm": 144.2000001,
+              "candidate_mm": 145.470366813968
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 3.395216632092933,
+          "gain_pass": true,
+          "baseline_nominal_pass": false,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "sensibilite": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 9.999999872611909e-07,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "contraignant": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 145.470366813968,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 74.21206661485945,
+          "minimum_radius_mm": 5.0000000009999965,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 554,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.9301113159793744,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.1,
+          "sensibilite": 0.1,
+          "contraignant": 0.1
+        }
       }
     },
     "b": {
@@ -529,15 +674,15 @@
           "baseline_nominal_pass": true,
           "native_minus_m1_lower_bounds": {
             "nominal": {
-              "solid_mm": 1.0000000000287557E-06,
+              "solid_mm": 1.0000000000287557e-06,
               "service_mm": {}
             },
             "sensibilite": {
-              "solid_mm": 1.0000000000287557E-06,
+              "solid_mm": 1.0000000000287557e-06,
               "service_mm": {}
             },
             "contraignant": {
-              "solid_mm": 1.0000000000287557E-06,
+              "solid_mm": 1.0000000000287557e-06,
               "service_mm": {}
             }
           },
@@ -588,5 +733,7 @@
     "sha256": "9133dead8c56f0eed854898624ef1f675cfa5374ef542224eb10456dcc999271",
     "bytes": 2990
   },
-  "capacity": "PASS"
+  "capacity": "PASS",
+  "native_source_commit": "c6b98918b77e8671a90a19745104c8004eda8b4d",
+  "initial_order": "Recherches sur copies indépendantes. La première réception B a terminé avant A."
 }
