@@ -10,6 +10,28 @@ from . import inputs, reception
 
 
 class Reception(unittest.TestCase):
+    def test_capacity_limits_are_mandatory_and_exact(self):
+        run = reception.CAPACITY_ROOT / "case-b" / "search"
+        limits = SimpleNamespace(MAX_SEARCH_CENTERS=3_000_000, MAX_GRID_BYTES=256 * 1024**2)
+        protocol = {"grid_max_centers": limits.MAX_SEARCH_CENTERS,
+                    "grid_max_field_bytes": limits.MAX_GRID_BYTES}
+        reception.check_grid_limits(run, protocol, limits)
+        for key, expected in protocol.items():
+            for value in (None, expected - 1, expected + 1, str(expected), float(expected), True):
+                changed = dict(protocol)
+                if value is None:
+                    del changed[key]
+                else:
+                    changed[key] = value
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
+                    reception.check_grid_limits(run, changed, limits)
+        with self.assertRaisesRegex(ValueError, "plafond"):
+            reception.check_grid_limits(run, {}, limits)
+        reception.check_grid_limits(reception.ROOT / "historique", {}, limits)
+        with self.assertRaisesRegex(ValueError, "grid_max_field_bytes"):
+            reception.check_grid_limits(reception.ROOT / "rejeu",
+                                        {"grid_max_centers": limits.MAX_SEARCH_CENTERS}, limits)
+
     def test_capacity_root_and_cross_campaign_rejection(self):
         reception.CAPACITY_ROOT.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=reception.CAPACITY_ROOT) as folder:
