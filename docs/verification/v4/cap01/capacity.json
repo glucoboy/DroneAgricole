@@ -735,5 +735,396 @@
   },
   "capacity": "PASS",
   "native_source_commit": "c6b98918b77e8671a90a19745104c8004eda8b4d",
-  "initial_order": "Recherches sur copies indépendantes. La première réception B a terminé avant A."
+  "initial_order": "Recherches sur copies indépendantes. La première réception B a terminé avant A.",
+  "reception_after_grid_check": {
+    "source_commit": "dc0124ae4f28a90101f4adff7f40252a4df9367b",
+    "negative_test": {
+      "path": ".runtime/v4/cap01/check-20261223/negative.py",
+      "sha256": "4f9a255d008c4399ad2580a10b780a84bf6c70628f417b5e6ae36597a3f37f1a",
+      "bytes": 1897
+    },
+    "negative_results": {
+      "path": ".runtime/v4/cap01/check-20261223/negative.json",
+      "sha256": "8932ff8a00f3703a8a98f995bfcdb00f98ce64dbb99f5adc0556f002a5d58ea0",
+      "bytes": 517
+    },
+    "negative_cases": [
+      {
+        "field": "grid_max_centers",
+        "case": "missing",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_centers",
+        "case": "increased",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_field_bytes",
+        "case": "missing",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_field_bytes",
+        "case": "increased",
+        "exit_code": 1,
+        "refused_before_native": true
+      }
+    ],
+    "date": "2026-12-23",
+    "order": [
+      "A",
+      "B"
+    ],
+    "tests": [
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/solver.log",
+          "sha256": "4cd21a663a0ba72e975854fc74e93f8dc2c5bc9b6b8b791a53a7e8d96a5a5917",
+          "bytes": 9214
+        },
+        "passed": 56,
+        "skipped": 0
+      },
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/native.log",
+          "sha256": "64f48687c728f49e8b9bc0aef8ffecf4d216d08a8b2c69a55aa685c7ce0987de",
+          "bytes": 2505
+        },
+        "passed": 15,
+        "skipped": 0
+      },
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/m2.log",
+          "sha256": "1bd52453a3a7abd2ef9373092f8ab6c83971eb752a48cbe5a2a8646a28a3c014",
+          "bytes": 2294
+        },
+        "passed": 13,
+        "skipped": 0
+      }
+    ],
+    "test_module": {
+      "path": "electromechanical_engine/v4/m2/test_reception.py",
+      "sha256": "a98c523db10301810ed8aa4555820ac1a1f571d67876cc739f24fb2cf47859c4",
+      "bytes": 6492
+    },
+    "cases": {
+      "a": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6f78e6af64a0cc7d1c0ff6dbd81721f79a66fe3373154868adc7b8f7e9c7f2fb",
+          "bytes": 28415
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/check-20261223/case-a/protocol.json",
+          "sha256": "4d3d8d48187c48bc7d451b9924924b3e84bd356986a1bf86547764156919eafe",
+          "bytes": 8883
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/baseline.json",
+              "sha256": "6dd4009eada35c24fda23b4ec3eaecd03fcca60d4ee8256af0f26dae66970749",
+              "bytes": 1318382
+            },
+            "pid": 32792,
+            "elapsed_s": 82.49246119998861,
+            "peak_working_set_bytes": 1535209472,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/build.json",
+              "sha256": "5b91c5a86a75406cb4984e24da733ef5372a6521d8773b5c9fbf2535078b6dce",
+              "bytes": 23749
+            },
+            "pid": 21872,
+            "elapsed_s": 37.06552279996686,
+            "peak_working_set_bytes": 1207857152,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/presentation.json",
+              "sha256": "4ac993da70a4bf24809ee179af965e0a538bccd517428a683d14b7656f43a34f",
+              "bytes": 23639
+            },
+            "pid": 24752,
+            "elapsed_s": 8.928286600043066,
+            "peak_working_set_bytes": 86167552,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/reopen.json",
+              "sha256": "439d536e40c943ddde07bb766907dfd0c2111bbb93a046ba81c10aff57c2f90b",
+              "bytes": 1324519
+            },
+            "pid": 18012,
+            "elapsed_s": 74.20218169991858,
+            "peak_working_set_bytes": 1532088320,
+            "finalized": true
+          }
+        ],
+        "reception": {
+          "path": ".runtime/v4/cap01/check-20261223/case-a/reception.json",
+          "sha256": "ab306b15bfcd608cd3d91be070bd1293381e82bedaeb946898b46da0821a09b3",
+          "bytes": 597
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": false,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "maximize_min_service_clearance",
+          "metric": "service_clearance_mm",
+          "baseline_mm": 0.0,
+          "candidate_mm": 3.395217632092955,
+          "gain_mm": 3.395217632092955,
+          "minimum_gain_mm": 1.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 123.09038140767306,
+              "candidate_mm": 74.21206661485945
+            },
+            {
+              "metric": "max_solid_z_mm",
+              "baseline_mm": 144.2000001,
+              "candidate_mm": 145.470366813968
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 3.395216632092933,
+          "gain_pass": true,
+          "baseline_nominal_pass": false,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "sensibilite": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 9.999999872611909e-07,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "contraignant": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 145.470366813968,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 74.21206661485945,
+          "minimum_radius_mm": 5.0000000009999965,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 554,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.9301113159793744,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.1,
+          "sensibilite": 0.1,
+          "contraignant": 0.1
+        }
+      },
+      "b": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6f78e6af64a0cc7d1c0ff6dbd81721f79a66fe3373154868adc7b8f7e9c7f2fb",
+          "bytes": 28415
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/check-20261223/case-b/protocol.json",
+          "sha256": "a4ee61cc56694c36bf3266c43f421e50d3592226b33dd6c07243270b111979e6",
+          "bytes": 12035
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/baseline.json",
+              "sha256": "cafb2833dba079abba3ecc34ff8be7037c79d53549f6a6224b7934e142bb86e1",
+              "bytes": 1315394
+            },
+            "pid": 31396,
+            "elapsed_s": 73.5534181999974,
+            "peak_working_set_bytes": 1382948864,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/build.json",
+              "sha256": "23bd7cd9cd387dc4ae856e2bfba7425b87026681c32c037fdf67c63b118d126d",
+              "bytes": 23750
+            },
+            "pid": 21288,
+            "elapsed_s": 32.93275319994427,
+            "peak_working_set_bytes": 1208733696,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/presentation.json",
+              "sha256": "028f7cebda761cf33ea0a5965e6fc4fa78b73672a197b8559cc0f1e31421a810",
+              "bytes": 23639
+            },
+            "pid": 32436,
+            "elapsed_s": 3.5928363000275567,
+            "peak_working_set_bytes": 86118400,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/reopen.json",
+              "sha256": "105d24d7d97b05f3183358babfcbb4e7077a1cea39324079fb57dbdb7e68b69d",
+              "bytes": 1320262
+            },
+            "pid": 29728,
+            "elapsed_s": 70.92934250005055,
+            "peak_working_set_bytes": 1385275392,
+            "finalized": true
+          }
+        ],
+        "reception": {
+          "path": ".runtime/v4/cap01/check-20261223/case-b/reception.json",
+          "sha256": "47c82089db8cf90a245ad43eebcebe949f8f7ec94a5f4f3de4e608e1f7741794",
+          "bytes": 596
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": true,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "minimize_max_z",
+          "metric": "max_solid_z_mm",
+          "baseline_mm": 61.40000010000001,
+          "candidate_mm": 58.4092208829137,
+          "gain_mm": 2.990779217086306,
+          "minimum_gain_mm": 2.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 145.62774613393037,
+              "candidate_mm": 105.90614378408773
+            },
+            {
+              "metric": "minimum_obstacle_clearance_mm",
+              "baseline_mm": 0.29999999999999716,
+              "candidate_mm": 0.8595358968340179
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 2.990779217086306,
+          "gain_pass": true,
+          "baseline_nominal_pass": true,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "sensibilite": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "contraignant": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 58.4092208829137,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 105.90614378408773,
+          "minimum_radius_mm": 6.000000001,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 551,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.8595358968340179,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BMS/Resultat",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.15,
+          "sensibilite": 0.25,
+          "contraignant": 0.35
+        }
+      }
+    },
+    "criterion": "Reprise des recherches M1 gelées. Protocoles M2 identiques hors adaptateur. Réceptions successives et métriques identiques après réouverture.",
+    "scope": "Deux câbles évalués séparément sur D.0, niveau 1. Montage et généralisation à valider."
+  }
 }

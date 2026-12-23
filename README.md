@@ -9,7 +9,7 @@ consolidés puis supprimés. Voir [`docs/INDEX.md`](docs/INDEX.md).
 ## Reprendre le travail
 
 Commencer par la [feuille de route système](docs/architecture/HLD.md#feuille-systeme)
-et les [critères de sortie](docs/VALIDATION_QUALIFICATION.md#reprise-cartographe).
+et les [résultats et critères de sortie](docs/VALIDATION_QUALIFICATION.md#missions-cartographe).
 La configuration active est le cartographe sans dock.
 
 | Travail | Point d’entrée |
@@ -42,9 +42,12 @@ laisse les fichiers de la branche courante en place.
 git bundle verify .runtime/git01/integration.bundle
 git fetch --no-tags ./.runtime/git01/integration.bundle refs/heads/integration:refs/heads/integration
 git merge-base --is-ancestor 20c51c8 integration
+git rev-parse integration
+git bundle list-heads .runtime/git01/integration.bundle refs/heads/integration
 git diff --stat integration -- README.md docs hardware electromechanical_engine .gitattributes
 ```
 
+Les deux identifiants affichés doivent être identiques.
 Le dernier contrôle compare les fichiers suivis. Examiner aussi les fichiers
 non suivis avant tout changement de branche. Pour rejouer les preuves, extraire
 `dependencies.zip` dans un dossier vide distinct, comparer chaque fichier
@@ -53,6 +56,20 @@ sur une copie dédiée du dépôt. Les octets archivés priment sur les conversi
 de fin de ligne du checkout pour les preuves historiques. Pour le registre
 massique uniquement, comparer aussi la représentation CRLF du manifeste
 mécanique en mémoire. Ne pas modifier le manifeste actif.
+
+Pour le [rejeu CAP](electromechanical_engine/v4/m1/README.md#rejouer-t-carto-v4-cap),
+vérifier les empreintes des archives dans `docs/verification/git01.json` et
+les extraire à la racine d'une copie dédiée en préservant les chemins.
+
+| Archive complémentaire | Utilisation |
+|---|---|
+| `cap-inputs.zip` | Compléter `dependencies.zip` avec les scènes, descriptions et fermeture D.0 référencées par les autorités A et B. |
+| `cap-tests.zip` | Restaurer les deux jeux M0 bis pour les tests. Comparer les empreintes à `cap-tests.json`. |
+| `cap-original.zip` | Consulter les calculs M1 et les premières réceptions du 21 décembre. Comparer à `cap-original.json`. |
+| `cap-recheck.zip` | Consulter les tests et la réception ordonnée du 23 décembre. Comparer à `cap-recheck.json`. |
+
+Les deux dernières archives servent à l'audit. Relancer les calculs dans
+un dossier neuf. Les environnements du solveur et de FreeCAD restent séparés.
 
 ## Référence du projet
 

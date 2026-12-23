@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-HLD` |
 | Nature | document vivant |
-| Dernière mise à jour | 19 décembre 2026 |
+| Dernière mise à jour | 23 décembre 2026 |
 | Statut | architecture système préliminaire ; capacités qualifiées indiquées explicitement |
 
 ## 1. Objet et périmètre
@@ -42,18 +42,19 @@ parcelles, le relief et la position de l'opérateur servent au dimensionnement.
 ### 1.1 Fondements méthodologiques et décision courante
 
 <a id="feuille-systeme"></a>
-#### Feuille de route système du 19 décembre 2026
+#### Feuille de route système du 23 décembre 2026
 
 **Décision de séquencement.** Conserver ORCH-CAO-MASSE-1. Le premier
 résultat utile est un cartographe sans dock dont on peut expliquer la masse,
-monter les liaisons et vérifier les dégagements. La capacité de routage
-mono-liaison est **Implémenté** sur copie. Sa généralisation est **À valider**.
+monter les liaisons et vérifier les dégagements. Le routage mono-liaison
+est **Implémenté** sur deux copies distinctes de D.0, F35 et F40.
+Le montage simultané et la généralisation restent **À valider**.
 Une intégration manuelle vérifiable reste recevable si la recherche bloque.
 La carte de parcelle exploitable reste le premier résultat d’usage à éprouver.
 
 | Ordre | Travail et dépendance | Décision de sortie |
 |---|---|---|
-| Maintenant | [Mécanique](ARCHITECTURE_MECANIQUE.md#feuille-meca) et [électricité](ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec) sur la même nomenclature. En parallèle, une [expérience F40](../VALIDATION_QUALIFICATION.md#reprise-cartographe) sur copie. | Un poste physique a un propriétaire et un périmètre. Une liaison a deux interfaces justifiées. Traiter les exceptions avant de créditer masse ou gain de routage. |
+| Maintenant | [Mécanique](ARCHITECTURE_MECANIQUE.md#feuille-meca) et [électricité](ARCHITECTURE_ELECTRIQUE_RESEAUX.md#carto-elec-01) sur la même nomenclature. Priorité aux périmètres pack, BMS et propulsion, au cordon F12 hors tension et aux interfaces F40/F41. | Les cinq occurrences ont un périmètre documentaire. Confirmer les inclusions avant de sommer. La [recherche F40 sur copie](../VALIDATION_QUALIFICATION.md#missions-cartographe) a franchi la limite de grille. Un transfert au prototype exige deux terminaisons justifiées, un appui et l'accès de service. |
 | Assemblage | Réunir les corrections sur un seul natif candidat et recalculer la chaîne BOM, géométrie, câbles et masses. | Revue indépendante de DOC-VAL §14. Une somme partielle ou deux essais isolés laissent la porte fermée. |
 | Modèle et banc | Après levée explicite de la suspension, reprendre simulation, défauts puis banc autorisé. Limiter le [logiciel](ARCHITECTURE_LOGICIELLE.md#feuille-logiciel) au chemin d’acquisition nécessaire. | Modèle corrélé, protections éprouvées, données synchronisées et rejouables. Décision distincte avant tout vol. |
 | Parcelle | B1 à B4 sur un même jeu traçable, avec références terrain indépendantes. | Accepter ou refuser la carte pour un usage et une zone définis. Les zones inconnues restent exclues. |
@@ -1813,6 +1814,8 @@ la pièce jointe : `49872e3caadea148a8ecb2f1edd9953bdd95c1debe26b63b7edb21069aed
 
 | Date | Modification |
 |---|---|
+| 23 décembre 2026 | Séparation entre réception géométrique de deux câbles isolés et admission de l'assemblage. |
+| 21 décembre 2026 | Priorités après attribution des occurrences, correction F12 et recherche F40 sur D.0. |
 | 19 décembre 2026 | Ordre de clôture des deux porteurs et limite de l’effort de routage. |
 | 4 décembre 2026 | ORCH-CAO-MASSE-1. Jalon de faisabilité géométrique V4 sur les cas paramétriques du prototype (§1.1). |
 | 3 décembre 2026 | ORCH-CAO-MASSE-1 : arrêt de la stratégie de reconception V3 après la clôture AIRY et cadrage du moteur V4 avec exception Python ciblée (§1.1). |

@@ -173,5 +173,13 @@ if ($LASTEXITCODE) { throw 'Échec de réception' }
 Get-Content "$folder/native/reception.json"
 ```
 
-Le code retour atteste la fin du calcul. Lire `admissible`, les résultats
-par scénario et les gains dans `reopen.json` avant de statuer sur la copie.
+La préparation M2 vérifie les plafonds `grid_max_centers` et
+`grid_max_field_bytes` du protocole M1 avant de créer le dossier natif.
+CAP exige les deux entiers exacts. Un protocole historique R1 bis peut
+omettre la paire entière. Tout autre écart impose de reprendre le gel.
+
+Le code retour atteste la fin du calcul. Dans `reception.json`, contrôler
+`admissible`, les gains et la cohérence des bornes. Dans `reopen.json`,
+contrôler `finalized`, les scénarios, les sources et les mesures. Terminer
+la réception de A avant de lancer celle de B. Pour F40, distinguer les
+résultats à 0,15, 0,25 et 0,35 mm. Chaque copie ne contient qu'un câble modifié.

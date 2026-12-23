@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 19 décembre 2026 |
+| Dernière mise à jour | 23 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4864,10 +4864,86 @@ dans une preuve de banc identifiée. Arrêter sur niveau hors enveloppe,
 <a id="recentrage"></a>
 ## 14. Actions de qualification ouvertes
 
+<a id="missions-cartographe"></a>
+### Cartographe sans dock — décisions des 21 et 23 décembre 2026
+
+**ORCH-CAO-MASSE-1 reste ouvert.** Aucune modification du prototype actif.
+La suspension des campagnes de vol et de simulation reste applicable.
+
+| Vérification et périmètre | Résultat et décision |
+|---|---|
+| [GIT-01](verification/git01.json), conservation et intégration | **Implémenté** dans la copie locale. Les 39 têtes locales initiales sont incluses. Les ajouts V3-B et AIRY ont été comparés avant rattachement. Les 1 164 entrées archivées ont été relues et comparées à leur empreinte. Les 188 sources massiques, 150 fichiers D.0 et 143 artefacts R1 bis se recouvrent. Le dépôt principal et le distant conservent leurs références. [Procédure de reprise](../README.md#réimport-local-git-01). |
+| [T-CARTO-MASSE-BOM-01](../hardware/mecanique/cartographe/verification/carto_mass_01.json), nomenclature et géométrie | **Implémenté** pour l'attribution documentaire des 512 occurrences. Les cinq nouvelles affectations ne créent aucune masse additionnelle. **À valider** pour les cinq inclusions incertaines, les 59 masses inconnues et les 11 partielles. Les 2 892,664 g restent un sous-total sans centre de gravité ni inerties utilisables. |
+| [T-CARTO-ELEC-01](../hardware/electronique/cartographe/verification/cartographe_interfaces.json), CAB-CARTO-001 et MEC-INT-001 | **Implémenté** pour l'appariement 50 liaisons et 53 axes. Les 43 broches sélectionnées concordent sur 15 références. La vérification de bout en bout F12 invalide la correspondance historique directe. [DOC-ELEC](architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#carto-elec-01) prévaut pour le cordon candidat. Aucun peuplement ni mise sous tension autorisé par cette preuve. |
+| [T-CARTO-V4-CAP](verification/v4/cap01/capacity.json), CAB-CARTO-001 et MEC-INT-001 | **Implémenté** pour la recherche M1 sur D.0. Plafond de 3 millions de centres réservé à un scénario avec causes centrales sur le domaine complet. M0 conserve 1,5 million et les champs restent limités à 256 Mio. Les quatre profils F40 ont trouvé un chemin discret au pas de 0,5 mm. |
+
+F40 a nécessité 2 184 499 expansions sur les quatre profils. Le solveur
+a atteint un pic résident de 475 238 400 octets. Les 32 requêtes natives
+du cycle ont une mesure. Le candidat M1 atteint 58,409 mm en Z pour un
+objectif de 59,400 mm maximum. Les 105,906 mm d'axe ne fixent ni la
+longueur de coupe ni la réserve de démontage. Les budgets du solveur sont
+contrôlés par étapes et ne constituent pas une limite mémoire du système.
+
+#### Réception du routage sur copies D.0
+
+Les deux premières réceptions du 21 décembre ont utilisé des copies
+indépendantes. B a fini avant A. Le relevé intermédiaire qui laissait A en
+cours est remplacé par les [reçus vérifiés](verification/v4/cap01/capacity.json)
+de réouverture. Le code de cette première réception est conservé dans
+`c6b9891` de la copie Git consolidée. Les tests ajoutés pendant le calcul
+expliquent les écarts d'empreinte de `test_capacity.py` pour A et de
+`test_reception.py` pour B. Les algorithmes des recherches n'ont pas changé.
+
+| Mesure sur natif rouvert | A, F35 | B, F40 |
+|---|---:|---:|
+| Longueur d'axe avant → après (mm) | 123,090 → 74,212 | 145,628 → 105,906 |
+| Altitude maximale du solide avant → après (mm) | 144,200 → 145,470 | 61,400 → 58,409 |
+| Garde minimale aux obstacles après (mm) | 0,930 | 0,860 |
+| Rayon minimal de l'axe après (mm) | 5,000 | 6,000 |
+| Paires écartées par boîte englobante / mesurées / inconnues | 554 / 10 / 0 | 551 / 13 / 0 |
+
+Sur A, la garde de service CAN1 passe de 0 à 3,395 mm au prix d'une hausse
+d'altitude de 1,270 mm. Sur B, la baisse de 2,991 mm satisfait l'objectif
+de 2 mm. Le BMS est l'obstacle le plus proche. La garde de 0,860 mm
+satisfait le nominal à 0,15 mm, la sensibilité à 0,25 mm et, séparément,
+le scénario contraignant à 0,35 mm. Cette dernière mesure ne couvre ni
+la dispersion de fabrication ni le mouvement du câble.
+
+Le 23 décembre, la préparation M2 a été renforcée dans `dc0124a` pour
+refuser tout protocole CAP sans les deux plafonds exacts. Sur quatre copies
+de protocole F40 avec empreinte recalculée, l'absence ou l'incrément de
+chaque plafond déclenche un refus avant création du dossier natif.
+Les 56 tests du solveur, 15 tests natifs et 13 de réception passent sans
+saut. La préparation des deux plans M1 gelés redonne les mêmes protocoles
+M2, à l'empreinte et la taille de l'adaptateur près.
+
+**Réception A puis B du 23 décembre — Implémenté sur copies, niveau 1.**
+Après réouverture et contrôle de A, la séquence complète a été exécutée
+sur B. La mesure de référence, la reconstruction, la préparation de la
+présentation et la réouverture ont toutes abouti dans des processus
+distincts. Les deux verdicts sont recevables dans les trois scénarios.
+Les mesures du tableau sont reproduites à l'identique. Chaque réouverture
+couvre 137 documents, 375 XLink et 565 solides visibles. Les 150 fichiers
+sources sont inchangés. Consulter `reception_after_grid_check` dans la
+[preuve CAP](verification/v4/cap01/capacity.json) pour les résultats
+du contrôle renforcé. La recherche A* initiale n'a pas été relancée.
+
+**Suite par ordre de décision.** Obtenir les révisions et masses nettes du
+pack, du BMS et des groupes précâblés selon [DOC-MEC](architecture/ARCHITECTURE_MECANIQUE.md#feuille-meca).
+En parallèle, identifier TELEM1 et contrôler le cordon F12 isolé, puis
+identifier J2/J3, les faces de l'isolateur et l'appui commun F40/F41.
+Reprendre les contacts des bras à tolérance nominale. N'admettre un tracé
+sur le prototype qu'après contrôle du montage, des accès et du cintrage
+dans la même configuration. **Planifié** pour le moteur, figer un cas C
+inédit avant tout calcul. Les deux réceptions autorisent ce prochain test.
+La généralisation reste **À valider**. N'entreprendre le passage partagé
+dans les deux ordres qu'après réception de C.
+
 <a id="reprise-cartographe"></a>
 ### Reprise du cartographe et du moteur au 19 décembre 2026
 
-**Planifié.** Une seule expérience de capacité F40 en parallèle de la
+**Cadrage initial** repris dans les [résultats de décembre](#missions-cartographe).
+Une seule expérience de capacité F40 en parallèle de la
 [fermeture mécanique](architecture/ARCHITECTURE_MECANIQUE.md#feuille-meca)
 et des [interfaces](architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec).
 La réception sur D.0 ne modifie pas le prototype actif. La suspension
@@ -6117,6 +6193,8 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 ## 16. Journal de modifications
 
+- **23 décembre 2026** — Réception des deux natifs et refus des plafonds de grille incohérents.
+- **21 décembre 2026** — Contrôles de conservation, périmètres des masses, croisement F12 et capacité F40.
 - **19 décembre 2026** — Reprise F40, dépendances locales et réintégration de l’admission historique V3-B.
 - **14 décembre 2026** — Clôture R1 bis. F35 conforme après contre-ouverture. La capacité de grille suspend F40 et le cas indépendant. [Résultat](#cartographe-v4-r1-bis)
 - **6 décembre 2026** — Réception indépendante R1 du moteur V4.1, parcours autonome F35 et rejet du contrat F40. [Résultat](#cartographe-v4-r1)
