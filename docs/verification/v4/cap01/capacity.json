@@ -1,0 +1,592 @@
+{
+  "schema": "v4.capacity/1",
+  "test": "T-CARTO-V4-CAP",
+  "requirements": [
+    "MEC-INT-001",
+    "CAB-CARTO-001"
+  ],
+  "scope": "D.0, niveau 1, recherche sur copies. Départ effectif du graphe, aucune qualification physique ou du routage.",
+  "max_centers_m0": 1500000,
+  "max_centers_m1": 3000000,
+  "max_field_bytes": 268435456,
+  "tests": [
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/final-tests.log",
+        "sha256": "b6b7b302b70e0479fcbd1deb99b2493a3738138a9a5cac7b17dab8d129ef50b2",
+        "bytes": 9214
+      },
+      "passed": 56,
+      "skipped": 0
+    },
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/native-tests.log",
+        "sha256": "0d0bec66137607504ce4b0bef1ca0ab774d3c94ff1f2773f878dcfb26955e155",
+        "bytes": 2505
+      },
+      "passed": 15,
+      "skipped": 0
+    },
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/m2-tests.log",
+        "sha256": "76a1de12e0574bdd7175abecb7655ae0ebe98bd63378968d4c79e8214b2339d2",
+        "bytes": 2138
+      },
+      "passed": 12,
+      "skipped": 0
+    }
+  ],
+  "cases": {
+    "a": {
+      "freeze": {
+        "path": ".runtime/v4/cap01/case-a/freeze.json",
+        "sha256": "d521d5f5bb4862631b044a747c1c4aca52966b3cf25bd0477c4bf91851b7ca59",
+        "bytes": 7036
+      },
+      "command": [
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.run",
+        ".runtime/v4/cap01/case-a/search",
+        "--native",
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "--authority",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-a\\authority.json",
+        "--authority-sha256",
+        "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+      ],
+      "grid_max_centers": 3000000,
+      "grid_max_field_bytes": 268435456,
+      "authority_sha256": "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d",
+      "inputs": {
+        "problem": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "extract": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "archive": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+      },
+      "protocol": {
+        "path": ".runtime/v4/cap01/case-a/search/protocol.json",
+        "sha256": "75ae2fac3bda17f8dddb9ea21ef18f26394d55c8e4c67e672ac9956b06290c9c",
+        "bytes": 9585
+      },
+      "strict": {
+        "path": ".runtime/v4/cap01/case-a/search/strict-free.json",
+        "sha256": "d61d595eddf258743f41044938c9bd7e30719c98b3c98cfae3901841a71cb3f4",
+        "bytes": 3537
+      },
+      "grid": {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          86,
+          106,
+          108
+        ],
+        "cells": 984528,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 3.4671281001064926,
+        "centres_per_second": 283960.66472702875,
+        "max_batch_query_seconds": 1.266213999944739,
+        "array_bytes": 24615600,
+        "local_native_lifts": {
+          "nominal": {
+            "state": {
+              "unknown_to_free": 2771,
+              "blocked_to_free": 0
+            },
+            "center_state": {
+              "unknown_to_free": 3875,
+              "blocked_to_free": 0
+            }
+          }
+        },
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 711738,
+              "FREE": 2771,
+              "BLOCKED": 270019
+            },
+            "center_state": {
+              "UNKNOWN": 669128,
+              "FREE": 3875,
+              "BLOCKED": 311525
+            }
+          }
+        }
+      },
+      "initial_native_receipt_sha256": "37d440832d809f7602298d09dc430f38e91811c53640410285a80f607af7612d",
+      "objective": "maximize_min_service_clearance",
+      "floor_mm": 1.0,
+      "solver_memory_bytes": 4294967296,
+      "solver_seconds_per_cycle": 900,
+      "cycles": [
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-a/search/cycle-1.json",
+            "sha256": "0bf284a893b479ea1f854cc2477b117503a7ce87bda176160893f415c62fa45b",
+            "bytes": 480801
+          },
+          "solver_s": 48.28900220000651,
+          "solver_peak_rss_bytes": 531251200,
+          "elapsed_s": 150.67474540008698,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 252679,
+              "seconds": 4.38147859997116
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 282381,
+              "seconds": 5.013117399998009
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 305663,
+              "seconds": 5.069173399941064
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 251412,
+              "seconds": 4.099912800011225
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        },
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-a/search/cycle-2.json",
+            "sha256": "2e6286a205c8bf8a81198cb18a26f4af259c35130c288429846d9af61083b279",
+            "bytes": 326771
+          },
+          "solver_s": 55.88165009999648,
+          "solver_peak_rss_bytes": 777031680,
+          "elapsed_s": 172.44230849994346,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 281371,
+              "seconds": 4.508883800008334
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 292361,
+              "seconds": 3.790152300032787
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 305434,
+              "seconds": 5.160532200010493
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 279420,
+              "seconds": 4.923890799982473
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        }
+      ],
+      "process": {
+        "path": ".runtime/v4/cap01/case-a/process.json",
+        "sha256": "0c838f909ee265e0ae5fba45bea95a3ffab5d1eaf101f34b0c5359d9183cc8d1",
+        "bytes": 156
+      },
+      "summary": {
+        "path": ".runtime/v4/cap01/case-a/search/summary.json",
+        "sha256": "d594e35ab4ad26cebe24bf94e763d85efee51fd0d8dc7f3707892464c393591b",
+        "bytes": 3313
+      },
+      "result": {
+        "status": "CANDIDATE_M1",
+        "stop": "bounded_optimization",
+        "cycles": 2,
+        "expansions": 2250721,
+        "elapsed_s": 406.08404840005096,
+        "solver_peak_working_set_bytes": 777031680
+      },
+      "route": {
+        "path": ".runtime/v4/cap01/case-a/search/route.json",
+        "sha256": "8972194da0dd3ac109cd359128a5e77e9ccbacb19cc0595e72f1e69d28c7a449",
+        "bytes": 71196
+      },
+      "best": {
+        "id": "1cd37495400702c38c5cd9b58c7a31735e5dd076843bce6907910e4dee5eb5ac",
+        "axis_length_mm": 74.21206661485948,
+        "max_solid_z_mm": 145.47036671396802,
+        "origin_cycle": 2
+      },
+      "native": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6830617b352f5e11202317148c0f8f68d4af753359b4a689f8b1fe63d68085b5",
+          "bytes": 27819
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "freeze": {
+          "path": ".runtime/v4/cap01/case-a/native-freeze.json",
+          "sha256": "1911754a3e10e3f800fb30611f2d414ea716ae53aa74b5e64ae5b644257eb777",
+          "bytes": 2834
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/case-a/native/protocol.json",
+          "sha256": "30b52d2ede7542a8153b172838b66da2da5f1462fdd4f8f1d1d069d3ec72676a",
+          "bytes": 8883
+        },
+        "status": "RUNNING",
+        "phases": []
+      }
+    },
+    "b": {
+      "freeze": {
+        "path": ".runtime/v4/cap01/case-b/freeze.json",
+        "sha256": "97428607ce90085daf1913ea81fd892a48b694b3a4fe62bbf3f2fd771ab2893e",
+        "bytes": 6865
+      },
+      "command": [
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.run",
+        ".runtime/v4/cap01/case-b/search",
+        "--native",
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "--authority",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-b\\authority.json",
+        "--authority-sha256",
+        "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c"
+      ],
+      "grid_max_centers": 3000000,
+      "grid_max_field_bytes": 268435456,
+      "authority_sha256": "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c",
+      "inputs": {
+        "problem": "e996843f80314dda5e2b9f960ad28b02f03ba32de9c8af5d971aae081804ef7e",
+        "extract": "ac131e45d87d1883df45b840ee2ff2d0ef249b9784cba3b711a50b8f6393ae24",
+        "archive": "b78022825393ebbc6c21ba063768e4ede4666c20187fa4ce9a2caa5352dc700f",
+        "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+      },
+      "protocol": {
+        "path": ".runtime/v4/cap01/case-b/search/protocol.json",
+        "sha256": "4b2fb4edbbc3df612640f5195aac787ad68b5381ab7927448bc238a10d569765",
+        "bytes": 13395
+      },
+      "strict": {
+        "path": ".runtime/v4/cap01/case-b/search/strict-free.json",
+        "sha256": "b56f79e51161bb8d478c4d9e514d171699bdab39d047d6d2b5ba13b04e1bee42",
+        "bytes": 3174
+      },
+      "grid": {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          116,
+          120,
+          200
+        ],
+        "cells": 2784000,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 5.521823500050232,
+        "centres_per_second": 504181.27272171486,
+        "max_batch_query_seconds": 1.303423500037752,
+        "array_bytes": 69603488,
+        "local_native_lifts": {
+          "nominal": {
+            "state": {
+              "unknown_to_free": 20054,
+              "blocked_to_free": 0
+            },
+            "center_state": {
+              "unknown_to_free": 24394,
+              "blocked_to_free": 0
+            }
+          }
+        },
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 1950930,
+              "FREE": 20054,
+              "BLOCKED": 813016
+            },
+            "center_state": {
+              "UNKNOWN": 1740319,
+              "FREE": 24394,
+              "BLOCKED": 1019287
+            }
+          }
+        }
+      },
+      "initial_native_receipt_sha256": "8bda0f24fc87fffc811e3e05e582526ba65ae17e109ca4f427b9b444e4274d0f",
+      "objective": "minimize_max_z",
+      "floor_mm": 59.40000010000001,
+      "solver_memory_bytes": 4294967296,
+      "solver_seconds_per_cycle": 900,
+      "cycles": [
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-b/search/cycle-1.json",
+            "sha256": "e2a4401b924dc525d34b2dc1503536b44dfc5d5c450314cf335ebac7031fd4a4",
+            "bytes": 384271
+          },
+          "solver_s": 67.16183009999804,
+          "solver_peak_rss_bytes": 475238400,
+          "elapsed_s": 133.5345731000416,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 537802,
+              "seconds": 9.124992800061591
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 546771,
+              "seconds": 9.14097780000884
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 557551,
+              "seconds": 9.853791399975307
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 542375,
+              "seconds": 9.56284789997153
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        }
+      ],
+      "process": {
+        "path": ".runtime/v4/cap01/case-b/process.json",
+        "sha256": "ed179ab23dc1bfc9c60c709bf009701ed1c8ea5d3164643f10114b664c4141f8",
+        "bytes": 156
+      },
+      "summary": {
+        "path": ".runtime/v4/cap01/case-b/search/summary.json",
+        "sha256": "f5c29c0f9268151d97b29945808a8572a6da17d6070c4b56f88ea188647c0025",
+        "bytes": 1939
+      },
+      "result": {
+        "status": "CANDIDATE_M1",
+        "stop": "complete",
+        "cycles": 1,
+        "expansions": 2184499,
+        "elapsed_s": 205.37237180001102,
+        "solver_peak_working_set_bytes": 475238400
+      },
+      "route": {
+        "path": ".runtime/v4/cap01/case-b/search/route.json",
+        "sha256": "536ef8e96a850e122c7e02e4aebf3e2730ef47985e3c5bd745e556de3b34d756",
+        "bytes": 63598
+      },
+      "best": {
+        "id": "c7be4eb990f270dbf559d0a095ce17c4ec909c704231f5a32d9a5d032ea074cd",
+        "axis_length_mm": 105.90614378408776,
+        "max_solid_z_mm": 58.409220782913685,
+        "origin_cycle": 1
+      },
+      "native": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6830617b352f5e11202317148c0f8f68d4af753359b4a689f8b1fe63d68085b5",
+          "bytes": 27819
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "freeze": {
+          "path": ".runtime/v4/cap01/case-b/native-freeze.json",
+          "sha256": "4a388565f39ad24bbd0b35c8e3c18ce14ad434947a8184b7a9a04871916e4527",
+          "bytes": 2834
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/case-b/native/protocol.json",
+          "sha256": "e3fea025b4d7accdc4ed1c7d74a105f825544085e60456491705ce5c02df0239",
+          "bytes": 12035
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/baseline.json",
+              "sha256": "5d8c91ba94f7b6aff2457a05e63754d24da5a3bb1c26156005530de892beed29",
+              "bytes": 1315393
+            },
+            "pid": 8628,
+            "elapsed_s": 91.72669979999773,
+            "peak_working_set_bytes": 1399214080,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/build.json",
+              "sha256": "e4adfa7492acf7f16e14bd6251d95077692208ec92ed432c194efd311833b515",
+              "bytes": 23750
+            },
+            "pid": 33900,
+            "elapsed_s": 44.21095420001075,
+            "peak_working_set_bytes": 1208475648,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/presentation.json",
+              "sha256": "986f83882c50011ac85b25c2b4859716192470fa6c5419042d3539eab4aed76a",
+              "bytes": 23639
+            },
+            "pid": 23820,
+            "elapsed_s": 4.232845599995926,
+            "peak_working_set_bytes": 86208512,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/reopen.json",
+              "sha256": "866c9fed04b48feec9493ce58cf1c5a7d8e91199397763f63abb40b70b4b7d12",
+              "bytes": 1320262
+            },
+            "pid": 34452,
+            "elapsed_s": 76.41841339995153,
+            "peak_working_set_bytes": 1382232064,
+            "finalized": true
+          }
+        ],
+        "process": {
+          "path": ".runtime/v4/cap01/case-b/native-process.json",
+          "sha256": "2301ad1a06c822ef983d727cdcfff6b8d5a00fea2019254c0b843e4c1893d82f",
+          "bytes": 474
+        },
+        "reception": {
+          "path": ".runtime/v4/cap01/case-b/native/reception.json",
+          "sha256": "b798db9d902f992e2c961536db546232b1e248d2c58cfa5f6872ca081a5c9c67",
+          "bytes": 580
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": true,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "minimize_max_z",
+          "metric": "max_solid_z_mm",
+          "baseline_mm": 61.40000010000001,
+          "candidate_mm": 58.4092208829137,
+          "gain_mm": 2.990779217086306,
+          "minimum_gain_mm": 2.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 145.62774613393037,
+              "candidate_mm": 105.90614378408773
+            },
+            {
+              "metric": "minimum_obstacle_clearance_mm",
+              "baseline_mm": 0.29999999999999716,
+              "candidate_mm": 0.8595358968340179
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 2.990779217086306,
+          "gain_pass": true,
+          "baseline_nominal_pass": true,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 1.0000000000287557E-06,
+              "service_mm": {}
+            },
+            "sensibilite": {
+              "solid_mm": 1.0000000000287557E-06,
+              "service_mm": {}
+            },
+            "contraignant": {
+              "solid_mm": 1.0000000000287557E-06,
+              "service_mm": {}
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 58.4092208829137,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 105.90614378408773,
+          "minimum_radius_mm": 6.000000001,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 551,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.8595358968340179,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BMS/Resultat",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.15,
+          "sensibilite": 0.25,
+          "contraignant": 0.35
+        }
+      }
+    }
+  },
+  "telemetry_module": {
+    "path": "electromechanical_engine/v4/m1/monitored.py",
+    "sha256": "75b3b258c915117fd7074cb486a8ac2829d815c3723e0660a425c509704131a9",
+    "bytes": 1977
+  },
+  "telemetry_scope": "Recherches directes M1 sous gel. Journaux A* et reçus par cycle. Lanceur monitored ajouté pour les rejeux, refus post-A* testé séparément. Arrêts coopératifs.",
+  "reception_tests": {
+    "path": "electromechanical_engine/v4/m2/test_reception.py",
+    "sha256": "b0f97cd4aefbd1b1e2767d12eea3d9e082149c4fca77d4ed43041e48916e68c2",
+    "bytes": 5164
+  },
+  "test_module": {
+    "path": "electromechanical_engine/v4/m1/test_capacity.py",
+    "sha256": "9133dead8c56f0eed854898624ef1f675cfa5374ef542224eb10456dcc999271",
+    "bytes": 2990
+  },
+  "capacity": "PASS"
+}
