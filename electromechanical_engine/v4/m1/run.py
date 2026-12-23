@@ -15,7 +15,7 @@ import psutil
 
 from ..m0.diagnostics import terminal_components
 from ..m0.geometry import Geometry
-from ..m0.grid import build_grid
+from ..m0.grid import MAX_GRID_BYTES, MAX_SEARCH_CENTERS, build_grid
 from ..m0.inputs import load_problem, load_scene, read_json, require, sha256
 from ..m0.reconciliation import load_reconciliation
 from ..m0.run import ENVIRONMENT, WORKSPACE, allowed_inputs, environment, stage, write_json
@@ -104,7 +104,8 @@ def load_run(folder, native, manifest_path=None, manifest_digest=None):
         require(graph_path.resolve() == graph_path and graph_path.is_relative_to(WORKSPACE)
                 and sha256(graph_path) == graph["sha256"], graph_path, "graphe physique différent du contrat")
         baseline_receipt.verify(baseline, raw, problem, scene, paths["closure"], paths["baseline"],
-                                required=folder.is_relative_to(authority.RUNTIME / "r1-bis"))
+                                required=any(folder.is_relative_to(authority.RUNTIME / name)
+                                             for name in ("r1-bis", "cap01")))
         if initial_digest is None:
             command = [str(native), "-X", "utf8", "-B", "-m", "electromechanical_engine.v4.m1.native",
                        str(folder / "input"), str(initial.parent), "--prepare-terminals", *native_flags]
@@ -226,6 +227,8 @@ def search_cycle(space, arrays, nominal, primary, target, feedback, used, cycle,
                 max_expansions=MAX_EXPANSIONS)
             paths.append({**asdict(result), **counts, "profile": i, "weight": weight,
                           "skeleton_mm": points, "optimism_mm": optimism, "extension_min_mm": extension_min})
+            print("A*", cycle + 1, i, result.stop, "expansions", result.expansions,
+                  "seconds", result.seconds, "peak_bytes", peak_working_set_bytes(), flush=True)
         if points is None:
             continue
         # Rééchantillonner le squelette si de nombreux noeuds traversent la
@@ -389,6 +392,7 @@ def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_dig
                 "explicit_authority": manifest_path is not None, "initial_native_process": initial_process,
                 "initial_receipt_sha256": recon.receipt_sha256, "max_cycles": CYCLES,
                 "solver_seconds_per_cycle": SOLVER_SECONDS, "solver_memory_bytes": memory_limit,
+                "grid_max_centers": MAX_SEARCH_CENTERS, "grid_max_field_bytes": MAX_GRID_BYTES,
                 "max_expansions_per_profile": MAX_EXPANSIONS, "native_seconds": NATIVE_SECONDS,
                 "native_memory_bytes": 4 * GIB, "max_queries_per_lot": MAX_QUERIES, "resolution_mm": RESOLUTION,
                 "profiles": PROFILES, "coefficient_per_cycle": .45,
@@ -432,7 +436,15 @@ def run(folder, native, skeletons_from=None, *, manifest_path=None, manifest_dig
         cycle_start = perf_counter()
         deadline = cycle_start + SOLVER_SECONDS
         space = Geometry(problem, scene, reconciliation=proofs.reconcile(recon, problem.cable_radius_mm))
-        arrays, stats = build_grid(space, RESOLUTION, nominal.id, center_causes=True)
+        try:
+            arrays, stats = build_grid(space, RESOLUTION, nominal.id, center_causes=True, search=True)
+            require(perf_counter() <= deadline and peak_working_set_bytes() <= memory_limit,
+                    folder, "budget solveur épuisé à la construction de grille")
+        except (ValueError, MemoryError) as error:
+            write_json(folder / f"grid-refusal-{cycle + 1}.json",
+                       {"reason": str(error), "expansions": 0, "seconds": perf_counter() - cycle_start,
+                        "peak_working_set_bytes": peak_working_set_bytes()})
+            raise
         if cycle == 0:
             terminals = [space.terminal_query(p.id, nominal.id) for p in problem.ports]
             joins = [space.terminal_join_query(p.id, nominal.id, straight_mm=1.) for p in problem.ports]

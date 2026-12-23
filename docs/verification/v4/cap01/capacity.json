@@ -1,0 +1,1130 @@
+{
+  "schema": "v4.capacity/1",
+  "test": "T-CARTO-V4-CAP",
+  "requirements": [
+    "MEC-INT-001",
+    "CAB-CARTO-001"
+  ],
+  "scope": "D.0, niveau 1, recherche sur copies. Départ effectif du graphe, aucune qualification physique ou du routage.",
+  "max_centers_m0": 1500000,
+  "max_centers_m1": 3000000,
+  "max_field_bytes": 268435456,
+  "tests": [
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/final-tests.log",
+        "sha256": "b6b7b302b70e0479fcbd1deb99b2493a3738138a9a5cac7b17dab8d129ef50b2",
+        "bytes": 9214
+      },
+      "passed": 56,
+      "skipped": 0
+    },
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/native-tests.log",
+        "sha256": "0d0bec66137607504ce4b0bef1ca0ab774d3c94ff1f2773f878dcfb26955e155",
+        "bytes": 2505
+      },
+      "passed": 15,
+      "skipped": 0
+    },
+    {
+      "log": {
+        "path": ".runtime/v4/cap01/m2-tests.log",
+        "sha256": "76a1de12e0574bdd7175abecb7655ae0ebe98bd63378968d4c79e8214b2339d2",
+        "bytes": 2138
+      },
+      "passed": 12,
+      "skipped": 0
+    }
+  ],
+  "cases": {
+    "a": {
+      "freeze": {
+        "path": ".runtime/v4/cap01/case-a/freeze.json",
+        "sha256": "d521d5f5bb4862631b044a747c1c4aca52966b3cf25bd0477c4bf91851b7ca59",
+        "bytes": 7036
+      },
+      "command": [
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.run",
+        ".runtime/v4/cap01/case-a/search",
+        "--native",
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "--authority",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-a\\authority.json",
+        "--authority-sha256",
+        "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d"
+      ],
+      "grid_max_centers": 3000000,
+      "grid_max_field_bytes": 268435456,
+      "authority_sha256": "70a3071765058e55765a24712051199cb2d7c8d58d7221a356ffdb1315b8100d",
+      "inputs": {
+        "problem": "1b45c8631bbb7c78b2122535ffdef4f01e32487ad6d5c9a44dadf063c5cbc5d2",
+        "extract": "6c9b5afeecdec7ef8e40c9faf03d00170bf77beb8968de5c980475a13c847f11",
+        "archive": "3e3bc34ba478ca8aa1ca7cf294212ef82b24bf24df0816de8ccffbd98f35ccd4",
+        "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+      },
+      "protocol": {
+        "path": ".runtime/v4/cap01/case-a/search/protocol.json",
+        "sha256": "75ae2fac3bda17f8dddb9ea21ef18f26394d55c8e4c67e672ac9956b06290c9c",
+        "bytes": 9585
+      },
+      "strict": {
+        "path": ".runtime/v4/cap01/case-a/search/strict-free.json",
+        "sha256": "d61d595eddf258743f41044938c9bd7e30719c98b3c98cfae3901841a71cb3f4",
+        "bytes": 3537
+      },
+      "grid": {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          86,
+          106,
+          108
+        ],
+        "cells": 984528,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 3.4671281001064926,
+        "centres_per_second": 283960.66472702875,
+        "max_batch_query_seconds": 1.266213999944739,
+        "array_bytes": 24615600,
+        "local_native_lifts": {
+          "nominal": {
+            "state": {
+              "unknown_to_free": 2771,
+              "blocked_to_free": 0
+            },
+            "center_state": {
+              "unknown_to_free": 3875,
+              "blocked_to_free": 0
+            }
+          }
+        },
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 711738,
+              "FREE": 2771,
+              "BLOCKED": 270019
+            },
+            "center_state": {
+              "UNKNOWN": 669128,
+              "FREE": 3875,
+              "BLOCKED": 311525
+            }
+          }
+        }
+      },
+      "initial_native_receipt_sha256": "37d440832d809f7602298d09dc430f38e91811c53640410285a80f607af7612d",
+      "objective": "maximize_min_service_clearance",
+      "floor_mm": 1.0,
+      "solver_memory_bytes": 4294967296,
+      "solver_seconds_per_cycle": 900,
+      "cycles": [
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-a/search/cycle-1.json",
+            "sha256": "0bf284a893b479ea1f854cc2477b117503a7ce87bda176160893f415c62fa45b",
+            "bytes": 480801
+          },
+          "solver_s": 48.28900220000651,
+          "solver_peak_rss_bytes": 531251200,
+          "elapsed_s": 150.67474540008698,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 252679,
+              "seconds": 4.38147859997116
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 282381,
+              "seconds": 5.013117399998009
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 305663,
+              "seconds": 5.069173399941064
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 251412,
+              "seconds": 4.099912800011225
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        },
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-a/search/cycle-2.json",
+            "sha256": "2e6286a205c8bf8a81198cb18a26f4af259c35130c288429846d9af61083b279",
+            "bytes": 326771
+          },
+          "solver_s": 55.88165009999648,
+          "solver_peak_rss_bytes": 777031680,
+          "elapsed_s": 172.44230849994346,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 281371,
+              "seconds": 4.508883800008334
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 292361,
+              "seconds": 3.790152300032787
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 305434,
+              "seconds": 5.160532200010493
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 279420,
+              "seconds": 4.923890799982473
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        }
+      ],
+      "process": {
+        "path": ".runtime/v4/cap01/case-a/process.json",
+        "sha256": "0c838f909ee265e0ae5fba45bea95a3ffab5d1eaf101f34b0c5359d9183cc8d1",
+        "bytes": 156
+      },
+      "summary": {
+        "path": ".runtime/v4/cap01/case-a/search/summary.json",
+        "sha256": "d594e35ab4ad26cebe24bf94e763d85efee51fd0d8dc7f3707892464c393591b",
+        "bytes": 3313
+      },
+      "result": {
+        "status": "CANDIDATE_M1",
+        "stop": "bounded_optimization",
+        "cycles": 2,
+        "expansions": 2250721,
+        "elapsed_s": 406.08404840005096,
+        "solver_peak_working_set_bytes": 777031680
+      },
+      "route": {
+        "path": ".runtime/v4/cap01/case-a/search/route.json",
+        "sha256": "8972194da0dd3ac109cd359128a5e77e9ccbacb19cc0595e72f1e69d28c7a449",
+        "bytes": 71196
+      },
+      "best": {
+        "id": "1cd37495400702c38c5cd9b58c7a31735e5dd076843bce6907910e4dee5eb5ac",
+        "axis_length_mm": 74.21206661485948,
+        "max_solid_z_mm": 145.47036671396802,
+        "origin_cycle": 2
+      },
+      "native": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6830617b352f5e11202317148c0f8f68d4af753359b4a689f8b1fe63d68085b5",
+          "bytes": 27819
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "freeze": {
+          "path": ".runtime/v4/cap01/case-a/native-freeze.json",
+          "sha256": "1911754a3e10e3f800fb30611f2d414ea716ae53aa74b5e64ae5b644257eb777",
+          "bytes": 2834
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/case-a/native/protocol.json",
+          "sha256": "30b52d2ede7542a8153b172838b66da2da5f1462fdd4f8f1d1d069d3ec72676a",
+          "bytes": 8883
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/baseline.json",
+              "sha256": "87d7854b5e533376026c246ca367af5590390da452b30bdfef3542a09fe5a5ec",
+              "bytes": 1318382
+            },
+            "pid": 12188,
+            "elapsed_s": 73.45802630006801,
+            "peak_working_set_bytes": 1534644224,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/build.json",
+              "sha256": "92670d76dc442f580cafe577da738ddec654c5892611385a1d515ffb6535aed7",
+              "bytes": 23749
+            },
+            "pid": 34808,
+            "elapsed_s": 31.568787700030953,
+            "peak_working_set_bytes": 1206677504,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/presentation.json",
+              "sha256": "c06a8f84ab6621eb9951bdec829d638794e8c78c85ac61cf8df77b94113a80ee",
+              "bytes": 23639
+            },
+            "pid": 34420,
+            "elapsed_s": 3.2338666999712586,
+            "peak_working_set_bytes": 85655552,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-a/native/reopen.json",
+              "sha256": "dab7dbfc28d1ffd47f3b9d0ee116c146d18d623cf7d56e02275fd79354cba3b0",
+              "bytes": 1324519
+            },
+            "pid": 34640,
+            "elapsed_s": 70.52813800005242,
+            "peak_working_set_bytes": 1522085888,
+            "finalized": true
+          }
+        ],
+        "process": {
+          "path": ".runtime/v4/cap01/case-a/native-process.json",
+          "sha256": "d1a66e2856a118d82f198de199557ca0ac1d9a775f8258aa07859208ea1c097f",
+          "bytes": 474
+        },
+        "reception": {
+          "path": ".runtime/v4/cap01/case-a/native/reception.json",
+          "sha256": "db41105c76169c462f1267965edb3a90fabb25fd5b72edd83266095a0901168e",
+          "bytes": 581
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": false,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "maximize_min_service_clearance",
+          "metric": "service_clearance_mm",
+          "baseline_mm": 0.0,
+          "candidate_mm": 3.395217632092955,
+          "gain_mm": 3.395217632092955,
+          "minimum_gain_mm": 1.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 123.09038140767306,
+              "candidate_mm": 74.21206661485945
+            },
+            {
+              "metric": "max_solid_z_mm",
+              "baseline_mm": 144.2000001,
+              "candidate_mm": 145.470366813968
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 3.395216632092933,
+          "gain_pass": true,
+          "baseline_nominal_pass": false,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "sensibilite": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 9.999999872611909e-07,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "contraignant": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 145.470366813968,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 74.21206661485945,
+          "minimum_radius_mm": 5.0000000009999965,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 554,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.9301113159793744,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.1,
+          "sensibilite": 0.1,
+          "contraignant": 0.1
+        }
+      }
+    },
+    "b": {
+      "freeze": {
+        "path": ".runtime/v4/cap01/case-b/freeze.json",
+        "sha256": "97428607ce90085daf1913ea81fd892a48b694b3a4fe62bbf3f2fd771ab2893e",
+        "bytes": 6865
+      },
+      "command": [
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\toolchains\\venv-cp312\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "electromechanical_engine.v4.m1.run",
+        ".runtime/v4/cap01/case-b/search",
+        "--native",
+        "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe",
+        "--authority",
+        "D:\\ProjetGuillaume\\DroneAgricole\\.runtime\\v4\\r1-bis\\run-20261206-r1-bis\\admission-b\\authority.json",
+        "--authority-sha256",
+        "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c"
+      ],
+      "grid_max_centers": 3000000,
+      "grid_max_field_bytes": 268435456,
+      "authority_sha256": "169df8cd95633ac5e7ae961e1b7b9323ca4ceba823f2a241f4cf88913221b52c",
+      "inputs": {
+        "problem": "e996843f80314dda5e2b9f960ad28b02f03ba32de9c8af5d971aae081804ef7e",
+        "extract": "ac131e45d87d1883df45b840ee2ff2d0ef249b9784cba3b711a50b8f6393ae24",
+        "archive": "b78022825393ebbc6c21ba063768e4ede4666c20187fa4ce9a2caa5352dc700f",
+        "root": "87eec08311e206cdaadb85911afd2aec0cf5386ee206b764a1749016e2cfecaa"
+      },
+      "protocol": {
+        "path": ".runtime/v4/cap01/case-b/search/protocol.json",
+        "sha256": "4b2fb4edbbc3df612640f5195aac787ad68b5381ab7927448bc238a10d569765",
+        "bytes": 13395
+      },
+      "strict": {
+        "path": ".runtime/v4/cap01/case-b/search/strict-free.json",
+        "sha256": "b56f79e51161bb8d478c4d9e514d171699bdab39d047d6d2b5ba13b04e1bee42",
+        "bytes": 3174
+      },
+      "grid": {
+        "resolution_mm": 0.5,
+        "shape_xyz": [
+          116,
+          120,
+          200
+        ],
+        "cells": 2784000,
+        "half_diagonal_mm": 0.4330127018922193,
+        "seconds": 5.521823500050232,
+        "centres_per_second": 504181.27272171486,
+        "max_batch_query_seconds": 1.303423500037752,
+        "array_bytes": 69603488,
+        "local_native_lifts": {
+          "nominal": {
+            "state": {
+              "unknown_to_free": 20054,
+              "blocked_to_free": 0
+            },
+            "center_state": {
+              "unknown_to_free": 24394,
+              "blocked_to_free": 0
+            }
+          }
+        },
+        "counts": {
+          "nominal": {
+            "state": {
+              "UNKNOWN": 1950930,
+              "FREE": 20054,
+              "BLOCKED": 813016
+            },
+            "center_state": {
+              "UNKNOWN": 1740319,
+              "FREE": 24394,
+              "BLOCKED": 1019287
+            }
+          }
+        }
+      },
+      "initial_native_receipt_sha256": "8bda0f24fc87fffc811e3e05e582526ba65ae17e109ca4f427b9b444e4274d0f",
+      "objective": "minimize_max_z",
+      "floor_mm": 59.40000010000001,
+      "solver_memory_bytes": 4294967296,
+      "solver_seconds_per_cycle": 900,
+      "cycles": [
+        {
+          "ref": {
+            "path": ".runtime/v4/cap01/case-b/search/cycle-1.json",
+            "sha256": "e2a4401b924dc525d34b2dc1503536b44dfc5d5c450314cf335ebac7031fd4a4",
+            "bytes": 384271
+          },
+          "solver_s": 67.16183009999804,
+          "solver_peak_rss_bytes": 475238400,
+          "elapsed_s": 133.5345731000416,
+          "profiles": [
+            {
+              "profile": 0,
+              "stop": "path",
+              "expansions": 537802,
+              "seconds": 9.124992800061591
+            },
+            {
+              "profile": 1,
+              "stop": "path",
+              "expansions": 546771,
+              "seconds": 9.14097780000884
+            },
+            {
+              "profile": 2,
+              "stop": "path",
+              "expansions": 557551,
+              "seconds": 9.853791399975307
+            },
+            {
+              "profile": 3,
+              "stop": "path",
+              "expansions": 542375,
+              "seconds": 9.56284789997153
+            }
+          ],
+          "selected": 4,
+          "filleted": 12
+        }
+      ],
+      "process": {
+        "path": ".runtime/v4/cap01/case-b/process.json",
+        "sha256": "ed179ab23dc1bfc9c60c709bf009701ed1c8ea5d3164643f10114b664c4141f8",
+        "bytes": 156
+      },
+      "summary": {
+        "path": ".runtime/v4/cap01/case-b/search/summary.json",
+        "sha256": "f5c29c0f9268151d97b29945808a8572a6da17d6070c4b56f88ea188647c0025",
+        "bytes": 1939
+      },
+      "result": {
+        "status": "CANDIDATE_M1",
+        "stop": "complete",
+        "cycles": 1,
+        "expansions": 2184499,
+        "elapsed_s": 205.37237180001102,
+        "solver_peak_working_set_bytes": 475238400
+      },
+      "route": {
+        "path": ".runtime/v4/cap01/case-b/search/route.json",
+        "sha256": "536ef8e96a850e122c7e02e4aebf3e2730ef47985e3c5bd745e556de3b34d756",
+        "bytes": 63598
+      },
+      "best": {
+        "id": "c7be4eb990f270dbf559d0a095ce17c4ec909c704231f5a32d9a5d032ea074cd",
+        "axis_length_mm": 105.90614378408776,
+        "max_solid_z_mm": 58.409220782913685,
+        "origin_cycle": 1
+      },
+      "native": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6830617b352f5e11202317148c0f8f68d4af753359b4a689f8b1fe63d68085b5",
+          "bytes": 27819
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "freeze": {
+          "path": ".runtime/v4/cap01/case-b/native-freeze.json",
+          "sha256": "4a388565f39ad24bbd0b35c8e3c18ce14ad434947a8184b7a9a04871916e4527",
+          "bytes": 2834
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/case-b/native/protocol.json",
+          "sha256": "e3fea025b4d7accdc4ed1c7d74a105f825544085e60456491705ce5c02df0239",
+          "bytes": 12035
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/baseline.json",
+              "sha256": "5d8c91ba94f7b6aff2457a05e63754d24da5a3bb1c26156005530de892beed29",
+              "bytes": 1315393
+            },
+            "pid": 8628,
+            "elapsed_s": 91.72669979999773,
+            "peak_working_set_bytes": 1399214080,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/build.json",
+              "sha256": "e4adfa7492acf7f16e14bd6251d95077692208ec92ed432c194efd311833b515",
+              "bytes": 23750
+            },
+            "pid": 33900,
+            "elapsed_s": 44.21095420001075,
+            "peak_working_set_bytes": 1208475648,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/presentation.json",
+              "sha256": "986f83882c50011ac85b25c2b4859716192470fa6c5419042d3539eab4aed76a",
+              "bytes": 23639
+            },
+            "pid": 23820,
+            "elapsed_s": 4.232845599995926,
+            "peak_working_set_bytes": 86208512,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/case-b/native/reopen.json",
+              "sha256": "866c9fed04b48feec9493ce58cf1c5a7d8e91199397763f63abb40b70b4b7d12",
+              "bytes": 1320262
+            },
+            "pid": 34452,
+            "elapsed_s": 76.41841339995153,
+            "peak_working_set_bytes": 1382232064,
+            "finalized": true
+          }
+        ],
+        "process": {
+          "path": ".runtime/v4/cap01/case-b/native-process.json",
+          "sha256": "2301ad1a06c822ef983d727cdcfff6b8d5a00fea2019254c0b843e4c1893d82f",
+          "bytes": 474
+        },
+        "reception": {
+          "path": ".runtime/v4/cap01/case-b/native/reception.json",
+          "sha256": "b798db9d902f992e2c961536db546232b1e248d2c58cfa5f6872ca081a5c9c67",
+          "bytes": 580
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": true,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "minimize_max_z",
+          "metric": "max_solid_z_mm",
+          "baseline_mm": 61.40000010000001,
+          "candidate_mm": 58.4092208829137,
+          "gain_mm": 2.990779217086306,
+          "minimum_gain_mm": 2.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 145.62774613393037,
+              "candidate_mm": 105.90614378408773
+            },
+            {
+              "metric": "minimum_obstacle_clearance_mm",
+              "baseline_mm": 0.29999999999999716,
+              "candidate_mm": 0.8595358968340179
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 2.990779217086306,
+          "gain_pass": true,
+          "baseline_nominal_pass": true,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "sensibilite": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "contraignant": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 58.4092208829137,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 105.90614378408773,
+          "minimum_radius_mm": 6.000000001,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 551,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.8595358968340179,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BMS/Resultat",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.15,
+          "sensibilite": 0.25,
+          "contraignant": 0.35
+        }
+      }
+    }
+  },
+  "telemetry_module": {
+    "path": "electromechanical_engine/v4/m1/monitored.py",
+    "sha256": "75b3b258c915117fd7074cb486a8ac2829d815c3723e0660a425c509704131a9",
+    "bytes": 1977
+  },
+  "telemetry_scope": "Recherches directes M1 sous gel. Journaux A* et reçus par cycle. Lanceur monitored ajouté pour les rejeux, refus post-A* testé séparément. Arrêts coopératifs.",
+  "reception_tests": {
+    "path": "electromechanical_engine/v4/m2/test_reception.py",
+    "sha256": "b0f97cd4aefbd1b1e2767d12eea3d9e082149c4fca77d4ed43041e48916e68c2",
+    "bytes": 5164
+  },
+  "test_module": {
+    "path": "electromechanical_engine/v4/m1/test_capacity.py",
+    "sha256": "9133dead8c56f0eed854898624ef1f675cfa5374ef542224eb10456dcc999271",
+    "bytes": 2990
+  },
+  "capacity": "PASS",
+  "native_source_commit": "c6b98918b77e8671a90a19745104c8004eda8b4d",
+  "initial_order": "Recherches sur copies indépendantes. La première réception B a terminé avant A.",
+  "reception_after_grid_check": {
+    "source_commit": "dc0124ae4f28a90101f4adff7f40252a4df9367b",
+    "negative_test": {
+      "path": ".runtime/v4/cap01/check-20261223/negative.py",
+      "sha256": "4f9a255d008c4399ad2580a10b780a84bf6c70628f417b5e6ae36597a3f37f1a",
+      "bytes": 1897
+    },
+    "negative_results": {
+      "path": ".runtime/v4/cap01/check-20261223/negative.json",
+      "sha256": "8932ff8a00f3703a8a98f995bfcdb00f98ce64dbb99f5adc0556f002a5d58ea0",
+      "bytes": 517
+    },
+    "negative_cases": [
+      {
+        "field": "grid_max_centers",
+        "case": "missing",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_centers",
+        "case": "increased",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_field_bytes",
+        "case": "missing",
+        "exit_code": 1,
+        "refused_before_native": true
+      },
+      {
+        "field": "grid_max_field_bytes",
+        "case": "increased",
+        "exit_code": 1,
+        "refused_before_native": true
+      }
+    ],
+    "date": "2026-12-23",
+    "order": [
+      "A",
+      "B"
+    ],
+    "tests": [
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/solver.log",
+          "sha256": "4cd21a663a0ba72e975854fc74e93f8dc2c5bc9b6b8b791a53a7e8d96a5a5917",
+          "bytes": 9214
+        },
+        "passed": 56,
+        "skipped": 0
+      },
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/native.log",
+          "sha256": "64f48687c728f49e8b9bc0aef8ffecf4d216d08a8b2c69a55aa685c7ce0987de",
+          "bytes": 2505
+        },
+        "passed": 15,
+        "skipped": 0
+      },
+      {
+        "log": {
+          "path": ".runtime/v4/cap01/check-20261223/m2.log",
+          "sha256": "1bd52453a3a7abd2ef9373092f8ab6c83971eb752a48cbe5a2a8646a28a3c014",
+          "bytes": 2294
+        },
+        "passed": 13,
+        "skipped": 0
+      }
+    ],
+    "test_module": {
+      "path": "electromechanical_engine/v4/m2/test_reception.py",
+      "sha256": "a98c523db10301810ed8aa4555820ac1a1f571d67876cc739f24fb2cf47859c4",
+      "bytes": 6492
+    },
+    "cases": {
+      "a": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6f78e6af64a0cc7d1c0ff6dbd81721f79a66fe3373154868adc7b8f7e9c7f2fb",
+          "bytes": 28415
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/check-20261223/case-a/protocol.json",
+          "sha256": "4d3d8d48187c48bc7d451b9924924b3e84bd356986a1bf86547764156919eafe",
+          "bytes": 8883
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/baseline.json",
+              "sha256": "6dd4009eada35c24fda23b4ec3eaecd03fcca60d4ee8256af0f26dae66970749",
+              "bytes": 1318382
+            },
+            "pid": 32792,
+            "elapsed_s": 82.49246119998861,
+            "peak_working_set_bytes": 1535209472,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/build.json",
+              "sha256": "5b91c5a86a75406cb4984e24da733ef5372a6521d8773b5c9fbf2535078b6dce",
+              "bytes": 23749
+            },
+            "pid": 21872,
+            "elapsed_s": 37.06552279996686,
+            "peak_working_set_bytes": 1207857152,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/presentation.json",
+              "sha256": "4ac993da70a4bf24809ee179af965e0a538bccd517428a683d14b7656f43a34f",
+              "bytes": 23639
+            },
+            "pid": 24752,
+            "elapsed_s": 8.928286600043066,
+            "peak_working_set_bytes": 86167552,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-a/reopen.json",
+              "sha256": "439d536e40c943ddde07bb766907dfd0c2111bbb93a046ba81c10aff57c2f90b",
+              "bytes": 1324519
+            },
+            "pid": 18012,
+            "elapsed_s": 74.20218169991858,
+            "peak_working_set_bytes": 1532088320,
+            "finalized": true
+          }
+        ],
+        "reception": {
+          "path": ".runtime/v4/cap01/check-20261223/case-a/reception.json",
+          "sha256": "ab306b15bfcd608cd3d91be070bd1293381e82bedaeb946898b46da0821a09b3",
+          "bytes": 597
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": false,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "maximize_min_service_clearance",
+          "metric": "service_clearance_mm",
+          "baseline_mm": 0.0,
+          "candidate_mm": 3.395217632092955,
+          "gain_mm": 3.395217632092955,
+          "minimum_gain_mm": 1.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 123.09038140767306,
+              "candidate_mm": 74.21206661485945
+            },
+            {
+              "metric": "max_solid_z_mm",
+              "baseline_mm": 144.2000001,
+              "candidate_mm": 145.470366813968
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 3.395216632092933,
+          "gain_pass": true,
+          "baseline_nominal_pass": false,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "sensibilite": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 9.999999872611909e-07,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            },
+            "contraignant": {
+              "solid_mm": 0.14243030296827652,
+              "service_mm": {
+                "CAN1-52.85": 1.0000000219001492e-06,
+                "CAN1-53.2": 9.99999991702083e-07
+              }
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 145.470366813968,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 74.21206661485945,
+          "minimum_radius_mm": 5.0000000009999965,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 554,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.9301113159793744,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA05_Prototype_Avionique/Holybro6XOrin/FabricantSansRefroidissement",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.1,
+          "sensibilite": 0.1,
+          "contraignant": 0.1
+        }
+      },
+      "b": {
+        "adapter": {
+          "path": "electromechanical_engine/v4/m2/reception.py",
+          "sha256": "6f78e6af64a0cc7d1c0ff6dbd81721f79a66fe3373154868adc7b8f7e9c7f2fb",
+          "bytes": 28415
+        },
+        "verified_states": {
+          "nominal": "FREE",
+          "sensibilite": "FREE",
+          "contraignant": "FREE"
+        },
+        "protocol": {
+          "path": ".runtime/v4/cap01/check-20261223/case-b/protocol.json",
+          "sha256": "a4ee61cc56694c36bf3266c43f421e50d3592226b33dd6c07243270b111979e6",
+          "bytes": 12035
+        },
+        "status": "FINALIZED",
+        "phases": [
+          {
+            "phase": "baseline",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/baseline.json",
+              "sha256": "cafb2833dba079abba3ecc34ff8be7037c79d53549f6a6224b7934e142bb86e1",
+              "bytes": 1315394
+            },
+            "pid": 31396,
+            "elapsed_s": 73.5534181999974,
+            "peak_working_set_bytes": 1382948864,
+            "finalized": true
+          },
+          {
+            "phase": "build",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/build.json",
+              "sha256": "23bd7cd9cd387dc4ae856e2bfba7425b87026681c32c037fdf67c63b118d126d",
+              "bytes": 23750
+            },
+            "pid": 21288,
+            "elapsed_s": 32.93275319994427,
+            "peak_working_set_bytes": 1208733696,
+            "finalized": true
+          },
+          {
+            "phase": "presentation",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/presentation.json",
+              "sha256": "028f7cebda761cf33ea0a5965e6fc4fa78b73672a197b8559cc0f1e31421a810",
+              "bytes": 23639
+            },
+            "pid": 32436,
+            "elapsed_s": 3.5928363000275567,
+            "peak_working_set_bytes": 86118400,
+            "finalized": true
+          },
+          {
+            "phase": "reopen",
+            "receipt": {
+              "path": ".runtime/v4/cap01/check-20261223/case-b/reopen.json",
+              "sha256": "105d24d7d97b05f3183358babfcbb4e7077a1cea39324079fb57dbdb7e68b69d",
+              "bytes": 1320262
+            },
+            "pid": 29728,
+            "elapsed_s": 70.92934250005055,
+            "peak_working_set_bytes": 1385275392,
+            "finalized": true
+          }
+        ],
+        "reception": {
+          "path": ".runtime/v4/cap01/check-20261223/case-b/reception.json",
+          "sha256": "47c82089db8cf90a245ad43eebcebe949f8f7ec94a5f4f3de4e608e1f7741794",
+          "bytes": 596
+        },
+        "verdict": {
+          "admissible": true,
+          "scenarios": {
+            "nominal": true,
+            "sensibilite": true,
+            "contraignant": true
+          },
+          "native_lower_bounds_consistent": true,
+          "gain_required": true,
+          "gain_demonstrated": true
+        },
+        "comparison": {
+          "primary": "minimize_max_z",
+          "metric": "max_solid_z_mm",
+          "baseline_mm": 61.40000010000001,
+          "candidate_mm": 58.4092208829137,
+          "gain_mm": 2.990779217086306,
+          "minimum_gain_mm": 2.0,
+          "secondary": [
+            {
+              "metric": "axis_length_mm",
+              "baseline_mm": 145.62774613393037,
+              "candidate_mm": 105.90614378408773
+            },
+            {
+              "metric": "minimum_obstacle_clearance_mm",
+              "baseline_mm": 0.29999999999999716,
+              "candidate_mm": 0.8595358968340179
+            }
+          ],
+          "nominal_pass": true,
+          "admissible": true,
+          "gain_lower_mm": 2.990779217086306,
+          "gain_pass": true,
+          "baseline_nominal_pass": true,
+          "native_minus_m1_lower_bounds": {
+            "nominal": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "sensibilite": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            },
+            "contraignant": {
+              "solid_mm": 1.0000000000287557e-06,
+              "service_mm": {}
+            }
+          },
+          "lower_bounds_consistent": true
+        },
+        "geometry": {
+          "max_solid_z_mm": 58.4092208829137,
+          "documents": 137,
+          "xlinks": 375,
+          "visible_solids": 565,
+          "source_files_verified": 150,
+          "sources_unchanged": true
+        },
+        "axis": {
+          "length_mm": 105.90614378408773,
+          "minimum_radius_mm": 6.000000001,
+          "status": "pass"
+        },
+        "obstacles": {
+          "pairs": 564,
+          "aabb_excluded": 551,
+          "unknown": 0,
+          "minimum_clearance_mm": 0.8595358968340179,
+          "critical_occurrence": "hardware/mecanique/cartographe/assemblages/Prototype_Cartographe.FCStd#Ensemble/SA02_Prototype_Batterie/BMS/Resultat",
+          "maximum_intersection_volume_mm3": 0.0
+        },
+        "requirements_mm": {
+          "nominal": 0.15,
+          "sensibilite": 0.25,
+          "contraignant": 0.35
+        }
+      }
+    },
+    "criterion": "Reprise des recherches M1 gelées. Protocoles M2 identiques hors adaptateur. Réceptions successives et métriques identiques après réouverture.",
+    "scope": "Deux câbles évalués séparément sur D.0, niveau 1. Montage et généralisation à valider."
+  }
+}
