@@ -19,47 +19,57 @@ La configuration active est le cartographe sans dock.
 | Énergie, CA01, liaisons et synchronisation | [DOC-ELEC](docs/architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#feuille-elec) |
 | Station, ROS 2, simulation, cartes et traitement | [DOC-SW](docs/architecture/ARCHITECTURE_LOGICIELLE.md#feuille-logiciel) |
 
-Utiliser `integration` comme base commune après consolidation V4.
-Créer une branche courte par résultat vérifiable.
-Avant de fermer une branche, vérifier la tête distante, son inclusion dans
-l’intégration, les revues ouvertes et `git worktree list`. Un répertoire
-ignoré peut contenir des preuves indispensables au rejeu.
+### Créer un worktree
+
+Partir d’`integration`, branche par défaut, pour créer une branche courte
+`feature/*` ou `fix/*`. Réserver `master` aux versions stabilisées.
+Depuis la racine du dépôt sous PowerShell 7, actualiser la base avec
+`git switch integration` puis `git pull --ff-only origin integration`.
+Pour un développement courant, utiliser par exemple
+`git worktree add -b feature/mesure .runtime/mesure integration`.
 
 ### Réimport local GIT-01
 
-Sur le poste de consolidation, les fichiers de récupération sont dans
-`.runtime/git01/`, hors Git. Les conserver avec leurs empreintes avant tout
-nettoyage. Voir les [contrôles et limites](docs/verification/git01.json).
-Une copie sur le même volume ne protège pas de la perte du disque.
-
-Avec un dépôt principal inscriptible, vérifier `git status -sb` et
-`git worktree list`. Si `integration` est déjà ouverte, différer le
-réimport. Sinon, depuis la racine du dépôt principal, utiliser ces commandes
-dans l'ordre, en s'arrêtant à la première erreur. Le transfert sans forçage
-laisse les fichiers de la branche courante en place.
+Pour le [rejeu CAP](electromechanical_engine/v4/m1/README.md#rejouer-t-carto-v4-cap),
+utiliser une copie neuve dédiée. Adapter le nom de branche, le chemin et
+la liste des archives avant exécution. Le bloc ci-dessous remplace aussi
+des fichiers suivis par leurs octets historiques. Examiner les différences
+avant tout travail et ne pas les inclure dans un commit de développement.
 
 ```powershell
-git bundle verify .runtime/git01/integration.bundle
-git fetch --no-tags ./.runtime/git01/integration.bundle refs/heads/integration:refs/heads/integration
-git merge-base --is-ancestor 20c51c8 integration
-git rev-parse integration
-git bundle list-heads .runtime/git01/integration.bundle refs/heads/integration
-git diff --stat integration -- README.md docs hardware electromechanical_engine .gitattributes
+$ErrorActionPreference = 'Stop'
+$wt = '.runtime/git02-test'
+$archives = 'dependencies','cap-inputs','cap-tests'
+$hashes = (Get-Content -Raw docs/verification/git01.json | ConvertFrom-Json).sauvegarde_locale_sha256
+if (Test-Path $wt) { throw "Dossier déjà présent $wt" }
+foreach ($name in $archives) {
+    $zip = ".runtime/git01/$name.zip"
+    if ((Get-FileHash $zip).Hash -ne $hashes.$zip) { throw $zip }
+}
+git worktree add -b feature/git02-test $wt integration
+if ($LASTEXITCODE) { throw 'Échec de création du worktree' }
+foreach ($name in $archives) {
+    $zip = (Resolve-Path ".runtime/git01/$name.zip").Path
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Resolve-Path $wt).Path, $true)
+}
+git -C $wt status -sb
 ```
 
-Les deux identifiants affichés doivent être identiques.
-Le dernier contrôle compare les fichiers suivis. Examiner aussi les fichiers
-non suivis avant tout changement de branche. Pour rejouer les preuves, extraire
-`dependencies.zip` dans un dossier vide distinct, comparer chaque fichier
-à son SHA-256 dans `dependencies.json`, puis restituer les chemins relatifs
-sur une copie dédiée du dépôt. Les octets archivés priment sur les conversions
-de fin de ligne du checkout pour les preuves historiques. Pour le registre
-massique uniquement, comparer aussi la représentation CRLF du manifeste
-mécanique en mémoire. Ne pas modifier le manifeste actif.
+Depuis la racine du worktree restauré, appeler les interpréteurs du
+solveur et de FreeCAD par leurs chemins absolus sur le poste. Les archives
+ne contiennent pas ces environnements. En cas d’échec, examiner la copie
+partielle et choisir une nouvelle destination pour le prochain essai.
 
-Pour le [rejeu CAP](electromechanical_engine/v4/m1/README.md#rejouer-t-carto-v4-cap),
-vérifier les empreintes des archives dans `docs/verification/git01.json` et
-les extraire à la racine d'une copie dédiée en préservant les chemins.
+Conserver les sauvegardes de `.runtime/git01/` hors Git. Une copie locale
+sur le même volume ne protège pas de la perte du disque. Pour retrouver
+une ancienne tête, consulter `git bundle list-heads .runtime/git01/before.bundle`.
+Vérifier les [empreintes](docs/verification/git01.json) et comparer les
+fichiers extraits aux index JSON de même nom lorsqu’ils existent.
+Pour le registre massique, comparer aussi la représentation CRLF du
+manifeste mécanique en mémoire sans modifier le manifeste actif.
+Avant de fermer une branche, vérifier les PR, les têtes distantes,
+leur inclusion dans l’intégration et les worktrees associés. Examiner
+aussi les fichiers ignorés avec `git status --ignored -uall`.
 
 | Archive complémentaire | Utilisation |
 |---|---|

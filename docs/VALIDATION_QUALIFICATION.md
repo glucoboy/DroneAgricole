@@ -4,7 +4,7 @@
 |---|---|
 | Référence | `DOC-VAL` |
 | Nature | document vivant transversal |
-| Dernière mise à jour | 23 décembre 2026 |
+| Dernière mise à jour | 24 décembre 2026 |
 | Statut | stratégie active ; qualification du système complet **À valider** |
 | Politique documentaire | [Index documentaire](INDEX.md) |
 
@@ -4872,7 +4872,8 @@ La suspension des campagnes de vol et de simulation reste applicable.
 
 | Vérification et périmètre | Résultat et décision |
 |---|---|
-| [GIT-01](verification/git01.json), conservation et intégration | **Implémenté** dans la copie locale. Les 39 têtes locales initiales sont incluses. Les ajouts V3-B et AIRY ont été comparés avant rattachement. Les 1 164 entrées archivées ont été relues et comparées à leur empreinte. Les 188 sources massiques, 150 fichiers D.0 et 143 artefacts R1 bis se recouvrent. Le dépôt principal et le distant conservent leurs références. [Procédure de reprise](../README.md#réimport-local-git-01). |
+| [GIT-01](verification/git01.json), conservation et intégration | **Implémenté** dans la copie locale. Les ajouts V3-B et AIRY ont été comparés avant rattachement. Les 1 164 entrées archivées ont été relues et comparées à leur empreinte. Les 188 sources massiques, 150 fichiers D.0 et 143 artefacts R1 bis se recouvrent. |
+| GIT-02, reprise et [restauration sélective](../README.md#réimport-local-git-01) | **Implémenté** sur le poste Windows. Les 18 fichiers locaux correspondent à l’arbre consolidé de `7260adb`, publié sur `integration`. Les 39 têtes initiales et les 24 têtes secondaires sont incluses. Les cinq ZIP ont été relus. Sur un worktree neuf, 1 348 fichiers restaurés depuis les trois archives de test correspondent aux entrées sources. Les suites V4 `m0.test_geometry` et `m1.test_capacity` passent sous le solveur (22 tests), `m2.test_reception` sous FreeCAD (5 tests). La restauration sans les archives locales reste **À valider**. |
 | [T-CARTO-MASSE-BOM-01](../hardware/mecanique/cartographe/verification/carto_mass_01.json), nomenclature et géométrie | **Implémenté** pour l'attribution documentaire des 512 occurrences. Les cinq nouvelles affectations ne créent aucune masse additionnelle. **À valider** pour les cinq inclusions incertaines, les 59 masses inconnues et les 11 partielles. Les 2 892,664 g restent un sous-total sans centre de gravité ni inerties utilisables. |
 | [T-CARTO-ELEC-01](../hardware/electronique/cartographe/verification/cartographe_interfaces.json), CAB-CARTO-001 et MEC-INT-001 | **Implémenté** pour l'appariement 50 liaisons et 53 axes. Les 43 broches sélectionnées concordent sur 15 références. La vérification de bout en bout F12 invalide la correspondance historique directe. [DOC-ELEC](architecture/ARCHITECTURE_ELECTRIQUE_RESEAUX.md#carto-elec-01) prévaut pour le cordon candidat. Aucun peuplement ni mise sous tension autorisé par cette preuve. |
 | [T-CARTO-V4-CAP](verification/v4/cap01/capacity.json), CAB-CARTO-001 et MEC-INT-001 | **Implémenté** pour la recherche M1 sur D.0. Plafond de 3 millions de centres réservé à un scénario avec causes centrales sur le domaine complet. M0 conserve 1,5 million et les champs restent limités à 256 Mio. Les quatre profils F40 ont trouvé un chemin discret au pas de 0,5 mm. |
@@ -6193,6 +6194,7 @@ code exécutable ni modèle physique n'est modifié par cette intégration.
 
 ## 16. Journal de modifications
 
+- **24 décembre 2026** — GIT-02. Publication de la base commune et vérification de la reprise des dépendances sur une copie neuve.
 - **23 décembre 2026** — Réception des deux natifs et refus des plafonds de grille incohérents.
 - **21 décembre 2026** — Contrôles de conservation, périmètres des masses, croisement F12 et capacité F40.
 - **19 décembre 2026** — Reprise F40, dépendances locales et réintégration de l’admission historique V3-B.
